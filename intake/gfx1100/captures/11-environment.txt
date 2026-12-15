@@ -1,0 +1,90 @@
+# command: uname -a; cat /etc/os-release; cat /opt/rocm/.info/version; /opt/rocm/bin/hipcc --version; /opt/rocm/bin/hipconfig --full 2>&1 | head -40; g++ --version; make --version | head -1; ls /opt/rocm/bin | grep -i hipify; ls -l /dev/kfd /dev/dri; dpkg -l | grep -iE 'rocm-dev|hip-dev|rocm-core|hipify' 
+# cwd: /home/amd/enablement/mf-amd-enablement
+# date_utc: 2026-12-15T21:39:38Z
+# host: amd-rx7900xtx
+# ----
+Linux amd-rx7900xtx 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+7.0.2
+HIP version: 7.0.51831-7c9236b16
+AMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.0.2 25385 0dda3adf56766e0aac0d03173ced3759e1ffecbc)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/rocm-7.0.2/lib/llvm/bin
+Configuration file: /opt/rocm-7.0.2/lib/llvm/bin/clang++.cfg
+HIP version: 7.0.51831-7c9236b16
+
+==hipconfig
+HIP_PATH           :/opt/rocm-7.0.2
+ROCM_PATH          :/opt/rocm-7.0.2
+HIP_COMPILER       :clang
+HIP_PLATFORM       :amd
+HIP_RUNTIME        :rocclr
+CPP_CONFIG         : -D__HIP_PLATFORM_HCC__= -D__HIP_PLATFORM_AMD__= -I/opt/rocm-7.0.2/include -I/include
+
+==hip-clang
+HIP_CLANG_PATH     :/opt/rocm-7.0.2/lib/llvm/bin
+AMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.0.2 25385 0dda3adf56766e0aac0d03173ced3759e1ffecbc)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/rocm-7.0.2/lib/llvm/bin
+Configuration file: /opt/rocm-7.0.2/lib/llvm/bin/clang++.cfg
+AMD LLVM version 20.0.0git
+  Optimized build.
+  Default target: x86_64-unknown-linux-gnu
+  Host CPU: znver4
+
+  Registered Targets:
+    amdgcn - AMD GCN GPUs
+    r600   - AMD GPUs HD2XXX-HD6XXX
+    x86    - 32-bit X86: Pentium-Pro and above
+    x86-64 - 64-bit X86: EM64T and AMD64
+hip-clang-cxxflags :
+ -O3
+hip-clang-ldflags :
+--driver-mode=g++ -O3 --hip-link
+
+== Environment Variables
+PATH =/home/amd/aec-venv/bin:/home/amd/.local/bin:/usr/local/go/bin:/home/amd/go/bin:/home/amd/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+
+== Linux Kernel
+Hostname      :
+amd-rx7900xtx
+Linux amd-rx7900xtx 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux
+No LSB modules are available.
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GNU Make 4.3
+hipify-clang
+hipify-perl
+crw-rw---- 1 root render 235, 0 нов  6 23:51 /dev/kfd
+
+/dev/dri:
+total 0
+drwxr-xr-x  2 root root        120 нов  6 23:51 by-path
+crw-rw----+ 1 root video  226,   0 нов  6 23:51 card0
+crw-rw----+ 1 root video  226,   1 нов  6 23:51 card1
+crw-rw----+ 1 root render 226, 128 нов  6 23:51 renderD128
+crw-rw----+ 1 root render 226, 129 нов  6 23:51 renderD129
+ii  hip-dev                                    7.0.51831.70002-56~22.04                         amd64        HIP:Heterogenous-computing Interface for Portability
+ii  hipify-clang                               20.0.0.70002-56~22.04                            amd64        Hipify CUDA source
+ii  miopen-hip-dev                             3.5.0.70002-56~22.04                             amd64        AMD DNN Library
+ii  rocm-core                                  7.0.2.70002-56~22.04                             amd64        ROCm Runtime software stack
+ii  rocm-dev                                   7.0.2.70002-56~22.04                             amd64        Radeon Open Compute (ROCm) Runtime software stack
+ii  rocm-developer-tools                       7.0.2.70002-56~22.04                             amd64        Radeon Open Compute (ROCm) Runtime software stack
+ii  rocm-device-libs                           1.0.0.70002-56~22.04                             amd64        Radeon Open Compute - device libraries
+# ---- exit_code: 0

@@ -1,0 +1,35 @@
+# command: docker search --limit 25 rocm; echo ---; docker search --limit 10 mf-lbm; echo '--- (empty above: no image)'
+# cwd: /home/amd/enablement/mf-amd-enablement
+# date_utc: 2026-12-15T21:44:57Z
+# host: amd-rx7900xtx
+# ----
+NAME                           DESCRIPTION                                     STARS     OFFICIAL
+rocm/pytorch                   The PyTorch on ROCm Docker images               125       
+rocm/rocm-terminal             https://github.com/RadeonOpenCompute/ROCm-do…   20        
+rocm/k8s-device-plugin         Kubernetes (k8s) device plugin to enable reg…   7         
+rocm/tensorflow                Tensorflow with ROCm backend support            86        
+rocm/vllm-dev                                                                  20        
+rocm/vllm-ci                   Repo host images for vllm-ci                    5         
+rocm/vllm                      ROCm RC images on vLLM.Official upstream ima…   30        
+rocm/sgl-dev                   sgl-dev container built by AMD                  6         
+rocm/migraphx-ci-ubuntu        Prebuilt image of environment to build MIGra…   2         
+rocm/vllm-omni                 repository for hosting vllm-omni images         0         
+rocm/dev-ubuntu-22.04                                                          18        
+rocm/dev-ubuntu-24.04                                                          10        
+rocm/atom-dev                                                                  0         
+rocm/rocm-build-ubuntu-22.04   Base Docker image for Building ROCm on Ubunt…   0         
+rocm/dev-centos-7              base ROCm centos 7 dev docker image configur…   3         
+rocm/gpu-operator              AMD GPU Operator configures, monitors and ma…   3         
+rocm/jax                       The release of JAX for ROCm backend.            4         
+rocm/7.0-preview               ROCm 7.0 Preview                                2         
+rocm/jax-community             ROCm + JAX images from JAX releases             1         
+rocm/pytorch-training          Unified PyTorch base container optimized for…   10        
+rocm/device-metrics-exporter   AMD device metrics exporter for Prometheus      2         
+rocm/7.0                       ROCm 7.0                                        2         
+rocm/dev-ubuntu-18.04          Docker image based on Ubuntu:18.04 with the …   3         
+rocm/tensorflow-build                                                          2         
+rocm/miopen                    MIOpen is AMD's deep learning GPU kernel lib…   6         
+---
+NAME      DESCRIPTION   STARS     OFFICIAL
+--- (empty above: no image)
+# ---- exit_code: 0

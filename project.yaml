@@ -10,10 +10,10 @@ schema_version: project.v1
 name: mf
 components:
   - name: mf
-    source: ~        # fill: the upstream git URL
-    sha: ~           # fill: the pinned upstream commit, 40 hex, in quotes ("...")
+    source: https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA
+    sha: "ad6073c16d60567061314a6ad2da6922b421a1e1"
     patches: patches/mf
-targets: [~]       # fill: target ids, each with a profile in the core's amd/targets/
+targets: [gfx1100]
 adapters:
   test_runner: [python3.10, adapters/test_runner.py]
   reference:   [python3.10, adapters/reference.py]

@@ -1,0 +1,10 @@
+# command: which nvcc; ls /usr/local/cuda 2>&1; make
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/build-upstream
+# date_utc: 2026-12-15T21:39:38Z
+# host: amd-rx7900xtx
+# ----
+ls: cannot access '/usr/local/cuda': No such file or directory
+/bin/sh: 2: nvcc: not found
+Makefile:93: dep/main_iteration_GPU.d: No such file or directory
+make: *** [Makefile:102: dep/main_iteration_GPU.d] Error 127
+# ---- exit_code: 2

@@ -1,0 +1,37 @@
+# command: grep -rnE '#include *<' src includes | sort; echo ---; grep -nE 'LDFLAGS|-l[a-z]' Makefile; echo ---; grep -rnoE '\b(cublas|cufft|cusparse|cusolver|curand|thrust|cub|nccl|cudnn)[A-Za-z_]*' src includes || echo 'no CUDA library (cuBLAS/cuFFT/cuSPARSE/cuSOLVER/cuRAND/Thrust/CUB/NCCL/cuDNN) referenced'
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/MF-LBM-CUDA
+# date_utc: 2026-12-15T21:39:54Z
+# host: amd-rx7900xtx
+# ----
+includes/externLib_CUDA.cuh:5:#include <device_launch_parameters.h>
+includes/externLib_CUDA.cuh:6:#include <cuda_runtime.h>
+includes/externLib.h:10:#include <iomanip>
+includes/externLib.h:11:#include <math.h>
+includes/externLib.h:12:#include <chrono>
+includes/externLib.h:13:#include <time.h>
+includes/externLib.h:14:#include <errno.h>
+includes/externLib.h:15:#include <string.h>
+includes/externLib.h:16:#include <ctype.h>
+includes/externLib.h:17:#include <algorithm>
+includes/externLib.h:19:#include <cuda_runtime_api.h>
+includes/externLib.h:20:#include <cuda.h>
+includes/externLib.h:21:#include <device_launch_parameters.h>
+includes/externLib.h:25:#include <filesystem>
+includes/externLib.h:4:#include <stdlib.h>
+includes/externLib.h:5:#include <stdio.h>
+includes/externLib.h:6:#include <iostream>
+includes/externLib.h:7:#include <string>
+includes/externLib.h:8:#include <fstream>
+includes/externLib.h:9:#include <sstream>
+includes/Module.h:7:#include <limits>
+---
+61:CFLAGS_CU += -O3 -lineinfo
+66:LDFLAGS_CU := -lcudart
+67:LDFLAGS := -lm
+68:COMPILE.cu := $(CC_CU) $(INCLUDES) $(CFLAGS_CU) $(LDFLAGS_CU)
+77:	$(CC) $(OBJECTS_CU) $(OBJECTS_CU_LINK) $(OBJECTS) -o $@ -L$(CUDA_LIBRARY_LOCATION) $(LDFLAGS) $(LDFLAGS_CU)
+80:	$(CC_CU) $(INCLUDES) $(CFLAGS_CU) -c $< -o $@ $(LDFLAGS_CU)
+83:	$(CC_CU) -arch=sm_$(COMPUTE_CAPABILITY) -dlink $< -o $@ -lcudadevrt -lcudart
+---
+no CUDA library (cuBLAS/cuFFT/cuSPARSE/cuSOLVER/cuRAND/Thrust/CUB/NCCL/cuDNN) referenced
+# ---- exit_code: 0

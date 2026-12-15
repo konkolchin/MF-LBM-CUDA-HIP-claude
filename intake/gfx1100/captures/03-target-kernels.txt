@@ -1,0 +1,35 @@
+# command: grep -n '__global__' src/*.cu | head -100; echo; grep -c '__global__' src/*.cu
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/MF-LBM-CUDA
+# date_utc: 2026-12-15T21:39:26Z
+# host: amd-rx7900xtx
+# ----
+src/main_iteration_GPU.cu:56:__global__ void kernel_odd_color_GPU(int ixmin, int ixmax, int iymin, int iymax, int izmin, int izmax,
+src/main_iteration_GPU.cu:395:__global__ void kernel_even_color_GPU(int ixmin, int ixmax, int iymin, int iymax, int izmin, int izmax,
+src/main_iteration_GPU.cu:732:__global__ void extrapolate_phi_toSolid(int* walls_type, T_P* phi) {
+src/main_iteration_GPU.cu:757:__global__ void normalDirectionsOfInterfaces(int* walls, T_P* phi, T_P* cn_x, T_P* cn_y, T_P* cn_z, T_P* c_norm) {
+src/main_iteration_GPU.cu:809:__global__ void alter_color_gradient_solid_surface_GPU(int* walls_type, T_P* cn_x, T_P* cn_y, T_P* cn_z, T_P* c_norm, T_P* s_nx, T_P* s_ny, T_P* s_nz) {
+src/main_iteration_GPU.cu:880:__global__ void extrapolateNormalToSolid(int* walls_type, T_P* cn_x, T_P* cn_y, T_P* cn_z, T_P* phi) {
+src/main_iteration_GPU.cu:908:__global__ void CSF_Forces(T_P* cn_x, T_P* cn_y, T_P* cn_z, T_P* curv) {
+src/main_iteration_GPU.cu:1009:__global__ void inlet_bounce_back_velocity_BC_before_odd_GPU(int* walls, T_P* phi, T_P* pdf, T_P* W_in) {
+src/main_iteration_GPU.cu:1045:__global__ void inlet_bounce_back_velocity_BC_after_odd_GPU(int* walls, T_P* phi, T_P* pdf, T_P* W_in) {
+src/main_iteration_GPU.cu:1085:__global__ void inlet_Zou_He_pressure_BC_before_odd_GPU(T_P rho_in, int* walls, T_P* phi, T_P* pdf) {
+src/main_iteration_GPU.cu:1169:__global__ void inlet_Zou_He_pressure_BC_after_odd_GPU(T_P rho_in, int* walls, T_P* phi, T_P* pdf) {
+src/main_iteration_GPU.cu:1246:__global__ void outlet_convective_BC_before_odd_GPU(int* walls, T_P* phi, T_P* phi_convec_bc, T_P* pdf, T_P* f_convec_bc, T_P* g_convec_bc) {
+src/main_iteration_GPU.cu:1303:__global__ void outlet_convective_BC_after_odd_GPU(int* walls, T_P* phi, T_P* phi_convec_bc, T_P* pdf, T_P* f_convec_bc, T_P* g_convec_bc) {
+src/main_iteration_GPU.cu:1363:__global__ void outlet_Zou_He_pressure_BC_before_odd_GPU(T_P rho_out, int* walls,T_P* phi, T_P* pdf)
+src/main_iteration_GPU.cu:1453:__global__ void outlet_Zou_He_pressure_BC_after_odd_GPU(T_P rho_out, int* walls, T_P* phi, T_P* pdf) {
+src/main_iteration_GPU.cu:1529:__global__ void perioidc_BC_Z_even(T_P* pdf) {
+src/main_iteration_GPU.cu:1561:__global__ void perioidc_BC_Y_even(T_P* pdf) {
+src/main_iteration_GPU.cu:1593:__global__ void perioidc_BC_ZY_even(T_P* pdf) {
+src/main_iteration_GPU.cu:1610:__global__ void perioidc_BC_Z_odd(T_P* pdf) {
+src/main_iteration_GPU.cu:1642:__global__ void perioidc_BC_Y_odd(T_P* pdf) {
+src/main_iteration_GPU.cu:1674:__global__ void perioidc_BC_ZY_odd(T_P* pdf) {
+src/main_iteration_GPU.cu:1691:__global__ void periodic_phi_Z(int overlap_phi, T_P* phi) {
+src/main_iteration_GPU.cu:1704:__global__ void periodic_phi_Y(int overlap_phi, T_P* phi) {
+src/main_iteration_GPU.cu:1718:__global__ void periodic_phi_ZY(int overlap_phi, T_P* phi) {
+src/main_iteration_GPU.cu:1744:__global__ void porous_plate_BC_before_odd(T_P* pdf) { // before streaming type BC
+src/main_iteration_GPU.cu:1816:__global__ void porous_plate_BC_after_odd(T_P* pdf) { // after streaming type BC
+
+src/Init_multiphase_GPU.cu:0
+src/main_iteration_GPU.cu:26
+# ---- exit_code: 0

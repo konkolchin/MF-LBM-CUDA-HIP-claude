@@ -1,0 +1,312 @@
+# command: set -x; for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp; do /opt/rocm/bin/hipify-perl -inplace $f; done; sed -i '/^#include <>$/d' includes/*.h includes/*.cuh; git diff --stat; mkdir -p obj; rc=0; for f in src/*.cu src/*.cpp; do /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c $f -o obj/$(basename ${f%.*}).o 2>&1 | grep -E 'error|warning: .*(deprecated|undefined)' | head -20; [ ${PIPESTATUS[0]} -eq 0 ] || rc=1; done; ls -l obj; /opt/rocm/bin/hipcc --offload-arch=gfx1100 -fgpu-rdc --hip-link obj/*.o -o MF_LBM_HIP_compilecheck || rc=1; ls -l MF_LBM_HIP_compilecheck; exit $rc
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/hipify-check2
+# date_utc: 2026-12-15T21:41:30Z
+# host: amd-rx7900xtx
+# ----
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Init_multiphase_GPU.cu
+  warning: src/Init_multiphase_GPU.cu:#46 :         cudaErrorCheck(hipMalloc(&walls_d, mem_size_s2_int)); memory_gpu += mem_size_s2_int;
+  warning: src/Init_multiphase_GPU.cu:#47 :         cudaErrorCheck(hipMemcpy(walls_d, walls, mem_size_s2_int, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#49 :         cudaErrorCheck(hipMalloc(&walls_type_d, mem_size_s4_int)); memory_gpu += mem_size_s4_int;
+  warning: src/Init_multiphase_GPU.cu:#50 :         cudaErrorCheck(hipMemcpy(walls_type_d, walls_type, mem_size_s4_int, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#52 :         cudaErrorCheck(hipMalloc(&s_nx_d, mem_size_s4_TP)); memory_gpu += mem_size_s4_TP;
+  warning: src/Init_multiphase_GPU.cu:#53 :         cudaErrorCheck(hipMemcpy(s_nx_d, s_nx, mem_size_s4_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#55 :         cudaErrorCheck(hipMalloc(&s_ny_d, mem_size_s4_TP)); memory_gpu += mem_size_s4_TP;
+  warning: src/Init_multiphase_GPU.cu:#56 :         cudaErrorCheck(hipMemcpy(s_ny_d, s_ny, mem_size_s4_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#58 :         cudaErrorCheck(hipMalloc(&s_nz_d, mem_size_s4_TP)); memory_gpu += mem_size_s4_TP;
+  warning: src/Init_multiphase_GPU.cu:#59 :         cudaErrorCheck(hipMemcpy(s_nz_d, s_nz, mem_size_s4_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#63 :         cudaErrorCheck(hipFree(walls_d));
+  warning: src/Init_multiphase_GPU.cu:#64 :         cudaErrorCheck(hipFree(walls_type_d));
+  warning: src/Init_multiphase_GPU.cu:#65 :         cudaErrorCheck(hipFree(s_nx_d));
+  warning: src/Init_multiphase_GPU.cu:#66 :         cudaErrorCheck(hipFree(s_ny_d));
+  warning: src/Init_multiphase_GPU.cu:#67 :         cudaErrorCheck(hipFree(s_nz_d));
+  warning: src/Init_multiphase_GPU.cu:#75 :         //cudaErrorCheck(hipMalloc(&u_d, mem_size_s1_TP)); memory_gpu += mem_size_s1_TP; cudaErrorCheck(hipMemcpy(u_d, u, mem_size_s1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#76 :         //cudaErrorCheck(hipMalloc(&v_d, mem_size_s1_TP)); memory_gpu += mem_size_s1_TP; cudaErrorCheck(hipMemcpy(v_d, v, mem_size_s1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#77 :         //cudaErrorCheck(hipMalloc(&w_d, mem_size_s1_TP)); memory_gpu += mem_size_s1_TP; cudaErrorCheck(hipMemcpy(w_d, w, mem_size_s1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#78 :         cudaErrorCheck(hipMalloc(&rho_d, mem_size_s1_TP)); memory_gpu += mem_size_s1_TP; cudaErrorCheck(hipMemcpy(rho_d, rho, mem_size_s1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#79 :         cudaErrorCheck(hipMalloc(&curv_d, mem_size_s1_TP)); memory_gpu += mem_size_s1_TP; cudaErrorCheck(hipMemcpy(curv_d, curv, mem_size_s1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#80 :         cudaErrorCheck(hipMalloc(&W_in_d, NXG1 * NYG1 * sizeof(T_P))); memory_gpu += NXG1 * NYG1 * sizeof(T_P); cudaErrorCheck(hipMemcpy(W_in_d, W_in, NXG1 * NYG1 * sizeof(T_P), hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#81 :         cudaErrorCheck(hipMalloc(&pdf_d, mem_size_f1_TP)); memory_gpu += mem_size_f1_TP; cudaErrorCheck(hipMemcpy(pdf_d, pdf, mem_size_f1_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#82 :         cudaErrorCheck(hipMalloc(&cn_x_d, mem_size_s2_TP)); memory_gpu += mem_size_s2_TP; cudaErrorCheck(hipMemcpy(cn_x_d, cn_x, mem_size_s2_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#83 :         cudaErrorCheck(hipMalloc(&cn_y_d, mem_size_s2_TP)); memory_gpu += mem_size_s2_TP; cudaErrorCheck(hipMemcpy(cn_y_d, cn_y, mem_size_s2_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#84 :         cudaErrorCheck(hipMalloc(&cn_z_d, mem_size_s2_TP)); memory_gpu += mem_size_s2_TP; cudaErrorCheck(hipMemcpy(cn_z_d, cn_z, mem_size_s2_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#85 :         cudaErrorCheck(hipMalloc(&c_norm_d, mem_size_s2_TP)); memory_gpu += mem_size_s2_TP; cudaErrorCheck(hipMemcpy(c_norm_d, c_norm, mem_size_s2_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#88 :             cudaErrorCheck(hipMalloc(&phi_convec_bc_d, NXG1 * NYG1 * sizeof(T_P))); memory_gpu += NXG1 * NYG1 * sizeof(T_P); cudaErrorCheck(hipMemcpy(phi_convec_bc_d, phi_convec_bc, NXG1 * NYG1 * sizeof(T_P), hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#89 :             cudaErrorCheck(hipMalloc(&g_convec_bc_d, NXG1 * NYG1 * 19 * sizeof(T_P))); memory_gpu += NXG1 * NYG1 * 19 * sizeof(T_P); cudaErrorCheck(hipMemcpy(g_convec_bc_d, g_convec_bc, NXG1 * NYG1 * 19 * sizeof(T_P), hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#90 :             cudaErrorCheck(hipMalloc(&f_convec_bc_d, NXG1 * NYG1 * 19 * sizeof(T_P))); memory_gpu += NXG1 * NYG1 * 19 * sizeof(T_P); cudaErrorCheck(hipMemcpy(f_convec_bc_d, f_convec_bc, NXG1 * NYG1 * 19 * sizeof(T_P), hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#92 :         cudaErrorCheck(hipMalloc(&phi_d, mem_size_s4_TP)); memory_gpu += mem_size_s4_TP; cudaErrorCheck(hipMemcpy(phi_d, phi, mem_size_s4_TP, hipMemcpyHostToDevice));
+  warning: src/Init_multiphase_GPU.cu:#96 :         //cudaErrorCheck(hipFree(u_d));
+  warning: src/Init_multiphase_GPU.cu:#97 :         //cudaErrorCheck(hipFree(v_d));
+  warning: src/Init_multiphase_GPU.cu:#98 :         //cudaErrorCheck(hipFree(w_d));
+  warning: src/Init_multiphase_GPU.cu:#99 :         cudaErrorCheck(hipFree(rho_d));
+  warning: src/Init_multiphase_GPU.cu:#100 :         cudaErrorCheck(hipFree(curv_d));
+  warning: src/Init_multiphase_GPU.cu:#101 :         cudaErrorCheck(hipFree(W_in_d));
+  warning: src/Init_multiphase_GPU.cu:#102 :         cudaErrorCheck(hipFree(pdf_d));
+  warning: src/Init_multiphase_GPU.cu:#103 :         cudaErrorCheck(hipFree(cn_x_d));
+  warning: src/Init_multiphase_GPU.cu:#104 :         cudaErrorCheck(hipFree(cn_y_d));
+  warning: src/Init_multiphase_GPU.cu:#105 :         cudaErrorCheck(hipFree(cn_z_d));
+  warning: src/Init_multiphase_GPU.cu:#106 :         cudaErrorCheck(hipFree(c_norm_d));
+  warning: src/Init_multiphase_GPU.cu:#108 :             cudaErrorCheck(hipFree(phi_convec_bc_d));
+  warning: src/Init_multiphase_GPU.cu:#109 :             cudaErrorCheck(hipFree(g_convec_bc_d));
+  warning: src/Init_multiphase_GPU.cu:#110 :             cudaErrorCheck(hipFree(f_convec_bc_d));
+  warning: src/Init_multiphase_GPU.cu:#112 :         cudaErrorCheck(hipFree(phi_d));
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/main_iteration_GPU.cu
+  warning: src/main_iteration_GPU.cu:#15 :     cudaErrorCheck(hipMemcpyToSymbol(lbm_gamma_d, &lbm_gamma, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#16 :     cudaErrorCheck(hipMemcpyToSymbol(force_z_d, &force_z, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#17 :     cudaErrorCheck(hipMemcpyToSymbol(la_nui1_d, &la_nui1, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#18 :     cudaErrorCheck(hipMemcpyToSymbol(la_nui2_d, &la_nui2, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#19 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_e2_coef1_d, &mrt_e2_coef1, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#20 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_e2_coef2_d, &mrt_e2_coef2, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#21 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_omega_xx_d, &mrt_omega_xx, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#22 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_coef1_d, &mrt_coef1, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#23 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_coef2_d, &mrt_coef2, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#24 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_coef3_d, &mrt_coef3, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#25 :     cudaErrorCheck(hipMemcpyToSymbol(mrt_coef4_d, &mrt_coef4, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#26 :     cudaErrorCheck(hipMemcpyToSymbol(lbm_beta_d, &lbm_beta, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#27 :     cudaErrorCheck(hipMemcpyToSymbol(w_equ_1_d, &w_equ_1, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#28 :     cudaErrorCheck(hipMemcpyToSymbol(w_equ_2_d, &w_equ_2, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#29 :     cudaErrorCheck(hipMemcpyToSymbol(RK_weight2_d, &RK_weight2, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#30 :     cudaErrorCheck(hipMemcpyToSymbol(w_equ_d, w_equ, 19 * sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#31 :     cudaErrorCheck(hipMemcpyToSymbol(ex_d, ex, 19 * sizeof(int)));
+  warning: src/main_iteration_GPU.cu:#32 :     cudaErrorCheck(hipMemcpyToSymbol(ey_d, ey, 19 * sizeof(int)));
+  warning: src/main_iteration_GPU.cu:#33 :     cudaErrorCheck(hipMemcpyToSymbol(ez_d, ez, 19 * sizeof(int)));
+  warning: src/main_iteration_GPU.cu:#34 :     cudaErrorCheck(hipMemcpyToSymbol(Z_porous_plate_d, &Z_porous_plate, sizeof(int)));
+  warning: src/main_iteration_GPU.cu:#35 :     cudaErrorCheck(hipMemcpyToSymbol(porous_plate_cmd_d, &porous_plate_cmd, sizeof(int)));
+  warning: src/main_iteration_GPU.cu:#36 :     cudaErrorCheck(hipMemcpyToSymbol(num_solid_boundary_d, &num_solid_boundary, sizeof(long long)));
+  warning: src/main_iteration_GPU.cu:#37 :     cudaErrorCheck(hipMemcpyToSymbol(num_fluid_boundary_d, &num_fluid_boundary, sizeof(long long)));
+  warning: src/main_iteration_GPU.cu:#38 :     cudaErrorCheck(hipMemcpyToSymbol(ISO4_d, ISO4, 2 * sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#39 :     cudaErrorCheck(hipMemcpyToSymbol(nxGlobal_d, &nxGlobal, sizeof(long long)));
+  warning: src/main_iteration_GPU.cu:#40 :     cudaErrorCheck(hipMemcpyToSymbol(nyGlobal_d, &nyGlobal, sizeof(long long)));
+  warning: src/main_iteration_GPU.cu:#41 :     cudaErrorCheck(hipMemcpyToSymbol(nzGlobal_d, &nzGlobal, sizeof(long long)));
+  warning: src/main_iteration_GPU.cu:#42 :     cudaErrorCheck(hipMemcpyToSymbol(phi_inlet_d, &phi_inlet, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#43 :     cudaErrorCheck(hipMemcpyToSymbol(relaxation_d, &relaxation, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#44 :     cudaErrorCheck(hipMemcpyToSymbol(sa_inject_d, &sa_inject, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#45 :     cudaErrorCheck(hipMemcpyToSymbol(uin_avg_d, &uin_avg, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#46 :     cudaErrorCheck(hipMemcpyToSymbol(cos_theta_d, &cos_theta, sizeof(T_P)));
+  warning: src/main_iteration_GPU.cu:#1900 :         cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1907 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1909 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1915 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1917 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1924 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1926 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1952 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1957 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1966 :         cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1973 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1975 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1981 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1983 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1989 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#1991 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2017 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2022 :             cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2033 :     cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2038 :     cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2043 :     cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2048 :     cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2054 :     cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
+  warning: src/main_iteration_GPU.cu:#2061 :         //cudaErrorCheck(hipMemcpy(u, u_d, mem_size_s1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2062 :         //cudaErrorCheck(hipMemcpy(v, v_d, mem_size_s1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2063 :         //cudaErrorCheck(hipMemcpy(w, w_d, mem_size_s1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2064 :         //cudaErrorCheck(hipMemcpy(rho, rho_d, mem_size_s1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2065 :         cudaErrorCheck(hipMemcpy(phi, phi_d, mem_size_s4_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2066 :         cudaErrorCheck(hipMemcpy(curv, curv_d, mem_size_s1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2067 :         cudaErrorCheck(hipMemcpy(c_norm, c_norm_d, mem_size_s2_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2068 :         cudaErrorCheck(hipMemcpy(cn_x, cn_x_d, mem_size_s2_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2069 :         cudaErrorCheck(hipMemcpy(cn_y, cn_y_d, mem_size_s2_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2070 :         cudaErrorCheck(hipMemcpy(cn_z, cn_z_d, mem_size_s2_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2072 :         cudaErrorCheck(hipMemcpy(pdf, pdf_d, mem_size_f1_TP, hipMemcpyDeviceToHost));
+  warning: src/main_iteration_GPU.cu:#2074 :         cudaErrorCheck(hipDeviceSynchronize()); cudaErrorCheck(hipPeekAtLastError());
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/externLib_CUDA.cuh
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Global_Variables_GPU.cuh
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Idx_gpu.cuh
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/utils_GPU.cuh
+  warning: includes/utils_GPU.cuh:#8 : #define cudaErrorCheck(ans){ cudaAssert((ans), __FILE__, __LINE__); }
+  warning: includes/utils_GPU.cuh:#9 : inline void cudaAssert(hipError_t code, const char* file, int line, bool abort = true) {
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/externLib.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Fluid_multiphase_extern.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Fluid_multiphase.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Fluid_singlephase_extern.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Fluid_singlephase.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Geometry_preprocessing.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Idx_cpu.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Init_multiphase_GPU.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Init_multiphase.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/IO_multiphase.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/main_iteration_GPU.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Misc.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Module_extern.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Module.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Monitor.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/Phase_gradient.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/preprocessor.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/solver_precision.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace includes/utils.h
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Geometry_preprocessing.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Init_multiphase.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/IO_multiphase.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/main.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Misc.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Monitor.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/Phase_gradient.cpp
++ for f in src/*.cu includes/*.cuh includes/*.h src/*.cpp
++ /opt/rocm/bin/hipify-perl -inplace src/utils.cpp
++ sed -i '/^#include <>$/d' includes/externLib.h includes/Fluid_multiphase_extern.h includes/Fluid_multiphase.h includes/Fluid_singlephase_extern.h includes/Fluid_singlephase.h includes/Geometry_preprocessing.h includes/Idx_cpu.h includes/Init_multiphase_GPU.h includes/Init_multiphase.h includes/IO_multiphase.h includes/main_iteration_GPU.h includes/Misc.h includes/Module_extern.h includes/Module.h includes/Monitor.h includes/Phase_gradient.h includes/preprocessor.h includes/solver_precision.h includes/utils.h includes/externLib_CUDA.cuh includes/Global_Variables_GPU.cuh includes/Idx_gpu.cuh includes/utils_GPU.cuh
++ git diff --stat
+ includes/Fluid_multiphase.h        |   1 +
+ includes/Fluid_multiphase_extern.h |   1 +
+ includes/Module.h                  |   1 +
+ includes/Module_extern.h           |   1 +
+ includes/externLib.h               |   5 +-
+ includes/externLib_CUDA.cuh        |   3 +-
+ includes/utils_GPU.cuh             |   8 +--
+ src/Geometry_preprocessing.cpp     |   1 +
+ src/IO_multiphase.cpp              |   1 +
+ src/Init_multiphase.cpp            |   1 +
+ src/Init_multiphase_GPU.cu         |  94 +++++++++++++-------------
+ src/Misc.cpp                       |   1 +
+ src/Monitor.cpp                    |   1 +
+ src/Phase_gradient.cpp             |   1 +
+ src/main_iteration_GPU.cu          | 135 +++++++++++++++++++------------------
+ 15 files changed, 132 insertions(+), 123 deletions(-)
++ mkdir -p obj
++ rc=0
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/Init_multiphase_GPU
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Init_multiphase_GPU.cu -o obj/Init_multiphase_GPU.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/main_iteration_GPU
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/main_iteration_GPU.cu -o obj/main_iteration_GPU.o
+src/main_iteration_GPU.cu:2:1: error: unexpected character <U+FEFF>
+src/main_iteration_GPU.cu:2:4: error: expected unqualified-id
+src/main_iteration_GPU.cu:1900:34: error: expected expression
+src/main_iteration_GPU.cu:1900:50: error: expected expression
+src/main_iteration_GPU.cu:1907:35: error: expected expression
+src/main_iteration_GPU.cu:1907:51: error: expected expression
+src/main_iteration_GPU.cu:1909:31: error: expected expression
+src/main_iteration_GPU.cu:1909:47: error: expected expression
+src/main_iteration_GPU.cu:1915:35: error: expected expression
+src/main_iteration_GPU.cu:1915:51: error: expected expression
+src/main_iteration_GPU.cu:1917:31: error: expected expression
+src/main_iteration_GPU.cu:1917:47: error: expected expression
+src/main_iteration_GPU.cu:1924:36: error: expected expression
+src/main_iteration_GPU.cu:1924:52: error: expected expression
+src/main_iteration_GPU.cu:1926:32: error: expected expression
+src/main_iteration_GPU.cu:1926:48: error: expected expression
+src/main_iteration_GPU.cu:1935:65: error: expected expression
+src/main_iteration_GPU.cu:1935:81: error: expected expression
+src/main_iteration_GPU.cu:1940:60: error: expected expression
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
++ '[' 1 -eq 0 ']'
++ rc=1
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/Geometry_preprocessing
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Geometry_preprocessing.cpp -o obj/Geometry_preprocessing.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/Init_multiphase
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Init_multiphase.cpp -o obj/Init_multiphase.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/IO_multiphase
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/IO_multiphase.cpp -o obj/IO_multiphase.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/main
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/main.cpp -o obj/main.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
+++ basename src/Misc
++ head -20
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Misc.cpp -o obj/Misc.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/Monitor
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Monitor.cpp -o obj/Monitor.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/Phase_gradient
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/Phase_gradient.cpp -o obj/Phase_gradient.o
++ '[' 0 -eq 0 ']'
++ for f in src/*.cu src/*.cpp
++ grep -E 'error|warning: .*(deprecated|undefined)'
++ head -20
+++ basename src/utils
++ /opt/rocm/bin/hipcc -x hip --offload-arch=gfx1100 -fgpu-rdc -std=c++17 -O3 -I includes -c src/utils.cpp -o obj/utils.o
++ '[' 0 -eq 0 ']'
++ ls -l obj
+total 696
+-rw-rw-r-- 1 amd amd  61400 дец 15 22:42 Geometry_preprocessing.o
+-rw-rw-r-- 1 amd amd  55752 дец 15 22:42 Init_multiphase_GPU.o
+-rw-rw-r-- 1 amd amd  94752 дец 15 22:42 Init_multiphase.o
+-rw-rw-r-- 1 amd amd 174544 дец 15 22:42 IO_multiphase.o
+-rw-rw-r-- 1 amd amd  68024 дец 15 22:42 main.o
+-rw-rw-r-- 1 amd amd  71128 дец 15 22:42 Misc.o
+-rw-rw-r-- 1 amd amd  67752 дец 15 22:42 Monitor.o
+-rw-rw-r-- 1 amd amd  47224 дец 15 22:42 Phase_gradient.o
+-rw-rw-r-- 1 amd amd  54504 дец 15 22:42 utils.o
++ /opt/rocm/bin/hipcc --offload-arch=gfx1100 -fgpu-rdc --hip-link obj/Geometry_preprocessing.o obj/Init_multiphase_GPU.o obj/Init_multiphase.o obj/IO_multiphase.o obj/main.o obj/Misc.o obj/Monitor.o obj/Phase_gradient.o obj/utils.o -o MF_LBM_HIP_compilecheck
+ld.lld: error: undefined symbol: copyConstantData()
+>>> referenced by main.cpp
+>>>               /tmp/main-dd2f21.o:(main)
+
+ld.lld: error: undefined symbol: main_iteration_kernel_GPU()
+>>> referenced by main.cpp
+>>>               /tmp/main-dd2f21.o:(main)
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+failed to execute:/opt/rocm-7.0.2/lib/llvm/bin/clang++ --driver-mode=g++ -O3 --hip-link --offload-arch=gfx1100  -fgpu-rdc --hip-link obj/Geometry_preprocessing.o obj/Init_multiphase_GPU.o obj/Init_multiphase.o obj/IO_multiphase.o obj/main.o obj/Misc.o obj/Monitor.o obj/Phase_gradient.o obj/utils.o -o "MF_LBM_HIP_compilecheck"
++ rc=1
++ ls -l MF_LBM_HIP_compilecheck
+ls: cannot access 'MF_LBM_HIP_compilecheck': No such file or directory
++ exit 1
+# ---- exit_code: 1

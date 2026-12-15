@@ -1,0 +1,83 @@
+# command: sed -n '/## Prerequisites/,/## Usage/p' README.md; echo ---; grep -nE 'nvcc|cuda|CUDA|hip|HIP|opencl|OpenCL|sycl|SYCL|kokkos|openmp' Makefile README.md MF-LBM-CUDA.vcxproj | head -60
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/MF-LBM-CUDA
+# date_utc: 2026-12-15T21:39:54Z
+# host: amd-rx7900xtx
+# ----
+## Prerequisites
+- GCC compiler (tested on version 9.4.0)
+- CUDA toolkit (tested on version 12.1)
+- Nvidia GPU (tested on RTX 3090)
+## Installation
+
+1. Clone the repository
+```bash
+ $ git clone https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA
+```
+2. Change the current working directory to the MF-LBM-CUDA
+```bash
+$ cd MF-LBM-CUDA/
+```
+3. Edit the Makefile
+ Use your preferred directory to modify the following parameters in the Makefile to match your CUDA toolkit installation and your GPU compute capability.
+  ```makefile
+  COMPUTE_CAPABILITY := 
+  CUDA_LIBRARY_LOCATION := 
+  CUDA_LNK_PATH := 
+  ```
+ Also, choose which type of build to be compiled (release/debug).
+  ```makefile
+   BUILD :=
+  ```
+  Optionally, add any additional flags to be passed to the GCC or the NVCC compilers
+  ```makefile
+  CPPFLAGS_ADD := 
+  CUFLAGS_ADD := 
+  ```
+4. Select the solver precision
+ Use your preferred editor to modify the following parameter in the header file "solver_precision.h"
+```c++
+/* Select solver precision: SINGLE_PRECISION / DOUBLE_PRECISION */
+#define PRECISION (SINGLE_PRECISION)	
+```
+5. Compile the program using GNU Make
+```bash
+$ Make
+```
+6. Run the program
+```bash
+$ ./MF_LBM_CUDA
+```
+    
+## Usage/Examples
+---
+Makefile:2:# Makefile for MF-LBM-CUDA (C++/CUDA version)
+Makefile:10:# CUDA tookit library path (e.g., /usr/local/cuda/lib64)
+Makefile:11:CUDA_LIBRARY_LOCATION := /usr/local/cuda/lib64
+Makefile:12:CUDA_LNK_PATH := /usr/local/cuda/include
+Makefile:43:EXECUTABLE := MF_LBM_CUDA
+Makefile:45:INCLUDES := -I includes -I $(CUDA_LNK_PATH) 
+Makefile:56:# CUDA compiler flags
+Makefile:58:CC_CU := nvcc
+Makefile:66:LDFLAGS_CU := -lcudart
+Makefile:76:$(EXECUTABLE): $(OBJECTS_CU) $(OBJECTS_CU_LINK) $(OBJECTS) #$(CUDA_LINKER)
+Makefile:77:	$(CC) $(OBJECTS_CU) $(OBJECTS_CU_LINK) $(OBJECTS) -o $@ -L$(CUDA_LIBRARY_LOCATION) $(LDFLAGS) $(LDFLAGS_CU)
+Makefile:81:# This step is required for CUDA separate compilation and linking with gcc compiler (Dynamic parallelism requires relocatable device code linking)
+Makefile:83:	$(CC_CU) -arch=sm_$(COMPUTE_CAPABILITY) -dlink $< -o $@ -lcudadevrt -lcudart
+README.md:2:# MF-LBM C++/CUDA version
+README.md:4:This is a C++/CUDA version of the [MF-LBM solver](https://github.com/lanl/MF-LBM).
+README.md:22:The multiphase MF-LBM solver was rebuilt using the C++ language and the Nvidia C++/CUDA interface. It was developed by Dr. Mahmoud Sedahmed
+README.md:48:- CUDA toolkit (tested on version 12.1)
+README.md:54: $ git clone https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA
+README.md:56:2. Change the current working directory to the MF-LBM-CUDA
+README.md:58:$ cd MF-LBM-CUDA/
+README.md:61: Use your preferred directory to modify the following parameters in the Makefile to match your CUDA toolkit installation and your GPU compute capability.
+README.md:64:  CUDA_LIBRARY_LOCATION := 
+README.md:65:  CUDA_LNK_PATH := 
+README.md:88:$ ./MF_LBM_CUDA
+MF-LBM-CUDA.vcxproj:15:    <ClInclude Include="includes\externLib_CUDA.cuh" />
+MF-LBM-CUDA.vcxproj:66:    <RootNamespace>MF_LBM_CUDA</RootNamespace>
+MF-LBM-CUDA.vcxproj:85:    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 12.1.props" />
+MF-LBM-CUDA.vcxproj:108:      <AdditionalDependencies>cudart_static.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+MF-LBM-CUDA.vcxproj:132:      <AdditionalDependencies>cudart_static.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+MF-LBM-CUDA.vcxproj:143:    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 12.1.targets" />
+# ---- exit_code: 0

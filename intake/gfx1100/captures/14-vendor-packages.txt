@@ -1,0 +1,32 @@
+# command: apt-cache search -n 'lbm|mf-lbm|lattice-boltzmann' ; echo '--- (empty above: no package)'; apt-cache policy rocm-core hip-dev hipify-clang | head -20; grep -h '^deb' /etc/apt/sources.list.d/*.list 2>/dev/null; python3 -m pip index versions mf-lbm 2>&1 | tail -2
+# cwd: /home/amd/enablement/mf-amd-enablement
+# date_utc: 2026-12-15T21:44:55Z
+# host: amd-rx7900xtx
+# ----
+--- (empty above: no package)
+rocm-core:
+  Installed: 7.0.2.70002-56~22.04
+  Candidate: 7.0.2.70002-56~22.04
+  Version table:
+ *** 7.0.2.70002-56~22.04 600
+        600 https://repo.radeon.com/rocm/apt/7.0.2 jammy/main amd64 Packages
+        100 /var/lib/dpkg/status
+hip-dev:
+  Installed: 7.0.51831.70002-56~22.04
+  Candidate: 7.0.51831.70002-56~22.04
+  Version table:
+ *** 7.0.51831.70002-56~22.04 600
+        600 https://repo.radeon.com/rocm/apt/7.0.2 jammy/main amd64 Packages
+        100 /var/lib/dpkg/status
+hipify-clang:
+  Installed: 20.0.0.70002-56~22.04
+  Candidate: 20.0.0.70002-56~22.04
+  Version table:
+ *** 20.0.0.70002-56~22.04 600
+        600 https://repo.radeon.com/rocm/apt/7.0.2 jammy/main amd64 Packages
+deb [arch=amd64,i386 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/amdgpu/30.10.2/ubuntu jammy main
+deb https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu/ jammy main
+deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/7.0.2 jammy main
+deb [arch=amd64,i386 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/graphics/7.0.2/ubuntu jammy main
+ERROR: No matching distribution found for mf-lbm
+# ---- exit_code: 0

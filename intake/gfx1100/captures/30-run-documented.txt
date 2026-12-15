@@ -1,0 +1,8 @@
+# command: ls -l MF_LBM_CUDA; ./MF_LBM_CUDA
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/build-upstream
+# date_utc: 2026-12-15T21:44:58Z
+# host: amd-rx7900xtx
+# ----
+ls: cannot access 'MF_LBM_CUDA': No such file or directory
+bash: line 1: ./MF_LBM_CUDA: No such file or directory
+# ---- exit_code: 127

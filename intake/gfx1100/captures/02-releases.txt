@@ -1,0 +1,7 @@
+# command: gh api repos/Mahmoud-Sedahmed/MF-LBM-CUDA/releases; echo; gh api repos/Mahmoud-Sedahmed/MF-LBM-CUDA/tags
+# cwd: /home/amd/enablement/mf-amd-enablement
+# date_utc: 2026-12-15T21:39:25Z
+# host: amd-rx7900xtx
+# ----
+[]
+[]# ---- exit_code: 0

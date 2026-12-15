@@ -1,0 +1,57 @@
+# command: git ls-tree -r --long ad6073c16d60567061314a6ad2da6922b421a1e1
+# cwd: /home/amd/enablement/mf-amd-enablement/work/intake/MF-LBM-CUDA
+# date_utc: 2026-12-15T21:39:25Z
+# host: amd-rx7900xtx
+# ----
+100644 blob 1ff0c423042b46cb1d617b81efb715defbe8054d    2518	.gitattributes
+100644 blob 868c216f481e99d3397e4753165f84ae6cc49b96    6272	.gitignore
+100644 blob 456f53c463929437434a1d62a6a5900fb7a7793c    1537	LICENSE
+100644 blob 0fce496868ab5a759edf2cffe359879fbf607eca    1054	MF-LBM-CUDA.sln
+100644 blob 10d12b6309292a4407b5149c99472d5c3439a613    7475	MF-LBM-CUDA.vcxproj
+100644 blob eae95338ace257a21f8c613959e374b74f1b1159    5128	MF-LBM-CUDA.vcxproj.filters
+100644 blob 249b59aa6a5b6f9b801ae2c83887e5f8d2b360ea    5560	Makefile
+100644 blob 9b6d48bcdbb5d35f443ffcd21c277a018196d6fc    5862	README.md
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391       0	dep/dep_files
+100644 blob f17f3f63dee8216a249d756ef253d0342faf68b0    2861	includes/Fluid_multiphase.h
+100644 blob 2b8dd5946b55d4efc7442379d90b09f6cfef0112    2793	includes/Fluid_multiphase_extern.h
+100644 blob 16c934876befe1cfd1cd139c4243ff9541790d03     689	includes/Fluid_singlephase.h
+100644 blob 1fe4eb68c2d4365534d173dab374c92ad20b5179     776	includes/Fluid_singlephase_extern.h
+100644 blob 0dbba5f4a80c079f6840c6c44ee3035b18d70bc1    1697	includes/Geometry_preprocessing.h
+100644 blob 7a7b5322fc4e49a4507963cfc581aa911940cd61     641	includes/Global_Variables_GPU.cuh
+100644 blob 33f81aa2a3f8613ad349c8291860147f3a0c1246    2752	includes/IO_multiphase.h
+100644 blob 89a7d36a34efa25d473820c27d6c5768989efe54    2370	includes/Idx_cpu.h
+100644 blob 228583522257c64002afa542023de73c266b584d    2441	includes/Idx_gpu.cuh
+100644 blob d4decb6e5c2091441ef4cb797ed9084744b59dde     952	includes/Init_multiphase.h
+100644 blob 0154617d6667356cd1db78204c54bcc3bbfd2559     380	includes/Init_multiphase_GPU.h
+100644 blob 605615a6b31ff15401be293503e690b0bffbbd10     529	includes/Misc.h
+100644 blob 7c5ee95df6d40e7bd57f0d1b41c4f26f191ef0ef    7631	includes/Module.h
+100644 blob beeb80ef338e29af00128a6068c8a56103e3fea1    6972	includes/Module_extern.h
+100644 blob 8955d6d5fdbba266ec25731583c462466df93f3c    1546	includes/Monitor.h
+100644 blob 23bf819b1a2e0346be6e0a0e718f09c4bd61237e     217	includes/Phase_gradient.h
+100644 blob 8ad7a1350e20666c387154bbebe2ff1f3db6592f     483	includes/externLib.h
+100644 blob 0efc42f6cb4b13bd73b71b36d9c4782b17e67a85     161	includes/externLib_CUDA.cuh
+100644 blob 0151f4563af1ff6c127d11f1ee03fb4cdd9a903f     157	includes/main_iteration_GPU.h
+100644 blob fef089e47af9c49f1694ed6676b58ce078ea7f9f     113	includes/preprocessor.h
+100644 blob 9f4912976cf8b425c9d1532f9c694ad89f27cc41     530	includes/solver_precision.h
+100644 blob cab0b98c97ede1ff92c526d4adc96c0c0fe4152c    1636	includes/utils.h
+100644 blob adddb7defd83964b5e40e19902b5b7af8a434edc     496	includes/utils_GPU.cuh
+100644 blob 59158cacf4ec2c5935b68ad34daecfd4ca77aee2     137	input/Geometry_File_Path.txt
+100644 blob 050f941aa795422d538a374917c535da549064a5     343	input/comments.txt
+100644 blob 3a9585d742bda00575b2a84d8bd37cfbada5b01c 16800012	input/geometry/Benth_Sam_bound_z_MF_420_200_200.dat
+100644 blob 80d9ddaa7258633393d7482737dc60035b10d6f2 13824012	input/geometry/bentheimer_240_240_240.dat
+100644 blob 966a6a7b1bacba2fbee2eed16044751a60c8e641 14976012	input/geometry/bentheimer_in10_240_240_240_out10.dat
+100644 blob 430313789c0dccd45ffbf8e41a354738f6e5a27c  288012	input/geometry/tube_sphere.dat
+100644 blob 2626d14eeea227cfdcfbdaa53e29ebf9f594bc6d      14	input/job_status.txt
+100644 blob 361e95f59aaa3244058d797714318c3d3852da7f   11087	input/simulation_control.txt
+100644 blob ecd1fe4df441dfce17477f7fcbecd8bfa88b47c0  189685	snapshot/PD_0.687.jpg
+100644 blob 30e1d4e0dfe26111f6195a560fd007aae6c7e067   27857	src/Geometry_preprocessing.cpp
+100644 blob 61f9358c9034a7f45b5339f8b930ba68b070e087   39851	src/IO_multiphase.cpp
+100644 blob d919cdcfe11a52b493f1b986cfb9fece948adca5   37677	src/Init_multiphase.cpp
+100644 blob 784a1b57172c44370e2cb6057fdb4c213b91f5a8    7096	src/Init_multiphase_GPU.cu
+100644 blob 1551e42e10eb5c5d1a09e82a42928d5cdf94da99   19648	src/Misc.cpp
+100644 blob b4db9e83211998803ca79bc3a687b99e20dc2b40   20499	src/Monitor.cpp
+100644 blob 4f9f78874a4217ad6b267167a26a561b359573d3   15122	src/Phase_gradient.cpp
+100644 blob 2d7fa8ccf48225bfe5d1ee4ef29b908c91a8901b   14835	src/main.cpp
+100644 blob a1326bcbe04642ffb391e8ecd4343c847f010dc2  124081	src/main_iteration_GPU.cu
+100644 blob 519bb8dfc29771eb5dc486e8c0a6ac8d8dbd8c7e    8040	src/utils.cpp
+# ---- exit_code: 0

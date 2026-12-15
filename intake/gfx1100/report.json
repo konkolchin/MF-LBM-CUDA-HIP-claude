@@ -1,0 +1,184 @@
+{
+  "target": "gfx1100",
+  "scenario": "MF-LBM-CUDA multiphase color-gradient LBM (D3Q19 MRT, AA streaming), the shipped deck input/simulation_control.txt (imbibition through bentheimer_in10_240_240_240_out10), built by the library's own Makefile with its only GPU backend, CUDA (nvcc, cudart), run on the RX 7900 XTX (gfx1100, ROCR_VISIBLE_DEVICES=GPU-3b0e1119eaef27ea)",
+  "source_revision": "ad6073c16d60567061314a6ad2da6922b421a1e1",
+  "environment": {
+    "gpu": "AMD Radeon RX 7900 XTX (gfx1100, wave32, UUID GPU-3b0e1119eaef27ea); iGPU gfx1036 not selectable",
+    "host": "amd-rx7900xtx (development host; the card is a development card, not the Instinct target)",
+    "os": "Ubuntu 22.04.5 LTS",
+    "rocm": "7.0.2",
+    "hip": "7.0.51831-7c9236b16",
+    "hipcc_clang": "AMD clang 20.0.0git roc-7.0.2",
+    "hipify": "hipify-perl / hipify-clang 20.0.0.70002 (ROCm 7.0.2)",
+    "host_compiler": "g++ 11.4.0",
+    "cuda_toolkit": "absent (no nvcc, no /usr/local/cuda)",
+    "packages": "no Python packages: the library is a C++/CUDA executable built by make",
+    "captures": "intake/gfx1100/captures/11-environment.txt"
+  },
+  "install_commands": [
+    {
+      "command": "make  (the library's documented build: Makefile with nvcc -arch=sm_86, -lcudart, -lcudadevrt)",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/10-install-make-documented.txt",
+      "sha256": "a921aa2722fc56cf8878a689445afaa3ac2131b40d8f380f62a903d5a609aff8"
+    }
+  ],
+  "run_command": [
+    {
+      "command": "./MF_LBM_CUDA  (the documented run; no executable exists since the build failed; no device touched)",
+      "exit_code": 127,
+      "capture": "intake/gfx1100/captures/30-run-documented.txt",
+      "sha256": "96df5e65285c23f88b207451bf2e063c8ea0c31d2e49d773f994166cb2355a68"
+    }
+  ],
+  "gpu_provenance": [],
+  "correctness_result": [],
+  "evidence_artifacts": [
+    "intake/gfx1100/captures/00-ls-remote.txt",
+    "intake/gfx1100/captures/01-files-at-revision.txt",
+    "intake/gfx1100/captures/02-releases.txt",
+    "intake/gfx1100/captures/03-target-kernels.txt",
+    "intake/gfx1100/captures/04-checkout-pin.txt",
+    "intake/gfx1100/captures/11-environment.txt",
+    "intake/gfx1100/captures/20-hipify-compile-check.txt",
+    "intake/gfx1100/captures/21-hipify-compile-link-check.txt",
+    "intake/gfx1100/captures/22-hipify-normalised-compile-link-check.txt",
+    "intake/LICENSE"
+  ],
+  "installed": false,
+  "completed": false,
+  "gpu_kernels_executed": false,
+  "correct": false,
+  "observed_barrier": "The library's only GPU backend is CUDA: its Makefile builds with nvcc (-arch=sm_XX, -rdc, -lcudart/-lcudadevrt) and there is no HIP, OpenCL, SYCL or other backend, so the unmodified library cannot be built for AMD (make stops: nvcc not found). The sources also carry two CUDA-toolchain-only habits that block a mechanical HIP build: a UTF-8 BOM at the top of the .cu files (hipify-perl inserts its include before it) and kernel launches written '<< <grid, block >> >', which nvcc accepts and clang does not parse as a launch; hipify-perl also turns #include <device_launch_parameters.h> into an empty #include <>.",
+  "barrier_evidence": [
+    {
+      "command": "make",
+      "exit_code": 2,
+      "capture": "intake/gfx1100/captures/10-install-make-documented.txt",
+      "sha256": "a921aa2722fc56cf8878a689445afaa3ac2131b40d8f380f62a903d5a609aff8"
+    },
+    {
+      "command": "README/Makefile: documented prerequisites and GPU backends",
+      "exit_code": 0,
+      "capture": "intake/gfx1100/captures/12-documented-gpu-routes.txt",
+      "sha256": "8012aaee474dd3edc788b7b4b7ac5553e3e59ddcc80a15ebbdae8f81a118625f"
+    },
+    {
+      "command": "hipify-perl + hipcc -c --offload-arch=gfx1100 (unnormalised sources)",
+      "exit_code": 1,
+      "capture": "intake/gfx1100/captures/20-hipify-compile-check.txt",
+      "sha256": "502b8375e051df4ddfb7cc9fcc0e6cc924a432de0a40f728184e9b85ec72982b"
+    },
+    {
+      "command": "hipify-perl + empty-include removal + hipcc -c/link (BOM and launch syntax not normalised)",
+      "exit_code": 1,
+      "capture": "intake/gfx1100/captures/21-hipify-compile-link-check.txt",
+      "sha256": "2134365fa186f8eeb86f4f8e6bb900df74368b74d307d091bc4ef66bef4fb32f"
+    }
+  ],
+  "barrier_specific_to_amd": {
+    "value": true,
+    "reason": "The obstacle is the absence of an AMD build route, not a defect that stands everywhere: upstream documents and tested the build on CUDA 12.1 with an RTX 3090 (README), and the same sources at the pinned commit, after mechanical normalisation only (BOM removed, launch chevrons joined, hipify-perl, the empty include dropped), compile every .cu/.cpp for gfx1100 with hipcc and link with no error, touching no device. The code builds; only the AMD route is missing, which adaptation (a HIP build and those source fixes as patches) removes.",
+    "evidence": [
+      {
+        "command": "README/Makefile: documented prerequisites (CUDA 12.1, RTX 3090) and nvcc build",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/12-documented-gpu-routes.txt",
+        "sha256": "8012aaee474dd3edc788b7b4b7ac5553e3e59ddcc80a15ebbdae8f81a118625f"
+      },
+      {
+        "command": "BOM strip + '<< <'->'<<<' + hipify-perl + hipcc -c --offload-arch=gfx1100 -fgpu-rdc + hipcc --hip-link",
+        "exit_code": 0,
+        "capture": "intake/gfx1100/captures/22-hipify-normalised-compile-link-check.txt",
+        "sha256": "fc169c6c81badf8ddc75a64ac56bb63f95adb7a415a45da9f519754255de6d7f"
+      }
+    ]
+  },
+  "alternatives_checked": [
+    {
+      "kind": "documented_gpu_extra",
+      "route": "the library's documented GPU build: Makefile with nvcc (CUDA only); no HIP/OpenCL/SYCL backend, option or published container",
+      "status": "checked",
+      "outcome": "fails on AMD: make stops at nvcc not found; the README and Makefile name CUDA as the only GPU route",
+      "evidence": [
+        {
+          "command": "make",
+          "exit_code": 2,
+          "capture": "intake/gfx1100/captures/10-install-make-documented.txt",
+          "sha256": "a921aa2722fc56cf8878a689445afaa3ac2131b40d8f380f62a903d5a609aff8"
+        },
+        {
+          "command": "README/Makefile: documented GPU routes",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/12-documented-gpu-routes.txt",
+          "sha256": "8012aaee474dd3edc788b7b4b7ac5553e3e59ddcc80a15ebbdae8f81a118625f"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_package",
+      "route": "an AMD package of the library or of its GPU dependency",
+      "status": "not_applicable",
+      "outcome": "the only GPU dependency is the CUDA runtime itself (cudart, cudadevrt; no cuBLAS/cuFFT/Thrust or other CUDA library), whose AMD counterpart, the HIP runtime of ROCm 7.0.2, is already installed and cannot build CUDA sources unmodified; AMD's repositories configured on this host and PyPI hold no package of MF-LBM",
+      "evidence": [
+        {
+          "command": "grep includes, link flags and CUDA library names in src/ includes/ Makefile",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/13-gpu-dependencies.txt",
+          "sha256": "e3554206a708f889d601e8aece8acc289d2f7e19582251b0ed5b888b5fb8b556"
+        },
+        {
+          "command": "apt-cache search -n 'lbm|mf-lbm|lattice-boltzmann'; apt-cache policy rocm-core hip-dev hipify-clang; pip index versions mf-lbm",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/14-vendor-packages.txt",
+          "sha256": "42ac0892e49b719e7de76fc158ed1de06f5b6c0afefe18f8909f55480cc3eefb"
+        }
+      ]
+    },
+    {
+      "kind": "vendor_container",
+      "route": "an AMD container image (rocm/* on Docker Hub) that ships the library",
+      "status": "not_applicable",
+      "outcome": "AMD's rocm/* images ship the ROCm stack (the same HIP runtime and compilers as this host), none ships MF-LBM, and Docker Hub has no MF-LBM image; a ROCm container would meet the same nvcc-only Makefile",
+      "evidence": [
+        {
+          "command": "docker search --limit 25 rocm; docker search --limit 10 mf-lbm",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/15-vendor-containers.txt",
+          "sha256": "8bb6564be49fd468bce7c4feafd1ebb70cb22b9d8e5bc5f5acba06b64986c2da"
+        }
+      ]
+    },
+    {
+      "kind": "portable_layer",
+      "route": "a portable layer the project already supports (another backend: HIP, OpenCL, SYCL, Kokkos, OpenMP offload)",
+      "status": "not_applicable",
+      "outcome": "the project supports none: CUDA is its only GPU backend and there is no CPU backend either",
+      "evidence": [
+        {
+          "command": "README/Makefile/vcxproj: grep for HIP/OpenCL/SYCL/Kokkos/OpenMP",
+          "exit_code": 0,
+          "capture": "intake/gfx1100/captures/12-documented-gpu-routes.txt",
+          "sha256": "8012aaee474dd3edc788b7b4b7ac5553e3e59ddcc80a15ebbdae8f81a118625f"
+        }
+      ]
+    }
+  ],
+  "third_party_routes": [
+    {
+      "name": "ZLUDA",
+      "source": "https://github.com/vosen/ZLUDA",
+      "claim": "its own documentation says it runs unmodified CUDA applications on non-NVIDIA GPUs (unverified)",
+      "status": "not_tried",
+      "evidence": []
+    },
+    {
+      "name": "SCALE (Spectral Compute)",
+      "source": "https://scale-lang.com",
+      "claim": "its own documentation says it compiles unmodified CUDA source for AMD GPUs (unverified)",
+      "status": "not_tried",
+      "evidence": []
+    }
+  ],
+  "skipped_tests": []
+}
