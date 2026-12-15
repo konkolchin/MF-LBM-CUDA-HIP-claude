@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-15T21:19:20+00:00",
+  "level": "L1",
+  "entries": [
+    {
+      "field": "optimization.level",
+      "value": "L1",
+      "why": "the declared target is a development card (gfx1100) without an Instinct profile; tuning on it is not the claim, so a verified port first"
+    }
+  ],
+  "accepted": {
+    "at": "2026-12-15T21:23:33+00:00",
+    "words": "For 1-4 your proposed choices are OK. For 5 - yes.",
+    "written": [
+      "optimization.level"
+    ],
+    "kept": []
+  }
+}

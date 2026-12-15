@@ -1,0 +1,126 @@
+# The onboarding scope of this enablement project (schema scope.v1,
+# contracts/scope.schema.json of the core). Every field starts unanswered.
+# The agent fills it in with the human during onboarding, asking in batches
+# (see playbooks/onboarding.md); null, a blank string or `unknown` is no answer. Check with:
+#
+#     python3.10 -I .core/bin/aec core.scope check
+#
+# Exit 0 complete, 1 incomplete (the open fields are named), 2 malformed.
+#
+# An answer the agent PROPOSES and the person has not yet confirmed is listed
+# in `provisional:` below by its field path (budgets caps as
+# budgets.yaml:per_project.max_iterations). check names each and still exits
+# 0, so work goes on; the freeze and the delivery refuse until the person
+# confirms each one by removing it from the list. `answered:` may record
+# where the person's answers came from.
+schema_version: scope.v1
+provisional: []
+answered:
+  "library.repository": "person: user, in chat (upstream: https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA)"
+  "autonomy.mode": "person: kkolchin4, in chat (\"a\")"
+  "library.revision": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was repo: git ls-remote https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA HEAD, 2026-12-15)"
+  "rights.licence": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was repo: LICENSE (BSD 3-Clause, Triad National Security, LLC 2021); README.md 'Distributed under the BSD-3 License')"
+  "targets": "person: kkolchin4, in chat (\"The target is the AMD GPU on this machine.\")"
+  "verification.mode": "person: kkolchin4, in chat (\"The target is the AMD GPU on this machine.\")"
+  "correctness.nvidia_available": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was probe: lspci on this host, 2026-12-15: only AMD Navi 31 (RX 7900 XTX) and Raphael iGPU, no NVIDIA device)"
+  "data.sets": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: input/geometry/, input/simulation_control.txt geo_file_path_)"
+  "library.out_of_scope": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: README.md (Potential future upgrades: Multi-GPU), input/simulation_control.txt)"
+  "correctness.reference_source": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was web: https://github.com/lanl/MF-LBM (original LANL MF-LBM, BSD-3, same color-gradient CSF model; the CUDA version follows its syntax and naming per README) run on the CPU in double precision as the independent reference)"
+  "library.workload": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: README.md, input/simulation_control.txt, input/Geometry_File_Path.txt, includes/solver_precision.h)"
+  "correctness.tolerances": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was web: https://github.com/lanl/MF-LBM and https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA (no tests or tolerances upstream); agent proposal from FP64/FP32 round-off over 1000 LBM steps)"
+  "machine.sudo": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was probe: core.probe_host --tools, sudo password_required)"
+  "machine.containers": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was probe: core.probe_host --tools, docker present)"
+  "delivery.per_target": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was default: one delivery for all targets)"
+  "delivery.form": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was default: a patch series over the pinned upstream revision)"
+  "delivery.upstream_pr": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: no upstream pull request unless the person asks)"
+  "delivery.third_party_compat_layers": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was default: the project enables AMD's own stack; a third-party CUDA-on-AMD layer is not tried)"
+  "verification.allow_not_verified": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: every target must verify (one target))"
+  "rights.distribution_model": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: the patches carry the upstream licence)"
+  "autonomy.contact": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: the person answers in the session)"
+  "budgets.iterations": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "optimization.hyperloom": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: enablement only, no optimisation)"
+  "optimization.metric": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was default: no optimisation, so no metric)"
+  "optimization.gain_is_acceptance": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a speed-up is not the acceptance)"
+  "optimization.go_threshold": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a level is go when its forecast upper bound reaches L2 1.05x, L3 1.15x)"
+  "confidentiality.external_llm": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "confidentiality.rented_machine": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "data.may_leave_host": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was policy: open-source/permissive only (the core ports no client-private code))"
+  "machine.shared": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a host is shared until the person says it is not)"
+  "done.definition": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: the core's verdict, reproduced on the target card)"
+  "budgets.yaml:per_work_unit.default.max_iterations": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_wall_clock_s": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_patch_count": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_work_unit.default.max_diff_lines": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_iterations": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_wall_clock_s": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_patch_count": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "budgets.yaml:per_project.max_diff_lines": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was default: a starting cap, the person tunes it)"
+  "machine.own_local_card": "probe: core.own_card: no card read, the host is not the project's alone"
+  "machine.network": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was probe: git ls-remote and git clone of https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA succeeded from this host, 2026-12-15)"
+  "verification.rental_budget": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\")"
+  "budgets.gpu_credits": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\")"
+  "git.agent_may": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\")"
+  "done.recipients": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\")"
+  "optimization.level": "person: accepted proposal (\"For 1-4 your proposed choices are OK. For 5 - yes.\")"
+  "budgets.llm_spend": "person: kkolchin4, in chat (\"1. unlimited. 2,3 - proposed.\")"
+  "budgets.deadline": "person: kkolchin4, in chat (\"1. unlimited. 2,3 - proposed.\")"
+  "git.remote": "person: kkolchin4, in chat (\"I changed my mind. git.remote = https://github.com/konkolchin/MF-LBM-CUDA-HIP-claude\")"
+library:
+  repository: "https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA" # upstream repository URL
+  revision: "ad6073c16d60567061314a6ad2da6922b421a1e1" # commit or release
+  workload: "MF-LBM-CUDA multiphase color-gradient LBM (D3Q19, MRT, AA streaming) as shipped in input/simulation_control.txt - imbibition (initial_fluid_distribution_option 2) through the Bentheimer sandstone geometry bentheimer_in10_240_240_240_out10 (240x240x260), pressure inlet/outlet BC, 1000 time steps, built in both SINGLE_PRECISION and DOUBLE_PRECISION; plus the small tube_sphere geometry as a fast smoke case" # the concrete computation
+  out_of_scope: ["Windows / MS Visual Studio build (MF-LBM-CUDA.sln, MF-LBM-CUDA.vcxproj)", "multi-GPU / MPI decomposition (npx=npy=npz=1; not implemented upstream)", "full-length production runs (max_time_step 500000)"] # list of what is out of scope
+targets: ["gfx1100"]      # list of target ids (profiles in amd/targets/)
+delivery:
+  per_target: false       # true: one delivery per target; false: one for all
+  form: "patch_series"    # patch_series | fork_branch | package | container
+  upstream_pr: false      # true if an upstream pull request is intended
+  third_party_compat_layers: false # may a third-party CUDA-on-AMD layer be used; propose false
+verification:
+  mode: "local"           # local | remote | rented
+  rental_budget: 0        # USD for a rented machine; 0 when none
+  allow_not_verified: []    # target ids that may stay not verified (pass_partial); never a gate; [] with one target
+rights:
+  licence: "BSD-3-Clause"
+  distribution_model: "upstream licence"
+correctness:
+  reference_source: "cpu" # cpu | cuda | analytical
+  tolerances: "after 1000 steps vs the CPU double-precision reference - DOUBLE build: phase field phi max abs diff <= 1e-9, density rel L2 <= 1e-9, velocity rel L2 <= 1e-8, bulk properties (saturation, flow rate) rel <= 1e-8; SINGLE build: phi max abs <= 1e-3, density rel L2 <= 1e-5, velocity rel L2 <= 1e-3, bulk properties rel <= 1e-4" # metrics and tolerances
+  nvidia_available: false # true if an NVIDIA card is available for comparison
+autonomy:
+  mode: "full"            # hitl | autonomous
+  contact: "this agent session" # how to reach the human
+budgets:
+  deadline: "none"
+  iterations: 20
+  llm_spend: "unlimited"  # USD, or unlimited (the human's decision: not capped); nothing in the core enforces it
+  gpu_credits: 0          # USD
+optimization:
+  hyperloom: "none"       # required | wanted | none
+  metric: "none"
+  gain_is_acceptance: false
+  level: "L1"             # L1 | L2 | L3: the port level aimed at; the person's answer. With L1,
+                          # go_threshold, attempt, budget and machine.own_local_card need no answer
+  go_threshold: {"L2": 1.05, "L3": 1.15} # per level: {L2: X, L3: Y}; a level is go when its forecast upper bound
+                          # reaches it; proposed {L2: 1.05, L3: 1.15}
+  attempt: null           # always | by_forecast: attempt every level, or only those the forecast calls go
+  budget: null            # spend, the person's only: {L2: {hours: H, attempts: N}, L3: {...}}
+confidentiality:
+  external_llm: true      # may code and data go to an external LLM provider
+  rented_machine: true    # may code and data go to a rented machine
+data:
+  sets: ["input/geometry/bentheimer_in10_240_240_240_out10.dat", "input/geometry/tube_sphere.dat"] # list of test data sets
+  may_leave_host: true
+machine:
+  shared: true
+  sudo: false
+  containers: true
+  network: true
+  own_local_card: false   # a mirror: core.scope propose copies the host's own-card claim here.
+                          # No gate reads it: the claim itself (core.own_card) stops the series
+git:
+  remote: "https://github.com/konkolchin/MF-LBM-CUDA-HIP-claude" # where the project repository lives
+  agent_may: ["commit", "push"] # list of what the agent may do in git
+done:
+  definition: "verdict 0 reproduced on the Instinct target" # what counts as done
+  recipients: ["kkolchin4: the patch series and the verdict"] # list of who receives what
