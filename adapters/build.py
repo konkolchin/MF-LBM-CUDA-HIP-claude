@@ -1,32 +1,55 @@
 #!/usr/bin/env python3.10
-"""The build adapter of this project -- a stub until it is written.
+"""The build adapter of the mf project (contract: .core/contracts/README.md, section 4).
 
-Contract: no document. Invocation:
+    build.py TREE materialise|build|install --prefix DIR [--target T]
 
-    build materialise|build|install --prefix DIR [--target T]
+TREE is the core's {tree:mf}: the pinned MF-LBM-CUDA commit plus the patch
+series. `build` compiles it with HIP for the target's arch in both precisions
+into DIR/sp and DIR/dp (adapters/mf_build.py). `install` does the same (the
+library installs nothing beyond its executable). `materialise` has nothing to
+do: the core materialises the tree.
 
-The contract is described in .core/contracts/README.md. Exit 0 means it ran
-and wrote its document; exit 2 means it could not run. This stub always exits
-2, so the core reads it as "could not run" and nothing can pass through it.
-
-Device flags: the device compiler flags patches/runtime.yaml keeps
-(build.device_flags) reach this adapter in AEC_DEVICE_FLAGS, joined by spaces;
-build.env reaches it as plain variables. Pass device_flags() to the device
-compiler after the project's own flags -- for example
-cmake -DCMAKE_HIP_FLAGS="<own flags> <device_flags()>", or
-hipcc <own flags> <device_flags()> -c ... A build that drops them builds
-another recipe than the one its evidence is counted under.
+Exit 0 built; 1 the build ran and failed (the compiler's output on stdout);
+2 it could not run.
 """
-import os
+from __future__ import annotations
+
+import argparse
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mf_build  # noqa: E402
 
 
-def device_flags() -> list[str]:
-    """The kept device compiler flags, in their order; [] when the runtime keeps none. Each flag
-    is one word (core.levels.FLAG_ALLOWED), so a split on spaces is exact."""
-    return os.environ.get("AEC_DEVICE_FLAGS", "").split()
+def main(argv: list[str]) -> int:
+    p = argparse.ArgumentParser(prog="build.py")
+    p.add_argument("tree", type=Path)
+    p.add_argument("verb", choices=("materialise", "build", "install"))
+    p.add_argument("--prefix", type=Path, required=True)
+    p.add_argument("--target", default="gfx1100")
+    try:
+        a = p.parse_args(argv)
+    except SystemExit:
+        return 2
+    if a.verb == "materialise":
+        return 0
+    try:
+        a.prefix.mkdir(parents=True, exist_ok=True)
+        failed = False
+        for precision in ("sp", "dp"):
+            ok, log, exe = mf_build.build(a.tree, a.prefix, a.target, precision)
+            print(f"==== build {precision} ====")
+            print(log)
+            if not ok:
+                failed = True
+                break
+            print(f"built {exe}")
+    except mf_build.CouldNotRun as e:
+        print(f"build adapter: could not run: {e}", file=sys.stderr)
+        return 2
+    return 1 if failed else 0
 
 
-print("build adapter: not implemented yet -- write adapters/build.py "
-      "against .core/contracts/README.md", file=sys.stderr)
-sys.exit(2)
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

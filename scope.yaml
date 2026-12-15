@@ -25,9 +25,9 @@ answered:
   "correctness.nvidia_available": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was probe: lspci on this host, 2026-12-15: only AMD Navi 31 (RX 7900 XTX) and Raphael iGPU, no NVIDIA device)"
   "data.sets": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: input/geometry/, input/simulation_control.txt geo_file_path_)"
   "library.out_of_scope": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: README.md (Potential future upgrades: Multi-GPU), input/simulation_control.txt)"
-  "correctness.reference_source": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was web: https://github.com/lanl/MF-LBM (original LANL MF-LBM, BSD-3, same color-gradient CSF model; the CUDA version follows its syntax and naming per README) run on the CPU in double precision as the independent reference)"
+  "correctness.reference_source": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: adapters/reference.py and notes/reference-crosscheck.md (MF-LBM-CUDA ad6073c unmodified source executed on the CPU through adapters/reference/cpu_shim; D09))"
   "library.workload": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: README.md, input/simulation_control.txt, input/Geometry_File_Path.txt, includes/solver_precision.h)"
-  "correctness.tolerances": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was web: https://github.com/lanl/MF-LBM and https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA (no tests or tolerances upstream); agent proposal from FP64/FP32 round-off over 1000 LBM steps)"
+  "correctness.tolerances": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was repo: notes/reference-crosscheck.md (correct-build spread measured 2026-12-16 on CPU builds of MF-LBM-CUDA ad6073c); agent proposal D10)"
   "machine.sudo": "person: kkolchin4, in chat (\"For 1-4 your proposed choices are OK. For 5 - yes.\") (confirmed; was probe: core.probe_host --tools, sudo password_required)"
   "machine.containers": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was probe: core.probe_host --tools, docker present)"
   "delivery.per_target": "delegated: level full, set by kkolchin4 at 2026-12-15T21:18:11+00:00 (confirmed; was default: one delivery for all targets)"
@@ -85,7 +85,7 @@ rights:
   distribution_model: "upstream licence"
 correctness:
   reference_source: "cpu" # cpu | cuda | analytical
-  tolerances: "after 1000 steps vs the CPU double-precision reference - DOUBLE build: phase field phi max abs diff <= 1e-9, density rel L2 <= 1e-9, velocity rel L2 <= 1e-8, bulk properties (saturation, flow rate) rel <= 1e-8; SINGLE build: phi max abs <= 1e-3, density rel L2 <= 1e-5, velocity rel L2 <= 1e-3, bulk properties rel <= 1e-4" # metrics and tolerances
+  tolerances: "Judged on scalar metrics of the full flow field after 1000 steps (per field sum, L2 norm, z-slab means, fixed probe points; saturation and mean flow), against the library unmodified source run on the CPU in double precision. Per metric the tolerance is the larger of a floor and 10x the largest difference that alternative correct CPU builds of the same source (FMA contraction; single precision) show in that metric group. Floors - DOUBLE build: phi 1e-9 abs, density 1e-9 rel, velocity 1e-8 (rel for norms, on the field RMS scale otherwise), bulk 1e-8 rel; SINGLE build vs the double reference: phi 1e-3, density 1e-5, velocity 1e-3, bulk 1e-4. A metric whose tolerance would exceed 5% rel or a tenth of its own scale is not frozen (listed in refs/reference_values.json)" # metrics and tolerances
   nvidia_available: false # true if an NVIDIA card is available for comparison
 autonomy:
   mode: "full"            # hitl | autonomous

@@ -1,0 +1,13 @@
+diff --git a/input/simulation_control.txt b/input/simulation_control.txt
+index 361e95f..d27c037 100644
+--- a/input/simulation_control.txt
++++ b/input/simulation_control.txt
+@@ -52,7 +52,7 @@ steady_state_option 3
+ # used in steady state simulation. 
+ # default is 1d-6, use 1d-4 or 1d-3 instead for steady-state-option 3 to reduce simulation
+ # time and deal with fluctuation
+-convergence_criteria 1e-4
++convergence_criteria 1e-1
+ 
+ # output field data precision (simulation is always double precision): 
+ # 0 - single precision; 1 - double precision

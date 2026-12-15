@@ -1,1 +1,2 @@
 {"answer": "full", "at": "2026-12-15T21:18:11+00:00", "decided_by": "kkolchin4", "delegable": false, "question": "set_autonomy_mode", "rationale": "the human sets the autonomy switch to full"}
+{"answer": "{\"announcement\": \"ann-8df5a5716364\", \"choice\": \"wait\"}", "at": "2026-12-15T22:03:04+00:00", "decided_by": "kkolchin4", "delegable": false, "question": "answer_gpu_announcement", "rationale": "wait until the card is free, then run"}

@@ -1,4 +1,4 @@
-<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 66cfa69e108a81add59b9ccc69c2505d7f498ea1da67bc038b348eea944e1a73 -->
+<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 10fc8322ba7f48d2034d1a29016ab0783d15c3d42dab24f1110de049fbc03580 -->
 # Decisions
 
 The agent's choices, newest last. Each is one the agent made itself; to overturn one, say `revert Dnn`. The person's reserved decisions are not here: they are signed and recorded by the approve commands.
@@ -13,7 +13,7 @@ The agent's choices, newest last. Each is one the agent made itself; to overturn
 - consequence: the reference is generated once for 1000 steps; longer runs are out of scope
 - to overturn: say `revert D01`
 
-## D02: What is the correctness reference?
+## D02: What is the correctness reference? -- REVERTED 2026-12-15T22:13:39Z
 
 - at: 2026-12-15T21:19:20Z, phase: -, gate: initial-choices at level full, decided by: agent
 - option a: original LANL MF-LBM (Fortran) on the CPU, double precision  **(chosen)**
@@ -21,7 +21,7 @@ The agent's choices, newest last. Each is one the agent made itself; to overturn
 - option c: a CPU re-implementation of the CUDA kernels written by the agent
 - why: no NVIDIA card on this host (lspci); LANL MF-LBM is an independent code of the same model and is BSD-3
 - consequence: the reference build is part of the adapt phase; if the two codes differ in a deck option, the reference adapter maps the deck, not the library
-- to overturn: say `revert D02`
+- reverted by person: cross-check 2026-12-15: LANL MF-LBM and MF-LBM-CUDA differ beyond round-off from step 1 at the fluid interface (z 5-10) and the outlet (phi max diff 0.12, rel L2 1e-2 at step 1000 on tube_sphere), besides the documented body-force deviation; the two codes are not the same computation, so LANL cannot carry a round-off bar; choices that depend on it, to look at again: D07
 
 ## D03: Which tolerances decide a correct port?
 
@@ -58,3 +58,45 @@ The agent's choices, newest last. Each is one the agent made itself; to overturn
 - why: lspci shows no NVIDIA device on this host
 - consequence: no CUDA comparison run; the CPU reference is the only judge
 - to overturn: say `revert D06`
+
+## D07: LANL MF-LBM sets a body force under the pressure inlet; MF-LBM-CUDA zeroes it (author's marked deviation, Init_multiphase.cpp:202). How does the reference handle it? -- REVERTED 2026-12-15T22:13:39Z
+
+- at: 2026-12-15T21:57:12Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: align the LANL reference with a one-line, documented reference-side patch (force_Z = 0 under inlet_BC 2)  **(chosen)**
+- option b: change the workload to the velocity inlet (inlet_BC 1)
+- option c: write an own CPU re-implementation instead of LANL
+- why: keeps the shipped deck (D01) and an independent code; the deviation is the library author's deliberate, documented choice
+- consequence: adapters/reference/lanl-0001-pressure-inlet-zero-body-force.patch is part of the frozen reference build; any further unmarked deviation is found by the pre-freeze cross-check
+- depends on: D02
+- reverted by person: D02 reverted: the LANL alignment patch is no longer part of the reference; choices that depend on it, to look at again: none
+
+## D08: How are the field tolerances (D03) expressed as frozen scalar metrics, which the core judges itself?
+
+- at: 2026-12-15T21:57:12Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: per field: sum and L2 norm (rel), z-slab means and fixed probe-point values (abs, scaled by the field's RMS), plus saturation and flow rate  **(chosen)**
+- option b: the run adapter reads refs/ fields and reports the max diff itself
+- why: every comparison stays in the core against the hashed refs/; an adapter that reads refs/ is not covered by the freeze checks
+- consequence: the frozen expected.json lists a few hundred scalar metrics per precision; no adapter reads refs/
+- depends on: D03
+- to overturn: say `revert D08`
+
+## D09: What is the correctness reference, now that LANL MF-LBM is not round-off equivalent to MF-LBM-CUDA?
+
+- at: 2026-12-15T22:13:39Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: the library's own unmodified CUDA source at ad6073c, executed on the CPU (g++, OpenMP) through a CUDA-runtime shim; kernels run per (block, thread), exact since they share no memory and never synchronise; double precision  **(chosen)**
+- option b: LANL MF-LBM with tolerances widened to the observed model difference (~1e-2)
+- option c: an NVIDIA run of the original
+- why: no NVIDIA card here; a 1e-2 bar would miss real port defects; the CPU execution of the unmodified upstream source agrees with a mechanical HIP build on gfx1100 to 5.7e-14 (phi) and 1.3e-15 (density) after 1000 steps, so the D03 bar is both reachable and tight
+- consequence: the reference is independent of the GPU and of the patch series (built from the pinned, unpatched source with only a runtime shim and a launch-syntax rewrite), but not of the upstream algorithm: it judges the port, not the physics. LANL stays as a physical sanity check in notes/, outside the frozen bar
+- to overturn: say `revert D09`
+
+## D10: The D03 double-precision bar (1e-9) cannot hold on Bentheimer: correct CPU builds of the unmodified source differ by phi 3e-4 there after 1000 steps (from step 100 on), and single precision diverges O(1) pointwise. How is the bar set?
+
+- at: 2026-12-15T23:17:12Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: per metric: max(D03 floor, 10x the largest difference alternative correct CPU builds show in its group); metrics needing more than 5% rel or a tenth of their scale are not frozen  **(chosen)**
+- option b: shorten the Bentheimer run
+- option c: drop Bentheimer from the reference
+- why: the spread starts within 100 steps, so shortening does not help; the rule keeps the D03 floor wherever correct builds agree to round-off (tube_sphere DP stays at 1e-9) and is calibrated on reference-vs-reference evidence only, never on the port
+- consequence: 461 frozen metrics, 67 not frozen (single-precision Bentheimer point values and velocity norms, listed in refs/reference_values.json); the GPU prototype passes all 461, worst at 0.60 of its tolerance
+- depends on: D09
+- to overturn: say `revert D10`
