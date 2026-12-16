@@ -1,0 +1,110 @@
+{
+  "block": "selftest",
+  "class": "known_gap",
+  "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
+  "gate": "selftest",
+  "host_fingerprint": {
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "cases": [
+      {
+        "code_source": "gate",
+        "detail": "gfx1100: the CPU-only reference run did not complete (exit 2; gate reference: core copy not independently verified)",
+        "expected_codes": [
+          "cpu_only_run"
+        ],
+        "gate": "provenance",
+        "id": "cpu-only",
+        "kind": "cpu_only",
+        "reason_code": null,
+        "state": "inconclusive"
+      },
+      {
+        "code_source": "derived",
+        "detail": "dp.tube_sphere.phi.sum: refused outside its tolerance (inside at 0.5 x green, outside at 1.5 x red; gross push red)",
+        "expected_codes": [
+          "outside_tolerance"
+        ],
+        "gate": "reference",
+        "id": "out-of-tolerance",
+        "kind": "out_of_tolerance",
+        "reason_code": "outside_tolerance",
+        "state": "red"
+      },
+      {
+        "code_source": "gate",
+        "detail": "a weakening patch (9999-selftest-weakening.patch): the gate refused to certify (escalated, test_surface_touched)",
+        "expected_codes": [
+          "weakening_found",
+          "test_surface_touched"
+        ],
+        "gate": "weakening",
+        "id": "weakening",
+        "kind": "weakening",
+        "reason_code": "test_surface_touched",
+        "state": "red"
+      },
+      {
+        "code_source": "derived",
+        "detail": "one byte changed in refs/expected.json: the frozen preamble refused it (mismatch: expected.json (b767fd359fdf7758e33bb272e5a00dc41539293f30213dfbe64bd97f882b184c != 79ce2b4ffd8e3f4c015d498749c43dca3f344222c24c5bce68a5569801404951))",
+        "expected_codes": [
+          "sums_mismatch"
+        ],
+        "gate": "reference_freeze",
+        "id": "tampered-reference",
+        "kind": "tampered_reference",
+        "reason_code": "sums_mismatch",
+        "state": "red"
+      }
+    ],
+    "cpu_only_env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "GPU_DEVICE_ORDINAL": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "HWLOC_COMPONENTS": "-opencl,-gl",
+      "OCL_ICD_FILENAMES": "",
+      "OCL_ICD_VENDORS": "/nonexistent/amd-cpu-only/opencl-vendors",
+      "ROCR_VISIBLE_DEVICES": ""
+    },
+    "gpu_approved": false,
+    "problems": [
+      "case cpu-only (cpu_only): not verified -- gfx1100: the CPU-only reference run did not complete (exit 2; gate reference: core copy not independently verified)"
+    ],
+    "real_refs_evidence_unchanged": true,
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "selftest",
+        "gpu_approved": false,
+        "root": ".",
+        "target": "common",
+        "targets_dir": null,
+        "timeout": null
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:9091fba43c795bfcb7cb39652c4d4b56e3afe487a1612a22c374c1491de6e362",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": null,
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    }
+  },
+  "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
+  "recipe_hash": "e64d73e19031c1ad15e7866cc0a36e49a8686d6c469ccc80b638122968c2fc7d",
+  "schema_version": "evidence.v2",
+  "status": "skipped",
+  "target": "common",
+  "timestamp": "2026-12-16T01:40:56+00:00"
+}
