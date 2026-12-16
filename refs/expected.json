@@ -1,0 +1,2579 @@
+{
+ "schema_version": "reference_expected.v1",
+ "metrics": [
+  {
+   "name": "dp.tube_sphere.phi.sum",
+   "reference": 148563.62598988344,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.phi.l2",
+   "reference": 471.4315425651068,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.sum",
+   "reference": 230213.27385936576,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.l2",
+   "reference": 480.2201758657674,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_X.sum",
+   "reference": -1.0607313638555382e-13,
+   "tolerance": 2.099762788245635e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_X.l2",
+   "reference": 0.43800604492236384,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Y.sum",
+   "reference": 1.0400187655523752e-13,
+   "tolerance": 2.099762788245635e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Y.l2",
+   "reference": 0.4380060449223639,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.sum",
+   "reference": 2092.6307536054555,
+   "tolerance": 2.2816779135686507e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.l2",
+   "reference": 4.759531525672533,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab00_mean",
+   "reference": -0.9997449772767621,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab01_mean",
+   "reference": 0.3279414397460012,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab02_mean",
+   "reference": 0.9999978126241672,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab03_mean",
+   "reference": 0.9999998885837994,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab04_mean",
+   "reference": 0.9999999516937699,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab05_mean",
+   "reference": 0.9999999834290778,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab06_mean",
+   "reference": 0.9999999950187886,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.slab07_mean",
+   "reference": 0.9999999995177331,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab00_mean",
+   "reference": 1.0022487413963903,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab01_mean",
+   "reference": 1.0021927246128093,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab02_mean",
+   "reference": 1.0026764312874736,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab03_mean",
+   "reference": 1.002381590529782,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab04_mean",
+   "reference": 1.0019044637205659,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab05_mean",
+   "reference": 1.0014391224424222,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab06_mean",
+   "reference": 1.000871170022086,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.slab07_mean",
+   "reference": 1.0002483527198356,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab00_mean",
+   "reference": 0.008195138861471551,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab01_mean",
+   "reference": 0.008996022005899903,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab02_mean",
+   "reference": 0.009086129371829395,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab03_mean",
+   "reference": 0.009704401847406764,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab04_mean",
+   "reference": 0.009767382249660348,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab05_mean",
+   "reference": 0.009286595252794752,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab06_mean",
+   "reference": 0.009366360266645357,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.slab07_mean",
+   "reference": 0.008638653101573211,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe00",
+   "reference": 0.999999943449904,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe01",
+   "reference": 0.9999999620736513,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe02",
+   "reference": 0.9999998210095253,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe03",
+   "reference": 0.9999999037423473,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe04",
+   "reference": 0.9999998740512981,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe05",
+   "reference": 0.9989354802088518,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe06",
+   "reference": 0.9999999150679398,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe07",
+   "reference": 1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe08",
+   "reference": 0.9999999959639962,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe09",
+   "reference": -0.9972879680964559,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe10",
+   "reference": 0.9995225838364389,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe11",
+   "reference": -1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe12",
+   "reference": 0.9999999111498813,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe13",
+   "reference": 0.9999999961183379,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe14",
+   "reference": -0.9999948751596044,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe15",
+   "reference": 0.9999999857654365,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe16",
+   "reference": -1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe17",
+   "reference": 0.999999828154744,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe18",
+   "reference": 0.9999999608542909,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe19",
+   "reference": 1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe20",
+   "reference": 0.9999998779877151,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe21",
+   "reference": 0.9999999914465453,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe22",
+   "reference": 0.9999998241476841,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe23",
+   "reference": 0.9999999955187979,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe24",
+   "reference": -0.8712545225009852,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe25",
+   "reference": 1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe26",
+   "reference": 0.9999998699543883,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe27",
+   "reference": 1.0,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe28",
+   "reference": 0.9999999954740612,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe29",
+   "reference": 0.9999999845851272,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe30",
+   "reference": 0.9999967539155127,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.phi.probe31",
+   "reference": -0.9996870092405928,
+   "tolerance": 1e-09,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe00",
+   "reference": 1.0020225483275254,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe01",
+   "reference": 1.0019242750179609,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe02",
+   "reference": 1.0026222817242612,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe03",
+   "reference": 1.0023243674425732,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe04",
+   "reference": 1.002467040667206,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe05",
+   "reference": 1.0026804510693341,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe06",
+   "reference": 1.0023078840155748,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe07",
+   "reference": 1.0002209904595185,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe08",
+   "reference": 1.0008545647139508,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe09",
+   "reference": 1.0017864858599344,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe10",
+   "reference": 1.0030005874906711,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe11",
+   "reference": 1.0026666666666666,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe12",
+   "reference": 1.0021778542401454,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe13",
+   "reference": 1.0008568006566834,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe14",
+   "reference": 1.00187486204768,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe15",
+   "reference": 1.0013684198320467,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe16",
+   "reference": 1.0026666666666664,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe17",
+   "reference": 1.0026556917100198,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe18",
+   "reference": 1.0018325300471556,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe19",
+   "reference": 1.0000623363839924,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe20",
+   "reference": 1.0024891589246108,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe21",
+   "reference": 1.001134240623083,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe22",
+   "reference": 1.0027476444433572,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe23",
+   "reference": 1.0008411672589594,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe24",
+   "reference": 1.0017396720203537,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe25",
+   "reference": 1.000063021583611,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe26",
+   "reference": 1.0024473259253508,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe27",
+   "reference": 1.000386255746727,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe28",
+   "reference": 1.0008423425177295,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe29",
+   "reference": 1.001449278757149,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe30",
+   "reference": 1.0029869753624736,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.density.probe31",
+   "reference": 1.0019238355570332,
+   "tolerance": 1e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe00",
+   "reference": 0.013653941361016676,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe01",
+   "reference": 0.0022950721720053635,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe02",
+   "reference": 0.010191186078030266,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe03",
+   "reference": 0.010968449991345395,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe04",
+   "reference": 0.010315174588440468,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe05",
+   "reference": 0.009254424927050907,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe06",
+   "reference": 0.001290059613472866,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe07",
+   "reference": 0.007032104531796006,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe08",
+   "reference": 0.0074784528879606495,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe09",
+   "reference": 0.011028529507422904,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe10",
+   "reference": 0.0019645151162518333,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe11",
+   "reference": 2.105547293060339e-05,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe12",
+   "reference": 0.014723457900403929,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe13",
+   "reference": 0.003307102200031435,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe14",
+   "reference": 0.00850083904312506,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe15",
+   "reference": 0.013122250668269107,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe16",
+   "reference": 0.005478040350499789,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe17",
+   "reference": 0.006949766079828364,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe18",
+   "reference": 0.014059754140445545,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe19",
+   "reference": 0.012651550834889771,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe20",
+   "reference": 0.0010104423383527905,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe21",
+   "reference": 0.012817704161865066,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe22",
+   "reference": 0.01006636944489848,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe23",
+   "reference": 0.011751899084473823,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe24",
+   "reference": 0.009149874514290682,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe25",
+   "reference": 0.0108319824100834,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe26",
+   "reference": 0.013466394491991438,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe27",
+   "reference": 0.012924895270615622,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe28",
+   "reference": 0.011707287395846385,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe29",
+   "reference": 0.011611576519005552,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe30",
+   "reference": 0.009666892130832263,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.velocity_Z.probe31",
+   "reference": 0.012106005386898584,
+   "tolerance": 9.928281379750107e-11,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.tube_sphere.saturation_fluid1",
+   "reference": 0.9429315696232103,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.tube_sphere.mean_velocity_Z",
+   "reference": 0.009360826586402296,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.phi.sum",
+   "reference": 2720266.6480598515,
+   "tolerance": 3.5840394281697015e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.phi.l2",
+   "reference": 1886.740932451939,
+   "tolerance": 2.4925322813116123e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.sum",
+   "reference": 3692014.1783361943,
+   "tolerance": 2.3276403754946397e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.l2",
+   "reference": 1927.0569117968182,
+   "tolerance": 2.3679944454239334e-09,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.velocity_X.sum",
+   "reference": -95.44163820275485,
+   "tolerance": 0.00012576484948567668,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_X.l2",
+   "reference": 2.590702800802018,
+   "tolerance": 9.610980821431561e-06,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Y.sum",
+   "reference": 4.422543813568732,
+   "tolerance": 0.0016773220410648548,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Y.l2",
+   "reference": 2.450754919824385,
+   "tolerance": 6.113554757245313e-06,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.sum",
+   "reference": 1357.3856328293305,
+   "tolerance": 0.000436588979937369,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.l2",
+   "reference": 3.2036503908042366,
+   "tolerance": 3.961352364782995e-06,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab00_mean",
+   "reference": -0.1997454814568131,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab01_mean",
+   "reference": 0.9999999846837887,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab02_mean",
+   "reference": 0.999999999954909,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab03_mean",
+   "reference": 0.9999999999999978,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab04_mean",
+   "reference": 1.0,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab05_mean",
+   "reference": 1.0,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab06_mean",
+   "reference": 1.0,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.slab07_mean",
+   "reference": 1.0,
+   "tolerance": 1.230552357234238e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.density.slab00_mean",
+   "reference": 1.0141866705361675,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab01_mean",
+   "reference": 1.0160605624141907,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab02_mean",
+   "reference": 1.008541227273037,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab03_mean",
+   "reference": 1.0051594344551318,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab04_mean",
+   "reference": 1.0019857711704057,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab05_mean",
+   "reference": 1.0001857771249363,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab06_mean",
+   "reference": 1.0002460317196156,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.slab07_mean",
+   "reference": 1.000027324729206,
+   "tolerance": 1.0865556852678138e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab00_mean",
+   "reference": 0.00044071957196721275,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab01_mean",
+   "reference": 0.0011957976721861554,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab02_mean",
+   "reference": 0.0009454194530789847,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab03_mean",
+   "reference": 0.0006389088637778339,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab04_mean",
+   "reference": 0.00035134267343966236,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab05_mean",
+   "reference": 0.00011238529663701443,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab06_mean",
+   "reference": -5.085147295700067e-06,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.slab07_mean",
+   "reference": -1.764455194795508e-05,
+   "tolerance": 4.5917184225870156e-10,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe00",
+   "reference": 0.9999999999999899,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe01",
+   "reference": 0.9999999966559345,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe02",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe03",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe04",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe05",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe06",
+   "reference": -0.9999999248353272,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe07",
+   "reference": 0.9999999762851737,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe08",
+   "reference": 0.9999999999989702,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe09",
+   "reference": 0.9999999982645503,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe10",
+   "reference": -0.9870786661590768,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe11",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe12",
+   "reference": -1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe13",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe14",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe15",
+   "reference": 0.9999999999999929,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe16",
+   "reference": 0.9999999040572295,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe17",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe18",
+   "reference": 0.8483691670850215,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe19",
+   "reference": 0.9999999825093948,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe20",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe21",
+   "reference": 0.999999988486184,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe22",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe23",
+   "reference": -1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe24",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe25",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe26",
+   "reference": 0.9429169700579911,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe27",
+   "reference": 0.9999999780612852,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe28",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe29",
+   "reference": 0.9999999996449636,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe30",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.phi.probe31",
+   "reference": 1.0,
+   "tolerance": 6.673219221653426e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.density.probe00",
+   "reference": 1.0057011002874587,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe01",
+   "reference": 1.0180217951936494,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe02",
+   "reference": 1.0000049566729439,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe03",
+   "reference": 1.0000077474470501,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe04",
+   "reference": 1.0000269226002494,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe05",
+   "reference": 1.0006547133954504,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe06",
+   "reference": 1.008503269390999,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe07",
+   "reference": 1.0183090354671156,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe08",
+   "reference": 1.0120446805906267,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe09",
+   "reference": 1.0148744761719986,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe10",
+   "reference": 1.0090524951751085,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe11",
+   "reference": 1.0008485127734972,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe12",
+   "reference": 1.0086666666666668,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe13",
+   "reference": 1.0008393303006462,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe14",
+   "reference": 1.0003881743062315,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe15",
+   "reference": 1.005616413354876,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe16",
+   "reference": 1.0184609006503513,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe17",
+   "reference": 1.000008689351305,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe18",
+   "reference": 1.023629832876033,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe19",
+   "reference": 1.0174374615842017,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe20",
+   "reference": 1.0000009178225786,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe21",
+   "reference": 1.0291109573701471,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe22",
+   "reference": 1.0057598087974642,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe23",
+   "reference": 1.0086666666666664,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe24",
+   "reference": 1.0001369788005712,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe25",
+   "reference": 1.0001263865495373,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe26",
+   "reference": 1.023167850830757,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe27",
+   "reference": 1.029146813567722,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe28",
+   "reference": 1.0003207201704827,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe29",
+   "reference": 1.0154614219758569,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe30",
+   "reference": 1.0080791008158223,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.density.probe31",
+   "reference": 1.0001168205720194,
+   "tolerance": 2.8652029827584717e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe00",
+   "reference": 0.000563775610416678,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe01",
+   "reference": 0.00015521748241484334,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe02",
+   "reference": 7.697281146218371e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe03",
+   "reference": 4.65751693179417e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe04",
+   "reference": 0.00010650263284043421,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe05",
+   "reference": 0.0003623987978597365,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe06",
+   "reference": 0.0031441911338677964,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe07",
+   "reference": 0.0022866544368622677,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe08",
+   "reference": -6.999524769485399e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe09",
+   "reference": 0.001948860450474682,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe10",
+   "reference": -0.0013044409393477183,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe11",
+   "reference": 0.0002202964110445127,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe12",
+   "reference": -0.004410351042292198,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe13",
+   "reference": 1.7691839024336353e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe14",
+   "reference": 4.140024980103796e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe15",
+   "reference": 0.0008599542530765836,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe16",
+   "reference": 0.00017506657557413152,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe17",
+   "reference": 4.171737312499979e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe18",
+   "reference": 8.245786669527284e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe19",
+   "reference": 5.771140677329756e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe20",
+   "reference": -1.1594907257689302e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe21",
+   "reference": 6.161901084572596e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe22",
+   "reference": 0.00018321950507721452,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe23",
+   "reference": 0.0015022343094049373,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe24",
+   "reference": 5.138860894315922e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe25",
+   "reference": 5.262086586604875e-06,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe26",
+   "reference": -0.00017235065971621014,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe27",
+   "reference": 1.5067342010732787e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe28",
+   "reference": 1.2680717006524622e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe29",
+   "reference": 0.002248927077997398,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe30",
+   "reference": 0.004227290540575305,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.velocity_Z.probe31",
+   "reference": 3.3934094635201806e-05,
+   "tolerance": 4.488451209750527e-07,
+   "kind": "abs"
+  },
+  {
+   "name": "dp.bentheimer.saturation_fluid1",
+   "reference": 0.99699262689993,
+   "tolerance": 1e-08,
+   "kind": "rel"
+  },
+  {
+   "name": "dp.bentheimer.mean_velocity_Z",
+   "reference": 0.0004945803584913774,
+   "tolerance": 1.4506527743113557e-07,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.phi.sum",
+   "reference": 148563.62598988344,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.phi.l2",
+   "reference": 471.4315425651068,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.sum",
+   "reference": 230213.27385936576,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.l2",
+   "reference": 480.2201758657674,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_X.sum",
+   "reference": -1.0607313638555382e-13,
+   "tolerance": 0.20997627882456346,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_X.l2",
+   "reference": 0.43800604492236384,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Y.sum",
+   "reference": 1.0400187655523752e-13,
+   "tolerance": 0.2099762788245635,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Y.l2",
+   "reference": 0.4380060449223639,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.sum",
+   "reference": 2092.6307536054555,
+   "tolerance": 2.2816779135686507,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.l2",
+   "reference": 4.759531525672533,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab00_mean",
+   "reference": -0.9997449772767621,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab01_mean",
+   "reference": 0.3279414397460012,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab02_mean",
+   "reference": 0.9999978126241672,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab03_mean",
+   "reference": 0.9999998885837994,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab04_mean",
+   "reference": 0.9999999516937699,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab05_mean",
+   "reference": 0.9999999834290778,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab06_mean",
+   "reference": 0.9999999950187886,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.slab07_mean",
+   "reference": 0.9999999995177331,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab00_mean",
+   "reference": 1.0022487413963903,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab01_mean",
+   "reference": 1.0021927246128093,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab02_mean",
+   "reference": 1.0026764312874736,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab03_mean",
+   "reference": 1.002381590529782,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab04_mean",
+   "reference": 1.0019044637205659,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab05_mean",
+   "reference": 1.0014391224424222,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab06_mean",
+   "reference": 1.000871170022086,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.slab07_mean",
+   "reference": 1.0002483527198356,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab00_mean",
+   "reference": 0.008195138861471551,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab01_mean",
+   "reference": 0.008996022005899903,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab02_mean",
+   "reference": 0.009086129371829395,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab03_mean",
+   "reference": 0.009704401847406764,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab04_mean",
+   "reference": 0.009767382249660348,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab05_mean",
+   "reference": 0.009286595252794752,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab06_mean",
+   "reference": 0.009366360266645357,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.slab07_mean",
+   "reference": 0.008638653101573211,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe00",
+   "reference": 0.999999943449904,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe01",
+   "reference": 0.9999999620736513,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe02",
+   "reference": 0.9999998210095253,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe03",
+   "reference": 0.9999999037423473,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe04",
+   "reference": 0.9999998740512981,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe05",
+   "reference": 0.9989354802088518,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe06",
+   "reference": 0.9999999150679398,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe07",
+   "reference": 1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe08",
+   "reference": 0.9999999959639962,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe09",
+   "reference": -0.9972879680964559,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe10",
+   "reference": 0.9995225838364389,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe11",
+   "reference": -1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe12",
+   "reference": 0.9999999111498813,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe13",
+   "reference": 0.9999999961183379,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe14",
+   "reference": -0.9999948751596044,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe15",
+   "reference": 0.9999999857654365,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe16",
+   "reference": -1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe17",
+   "reference": 0.999999828154744,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe18",
+   "reference": 0.9999999608542909,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe19",
+   "reference": 1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe20",
+   "reference": 0.9999998779877151,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe21",
+   "reference": 0.9999999914465453,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe22",
+   "reference": 0.9999998241476841,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe23",
+   "reference": 0.9999999955187979,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe24",
+   "reference": -0.8712545225009852,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe25",
+   "reference": 1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe26",
+   "reference": 0.9999998699543883,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe27",
+   "reference": 1.0,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe28",
+   "reference": 0.9999999954740612,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe29",
+   "reference": 0.9999999845851272,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe30",
+   "reference": 0.9999967539155127,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.phi.probe31",
+   "reference": -0.9996870092405928,
+   "tolerance": 0.001,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe00",
+   "reference": 1.0020225483275254,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe01",
+   "reference": 1.0019242750179609,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe02",
+   "reference": 1.0026222817242612,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe03",
+   "reference": 1.0023243674425732,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe04",
+   "reference": 1.002467040667206,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe05",
+   "reference": 1.0026804510693341,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe06",
+   "reference": 1.0023078840155748,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe07",
+   "reference": 1.0002209904595185,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe08",
+   "reference": 1.0008545647139508,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe09",
+   "reference": 1.0017864858599344,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe10",
+   "reference": 1.0030005874906711,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe11",
+   "reference": 1.0026666666666666,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe12",
+   "reference": 1.0021778542401454,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe13",
+   "reference": 1.0008568006566834,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe14",
+   "reference": 1.00187486204768,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe15",
+   "reference": 1.0013684198320467,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe16",
+   "reference": 1.0026666666666664,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe17",
+   "reference": 1.0026556917100198,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe18",
+   "reference": 1.0018325300471556,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe19",
+   "reference": 1.0000623363839924,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe20",
+   "reference": 1.0024891589246108,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe21",
+   "reference": 1.001134240623083,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe22",
+   "reference": 1.0027476444433572,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe23",
+   "reference": 1.0008411672589594,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe24",
+   "reference": 1.0017396720203537,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe25",
+   "reference": 1.000063021583611,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe26",
+   "reference": 1.0024473259253508,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe27",
+   "reference": 1.000386255746727,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe28",
+   "reference": 1.0008423425177295,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe29",
+   "reference": 1.001449278757149,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe30",
+   "reference": 1.0029869753624736,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.density.probe31",
+   "reference": 1.0019238355570332,
+   "tolerance": 1e-05,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe00",
+   "reference": 0.013653941361016676,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe01",
+   "reference": 0.0022950721720053635,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe02",
+   "reference": 0.010191186078030266,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe03",
+   "reference": 0.010968449991345395,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe04",
+   "reference": 0.010315174588440468,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe05",
+   "reference": 0.009254424927050907,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe06",
+   "reference": 0.001290059613472866,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe07",
+   "reference": 0.007032104531796006,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe08",
+   "reference": 0.0074784528879606495,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe09",
+   "reference": 0.011028529507422904,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe10",
+   "reference": 0.0019645151162518333,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe11",
+   "reference": 2.105547293060339e-05,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe12",
+   "reference": 0.014723457900403929,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe13",
+   "reference": 0.003307102200031435,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe14",
+   "reference": 0.00850083904312506,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe15",
+   "reference": 0.013122250668269107,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe16",
+   "reference": 0.005478040350499789,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe17",
+   "reference": 0.006949766079828364,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe18",
+   "reference": 0.014059754140445545,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe19",
+   "reference": 0.012651550834889771,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe20",
+   "reference": 0.0010104423383527905,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe21",
+   "reference": 0.012817704161865066,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe22",
+   "reference": 0.01006636944489848,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe23",
+   "reference": 0.011751899084473823,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe24",
+   "reference": 0.009149874514290682,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe25",
+   "reference": 0.0108319824100834,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe26",
+   "reference": 0.013466394491991438,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe27",
+   "reference": 0.012924895270615622,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe28",
+   "reference": 0.011707287395846385,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe29",
+   "reference": 0.011611576519005552,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe30",
+   "reference": 0.009666892130832263,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.velocity_Z.probe31",
+   "reference": 0.012106005386898584,
+   "tolerance": 9.928281379750108e-06,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.tube_sphere.saturation_fluid1",
+   "reference": 0.9429315696232103,
+   "tolerance": 0.0001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.tube_sphere.mean_velocity_Z",
+   "reference": 0.009360826586402296,
+   "tolerance": 0.00026077270655019735,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.phi.sum",
+   "reference": 2720266.6480598515,
+   "tolerance": 0.0026216866953058813,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.phi.l2",
+   "reference": 1886.740932451939,
+   "tolerance": 0.001,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.sum",
+   "reference": 3692014.1783361943,
+   "tolerance": 0.00015253961786059096,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.l2",
+   "reference": 1927.0569117968182,
+   "tolerance": 0.00015342397766562418,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.velocity_X.sum",
+   "reference": -95.44163820275485,
+   "tolerance": 123.95345607367773,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Y.sum",
+   "reference": 4.422543813568732,
+   "tolerance": 297.1557966445355,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.sum",
+   "reference": 1357.3856328293305,
+   "tolerance": 33.41865173106498,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab00_mean",
+   "reference": -0.1997454814568131,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab01_mean",
+   "reference": 0.9999999846837887,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab02_mean",
+   "reference": 0.999999999954909,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab03_mean",
+   "reference": 0.9999999999999978,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab04_mean",
+   "reference": 1.0,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab05_mean",
+   "reference": 1.0,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab06_mean",
+   "reference": 1.0,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.phi.slab07_mean",
+   "reference": 1.0,
+   "tolerance": 0.009001415196712714,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.density.slab00_mean",
+   "reference": 1.0141866705361675,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab01_mean",
+   "reference": 1.0160605624141907,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab02_mean",
+   "reference": 1.008541227273037,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab03_mean",
+   "reference": 1.0051594344551318,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab04_mean",
+   "reference": 1.0019857711704057,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab05_mean",
+   "reference": 1.0001857771249363,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab06_mean",
+   "reference": 1.0002460317196156,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.density.slab07_mean",
+   "reference": 1.000027324729206,
+   "tolerance": 0.0004770187167372894,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab00_mean",
+   "reference": 0.00044071957196721275,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab01_mean",
+   "reference": 0.0011957976721861554,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab02_mean",
+   "reference": 0.0009454194530789847,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab03_mean",
+   "reference": 0.0006389088637778339,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab04_mean",
+   "reference": 0.00035134267343966236,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab05_mean",
+   "reference": 0.00011238529663701443,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab06_mean",
+   "reference": -5.085147295700067e-06,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.velocity_Z.slab07_mean",
+   "reference": -1.764455194795508e-05,
+   "tolerance": 4.533336792599701e-05,
+   "kind": "abs"
+  },
+  {
+   "name": "sp.bentheimer.saturation_fluid1",
+   "reference": 0.99699262689993,
+   "tolerance": 0.00030133109091902806,
+   "kind": "rel"
+  },
+  {
+   "name": "sp.bentheimer.mean_velocity_Z",
+   "reference": 0.0004945803584913774,
+   "tolerance": 0.030355823111723728,
+   "kind": "rel"
+  }
+ ]
+}
