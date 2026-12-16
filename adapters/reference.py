@@ -362,11 +362,24 @@ def do_run(out: Path, target: str, tree: Path) -> int:
                 cmd = [prof, "--kernel-trace", "--output-format", "csv", "-d", str(trace),
                        "-o", "kernels", "--", str(exe)]
             r = subprocess.run(cmd, cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            logf = run_dir / f"run-{precision}-{case}.log"
-            logf.write_text(r.stdout)
+            output = r.stdout
             fp = field_path(run, cuda=True)
+            if prof and (r.returncode != 0 or not fp.is_file()):
+                # The profiler itself may not work where the run is (a sandbox without its
+                # interfaces): run once more without it. The program's result then stands on its
+                # own, and the provenance adapter finds no trace for this run.
+                shutil.rmtree(run)
+                mf_case.write_cuda_run(run, params)
+                if trace.exists():
+                    shutil.rmtree(trace)
+                first = f"--- under rocprofv3: exit {r.returncode}, reran without the profiler ---\n"
+                r = subprocess.run([str(exe)], cwd=run, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   text=True)
+                output = first + "\n".join(output.splitlines()[-40:]) + "\n--- without the profiler ---\n" + r.stdout
+            logf = run_dir / f"run-{precision}-{case}.log"
+            logf.write_text(output)
             if r.returncode != 0 or not fp.is_file():
-                tail = "\n".join(r.stdout.splitlines()[-30:])
+                tail = "\n".join(r.stdout.splitlines()[-30:])  # the last attempt's
                 raise RunFailed(f"{precision} {case}: exit {r.returncode}, field file "
                                 f"{'present' if fp.is_file() else 'absent'}\n{tail}")
             if mf_build.PRECISION_LINE[precision] not in r.stdout:

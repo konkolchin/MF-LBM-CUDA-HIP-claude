@@ -33,13 +33,24 @@ def device_flags() -> list[str]:
     return os.environ.get("AEC_DEVICE_FLAGS", "").split()
 
 
+# The arch of each target of this project, for a run where no profile is at hand (the
+# delivery_isolated copy carries adapters/ and refs/ only: no project, no core). A profile, when
+# present, decides; it must agree with this table.
+KNOWN_ARCH = {"gfx1100": "gfx1100"}
+
+
 def target_arch(target: str) -> str:
     for d in (PROJECT / "targets", PROJECT / ".core" / "amd" / "targets"):
         p = d / f"{target}.yaml"
         if p.is_file():
             m = re.search(r"^arch:\s*(\S+)\s*$", p.read_text(), re.M)
             if m:
+                if target in KNOWN_ARCH and KNOWN_ARCH[target] != m.group(1):
+                    raise CouldNotRun(f"target {target!r}: profile arch {m.group(1)} is not the "
+                                      f"adapter's {KNOWN_ARCH[target]}")
                 return m.group(1)
+    if target in KNOWN_ARCH:
+        return KNOWN_ARCH[target]
     raise CouldNotRun(f"no target profile with an arch for {target!r}")
 
 

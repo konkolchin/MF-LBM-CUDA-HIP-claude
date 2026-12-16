@@ -72,7 +72,7 @@
       "OCL_ICD_VENDORS": "/nonexistent/amd-cpu-only/opencl-vendors",
       "ROCR_VISIBLE_DEVICES": ""
     },
-    "gpu_approved": true,
+    "gpu_approved": false,
     "problems": [],
     "real_refs_evidence_unchanged": true,
     "run": {
@@ -80,14 +80,19 @@
         "budget_deadline": false,
         "cpu_only": false,
         "gate": "selftest",
-        "gpu_approved": true,
+        "gpu_approved": false,
         "root": ".",
         "target": "common",
         "targets_dir": null,
-        "timeout": 3570.0
+        "timeout": null
       },
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
-      "changed_since_freeze": [],
+      "changed_since_freeze": [
+        "project.adapters.build",
+        "project.adapters.provenance",
+        "project.adapters.reference",
+        "project.adapters.test_runner"
+      ],
       "core_copy": "not independently verified",
       "freeze_id": "sha256:bbb8f63ffdd64eac08bd0e2bc46574678379e5b62c4ba1c4e265063de3ce486e",
       "interpreter": "/usr/bin/python3.10",
@@ -104,5 +109,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-16T06:29:29+00:00"
+  "timestamp": "2026-12-16T06:33:29+00:00"
 }
