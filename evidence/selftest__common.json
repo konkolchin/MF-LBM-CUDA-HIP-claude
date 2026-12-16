@@ -1,6 +1,6 @@
 {
   "block": "selftest",
-  "class": "known_gap",
+  "class": "none",
   "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
   "gate": "selftest",
   "host_fingerprint": {
@@ -15,7 +15,7 @@
     "cases": [
       {
         "code_source": "gate",
-        "detail": "gfx1100: the CPU-only reference run did not complete (exit 2; gate reference: core copy not independently verified)",
+        "detail": "gfx1100: provenance over the CPU-only run: the gate refused to certify (void, cpu_only_run)",
         "expected_codes": [
           "cpu_only_run"
         ],
@@ -23,7 +23,7 @@
         "id": "cpu-only",
         "kind": "cpu_only",
         "reason_code": null,
-        "state": "inconclusive"
+        "state": "red"
       },
       {
         "code_source": "derived",
@@ -72,21 +72,19 @@
       "OCL_ICD_VENDORS": "/nonexistent/amd-cpu-only/opencl-vendors",
       "ROCR_VISIBLE_DEVICES": ""
     },
-    "gpu_approved": false,
-    "problems": [
-      "case cpu-only (cpu_only): not verified -- gfx1100: the CPU-only reference run did not complete (exit 2; gate reference: core copy not independently verified)"
-    ],
+    "gpu_approved": true,
+    "problems": [],
     "real_refs_evidence_unchanged": true,
     "run": {
       "args": {
         "budget_deadline": false,
         "cpu_only": false,
         "gate": "selftest",
-        "gpu_approved": false,
+        "gpu_approved": true,
         "root": ".",
         "target": "common",
         "targets_dir": null,
-        "timeout": null
+        "timeout": 3570.0
       },
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
@@ -102,9 +100,9 @@
     }
   },
   "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
-  "recipe_hash": "e64d73e19031c1ad15e7866cc0a36e49a8686d6c469ccc80b638122968c2fc7d",
+  "recipe_hash": "9883e1cb1701a3276de55aa5fcc19b153ab2c4a7858f31ccd21f0e0889d61a7d",
   "schema_version": "evidence.v2",
-  "status": "skipped",
+  "status": "pass",
   "target": "common",
-  "timestamp": "2026-12-16T01:40:56+00:00"
+  "timestamp": "2026-12-16T02:12:11+00:00"
 }

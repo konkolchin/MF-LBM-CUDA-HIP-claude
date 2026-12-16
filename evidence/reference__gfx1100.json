@@ -1,0 +1,3711 @@
+{
+  "block": "reference",
+  "class": "port",
+  "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
+  "gate": "reference",
+  "host_fingerprint": {
+    "device": {
+      "arch": "gfx1100",
+      "marketing_name": "Radeon RX 7900 XTX",
+      "pci_bus": "0000:03:00.0",
+      "uuid": "GPU-3b0e1119eaef27ea"
+    },
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "expected_sha256": "sha256:79ce2b4ffd8e3f4c015d498749c43dca3f344222c24c5bce68a5569801404951",
+    "freeze_notes": [],
+    "gpu_approval_covers": "reference/gfx1100",
+    "gpu_approved": true,
+    "judged_at": "0e7f3e023b3bcbffeca712ca98ebe254df60e03d",
+    "metrics": [
+      {
+        "kind": "rel",
+        "measured": 148563.62598988303,
+        "name": "dp.tube_sphere.phi.sum",
+        "ok": true,
+        "reference": 148563.62598988344,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 471.4315425651069,
+        "name": "dp.tube_sphere.phi.l2",
+        "ok": true,
+        "reference": 471.4315425651068,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 230213.27385936576,
+        "name": "dp.tube_sphere.density.sum",
+        "ok": true,
+        "reference": 230213.27385936576,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 480.2201758657673,
+        "name": "dp.tube_sphere.density.l2",
+        "ok": true,
+        "reference": 480.2201758657674,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 2.547250604889584e-13,
+        "name": "dp.tube_sphere.velocity_X.sum",
+        "ok": true,
+        "reference": -1.0607313638555382e-13,
+        "tolerance": 2.099762788245635e-06
+      },
+      {
+        "kind": "rel",
+        "measured": 0.4380060449223706,
+        "name": "dp.tube_sphere.velocity_X.l2",
+        "ok": true,
+        "reference": 0.43800604492236384,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "abs",
+        "measured": 6.038693850518584e-13,
+        "name": "dp.tube_sphere.velocity_Y.sum",
+        "ok": true,
+        "reference": 1.0400187655523752e-13,
+        "tolerance": 2.099762788245635e-06
+      },
+      {
+        "kind": "rel",
+        "measured": 0.43800604492237005,
+        "name": "dp.tube_sphere.velocity_Y.l2",
+        "ok": true,
+        "reference": 0.4380060449223639,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "abs",
+        "measured": 2092.6307536054696,
+        "name": "dp.tube_sphere.velocity_Z.sum",
+        "ok": true,
+        "reference": 2092.6307536054555,
+        "tolerance": 2.2816779135686507e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 4.759531525672562,
+        "name": "dp.tube_sphere.velocity_Z.l2",
+        "ok": true,
+        "reference": 4.759531525672533,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9997449772767621,
+        "name": "dp.tube_sphere.phi.slab00_mean",
+        "ok": true,
+        "reference": -0.9997449772767621,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.32794143974598955,
+        "name": "dp.tube_sphere.phi.slab01_mean",
+        "ok": true,
+        "reference": 0.3279414397460012,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999978126241672,
+        "name": "dp.tube_sphere.phi.slab02_mean",
+        "ok": true,
+        "reference": 0.9999978126241672,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998885837994,
+        "name": "dp.tube_sphere.phi.slab03_mean",
+        "ok": true,
+        "reference": 0.9999998885837994,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999516937699,
+        "name": "dp.tube_sphere.phi.slab04_mean",
+        "ok": true,
+        "reference": 0.9999999516937699,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999834290778,
+        "name": "dp.tube_sphere.phi.slab05_mean",
+        "ok": true,
+        "reference": 0.9999999834290778,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999950187886,
+        "name": "dp.tube_sphere.phi.slab06_mean",
+        "ok": true,
+        "reference": 0.9999999950187886,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999995177331,
+        "name": "dp.tube_sphere.phi.slab07_mean",
+        "ok": true,
+        "reference": 0.9999999995177331,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0022487413963903,
+        "name": "dp.tube_sphere.density.slab00_mean",
+        "ok": true,
+        "reference": 1.0022487413963903,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0021927246128093,
+        "name": "dp.tube_sphere.density.slab01_mean",
+        "ok": true,
+        "reference": 1.0021927246128093,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026764312874736,
+        "name": "dp.tube_sphere.density.slab02_mean",
+        "ok": true,
+        "reference": 1.0026764312874736,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0023815905297822,
+        "name": "dp.tube_sphere.density.slab03_mean",
+        "ok": true,
+        "reference": 1.002381590529782,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019044637205659,
+        "name": "dp.tube_sphere.density.slab04_mean",
+        "ok": true,
+        "reference": 1.0019044637205659,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0014391224424222,
+        "name": "dp.tube_sphere.density.slab05_mean",
+        "ok": true,
+        "reference": 1.0014391224424222,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000871170022086,
+        "name": "dp.tube_sphere.density.slab06_mean",
+        "ok": true,
+        "reference": 1.000871170022086,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002483527198356,
+        "name": "dp.tube_sphere.density.slab07_mean",
+        "ok": true,
+        "reference": 1.0002483527198356,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008195138861471635,
+        "name": "dp.tube_sphere.velocity_Z.slab00_mean",
+        "ok": true,
+        "reference": 0.008195138861471551,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008996022005899973,
+        "name": "dp.tube_sphere.velocity_Z.slab01_mean",
+        "ok": true,
+        "reference": 0.008996022005899903,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009086129371829503,
+        "name": "dp.tube_sphere.velocity_Z.slab02_mean",
+        "ok": true,
+        "reference": 0.009086129371829395,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009704401847406799,
+        "name": "dp.tube_sphere.velocity_Z.slab03_mean",
+        "ok": true,
+        "reference": 0.009704401847406764,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009767382249660402,
+        "name": "dp.tube_sphere.velocity_Z.slab04_mean",
+        "ok": true,
+        "reference": 0.009767382249660348,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009286595252794804,
+        "name": "dp.tube_sphere.velocity_Z.slab05_mean",
+        "ok": true,
+        "reference": 0.009286595252794752,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009366360266645458,
+        "name": "dp.tube_sphere.velocity_Z.slab06_mean",
+        "ok": true,
+        "reference": 0.009366360266645357,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008638653101573334,
+        "name": "dp.tube_sphere.velocity_Z.slab07_mean",
+        "ok": true,
+        "reference": 0.008638653101573211,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.999999943449904,
+        "name": "dp.tube_sphere.phi.probe00",
+        "ok": true,
+        "reference": 0.999999943449904,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999620736513,
+        "name": "dp.tube_sphere.phi.probe01",
+        "ok": true,
+        "reference": 0.9999999620736513,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998210095253,
+        "name": "dp.tube_sphere.phi.probe02",
+        "ok": true,
+        "reference": 0.9999998210095253,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999037423473,
+        "name": "dp.tube_sphere.phi.probe03",
+        "ok": true,
+        "reference": 0.9999999037423473,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998740512981,
+        "name": "dp.tube_sphere.phi.probe04",
+        "ok": true,
+        "reference": 0.9999998740512981,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9989354802088518,
+        "name": "dp.tube_sphere.phi.probe05",
+        "ok": true,
+        "reference": 0.9989354802088518,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999150679398,
+        "name": "dp.tube_sphere.phi.probe06",
+        "ok": true,
+        "reference": 0.9999999150679398,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.tube_sphere.phi.probe07",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999959639962,
+        "name": "dp.tube_sphere.phi.probe08",
+        "ok": true,
+        "reference": 0.9999999959639962,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9972879680964564,
+        "name": "dp.tube_sphere.phi.probe09",
+        "ok": true,
+        "reference": -0.9972879680964559,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9995225838364389,
+        "name": "dp.tube_sphere.phi.probe10",
+        "ok": true,
+        "reference": 0.9995225838364389,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "dp.tube_sphere.phi.probe11",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999111498813,
+        "name": "dp.tube_sphere.phi.probe12",
+        "ok": true,
+        "reference": 0.9999999111498813,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999961183379,
+        "name": "dp.tube_sphere.phi.probe13",
+        "ok": true,
+        "reference": 0.9999999961183379,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9999948751596044,
+        "name": "dp.tube_sphere.phi.probe14",
+        "ok": true,
+        "reference": -0.9999948751596044,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999857654365,
+        "name": "dp.tube_sphere.phi.probe15",
+        "ok": true,
+        "reference": 0.9999999857654365,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "dp.tube_sphere.phi.probe16",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.999999828154744,
+        "name": "dp.tube_sphere.phi.probe17",
+        "ok": true,
+        "reference": 0.999999828154744,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999608542909,
+        "name": "dp.tube_sphere.phi.probe18",
+        "ok": true,
+        "reference": 0.9999999608542909,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.tube_sphere.phi.probe19",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998779877151,
+        "name": "dp.tube_sphere.phi.probe20",
+        "ok": true,
+        "reference": 0.9999998779877151,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999914465453,
+        "name": "dp.tube_sphere.phi.probe21",
+        "ok": true,
+        "reference": 0.9999999914465453,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998241476841,
+        "name": "dp.tube_sphere.phi.probe22",
+        "ok": true,
+        "reference": 0.9999998241476841,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999955187979,
+        "name": "dp.tube_sphere.phi.probe23",
+        "ok": true,
+        "reference": 0.9999999955187979,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -0.8712545225009978,
+        "name": "dp.tube_sphere.phi.probe24",
+        "ok": true,
+        "reference": -0.8712545225009852,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.tube_sphere.phi.probe25",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999998699543883,
+        "name": "dp.tube_sphere.phi.probe26",
+        "ok": true,
+        "reference": 0.9999998699543883,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.tube_sphere.phi.probe27",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999954740612,
+        "name": "dp.tube_sphere.phi.probe28",
+        "ok": true,
+        "reference": 0.9999999954740612,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999845851272,
+        "name": "dp.tube_sphere.phi.probe29",
+        "ok": true,
+        "reference": 0.9999999845851272,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999967539155127,
+        "name": "dp.tube_sphere.phi.probe30",
+        "ok": true,
+        "reference": 0.9999967539155127,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9996870092405928,
+        "name": "dp.tube_sphere.phi.probe31",
+        "ok": true,
+        "reference": -0.9996870092405928,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0020225483275254,
+        "name": "dp.tube_sphere.density.probe00",
+        "ok": true,
+        "reference": 1.0020225483275254,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019242750179618,
+        "name": "dp.tube_sphere.density.probe01",
+        "ok": true,
+        "reference": 1.0019242750179609,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026222817242614,
+        "name": "dp.tube_sphere.density.probe02",
+        "ok": true,
+        "reference": 1.0026222817242612,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.002324367442573,
+        "name": "dp.tube_sphere.density.probe03",
+        "ok": true,
+        "reference": 1.0023243674425732,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0024670406672056,
+        "name": "dp.tube_sphere.density.probe04",
+        "ok": true,
+        "reference": 1.002467040667206,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.002680451069334,
+        "name": "dp.tube_sphere.density.probe05",
+        "ok": true,
+        "reference": 1.0026804510693341,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0023078840155748,
+        "name": "dp.tube_sphere.density.probe06",
+        "ok": true,
+        "reference": 1.0023078840155748,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002209904595185,
+        "name": "dp.tube_sphere.density.probe07",
+        "ok": true,
+        "reference": 1.0002209904595185,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000854564713951,
+        "name": "dp.tube_sphere.density.probe08",
+        "ok": true,
+        "reference": 1.0008545647139508,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0017864858599348,
+        "name": "dp.tube_sphere.density.probe09",
+        "ok": true,
+        "reference": 1.0017864858599344,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.003000587490671,
+        "name": "dp.tube_sphere.density.probe10",
+        "ok": true,
+        "reference": 1.0030005874906711,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026666666666666,
+        "name": "dp.tube_sphere.density.probe11",
+        "ok": true,
+        "reference": 1.0026666666666666,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0021778542401456,
+        "name": "dp.tube_sphere.density.probe12",
+        "ok": true,
+        "reference": 1.0021778542401454,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008568006566838,
+        "name": "dp.tube_sphere.density.probe13",
+        "ok": true,
+        "reference": 1.0008568006566834,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0018748620476798,
+        "name": "dp.tube_sphere.density.probe14",
+        "ok": true,
+        "reference": 1.00187486204768,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0013684198320467,
+        "name": "dp.tube_sphere.density.probe15",
+        "ok": true,
+        "reference": 1.0013684198320467,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026666666666664,
+        "name": "dp.tube_sphere.density.probe16",
+        "ok": true,
+        "reference": 1.0026666666666664,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.00265569171002,
+        "name": "dp.tube_sphere.density.probe17",
+        "ok": true,
+        "reference": 1.0026556917100198,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0018325300471556,
+        "name": "dp.tube_sphere.density.probe18",
+        "ok": true,
+        "reference": 1.0018325300471556,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000623363839927,
+        "name": "dp.tube_sphere.density.probe19",
+        "ok": true,
+        "reference": 1.0000623363839924,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0024891589246105,
+        "name": "dp.tube_sphere.density.probe20",
+        "ok": true,
+        "reference": 1.0024891589246108,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0011342406230834,
+        "name": "dp.tube_sphere.density.probe21",
+        "ok": true,
+        "reference": 1.001134240623083,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0027476444433576,
+        "name": "dp.tube_sphere.density.probe22",
+        "ok": true,
+        "reference": 1.0027476444433572,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008411672589594,
+        "name": "dp.tube_sphere.density.probe23",
+        "ok": true,
+        "reference": 1.0008411672589594,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.001739672020354,
+        "name": "dp.tube_sphere.density.probe24",
+        "ok": true,
+        "reference": 1.0017396720203537,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000063021583611,
+        "name": "dp.tube_sphere.density.probe25",
+        "ok": true,
+        "reference": 1.000063021583611,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.002447325925351,
+        "name": "dp.tube_sphere.density.probe26",
+        "ok": true,
+        "reference": 1.0024473259253508,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0003862557467265,
+        "name": "dp.tube_sphere.density.probe27",
+        "ok": true,
+        "reference": 1.000386255746727,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008423425177293,
+        "name": "dp.tube_sphere.density.probe28",
+        "ok": true,
+        "reference": 1.0008423425177295,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0014492787571487,
+        "name": "dp.tube_sphere.density.probe29",
+        "ok": true,
+        "reference": 1.001449278757149,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0029869753624736,
+        "name": "dp.tube_sphere.density.probe30",
+        "ok": true,
+        "reference": 1.0029869753624736,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019238355570332,
+        "name": "dp.tube_sphere.density.probe31",
+        "ok": true,
+        "reference": 1.0019238355570332,
+        "tolerance": 1e-09
+      },
+      {
+        "kind": "abs",
+        "measured": 0.013653941361016863,
+        "name": "dp.tube_sphere.velocity_Z.probe00",
+        "ok": true,
+        "reference": 0.013653941361016676,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0022950721720055856,
+        "name": "dp.tube_sphere.velocity_Z.probe01",
+        "ok": true,
+        "reference": 0.0022950721720053635,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010191186078030405,
+        "name": "dp.tube_sphere.velocity_Z.probe02",
+        "ok": true,
+        "reference": 0.010191186078030266,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010968449991345532,
+        "name": "dp.tube_sphere.velocity_Z.probe03",
+        "ok": true,
+        "reference": 0.010968449991345395,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010315174588440596,
+        "name": "dp.tube_sphere.velocity_Z.probe04",
+        "ok": true,
+        "reference": 0.010315174588440468,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009254424927051001,
+        "name": "dp.tube_sphere.velocity_Z.probe05",
+        "ok": true,
+        "reference": 0.009254424927050907,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001290059613472866,
+        "name": "dp.tube_sphere.velocity_Z.probe06",
+        "ok": true,
+        "reference": 0.001290059613472866,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.007032104531796011,
+        "name": "dp.tube_sphere.velocity_Z.probe07",
+        "ok": true,
+        "reference": 0.007032104531796006,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.007478452887960637,
+        "name": "dp.tube_sphere.velocity_Z.probe08",
+        "ok": true,
+        "reference": 0.0074784528879606495,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01102852950742306,
+        "name": "dp.tube_sphere.velocity_Z.probe09",
+        "ok": true,
+        "reference": 0.011028529507422904,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001964515116251861,
+        "name": "dp.tube_sphere.velocity_Z.probe10",
+        "ok": true,
+        "reference": 0.0019645151162518333,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 2.1055472930825436e-05,
+        "name": "dp.tube_sphere.velocity_Z.probe11",
+        "ok": true,
+        "reference": 2.105547293060339e-05,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01472345790040408,
+        "name": "dp.tube_sphere.velocity_Z.probe12",
+        "ok": true,
+        "reference": 0.014723457900403929,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0033071022000314455,
+        "name": "dp.tube_sphere.velocity_Z.probe13",
+        "ok": true,
+        "reference": 0.003307102200031435,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008500839043125156,
+        "name": "dp.tube_sphere.velocity_Z.probe14",
+        "ok": true,
+        "reference": 0.00850083904312506,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.013122250668269157,
+        "name": "dp.tube_sphere.velocity_Z.probe15",
+        "ok": true,
+        "reference": 0.013122250668269107,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.005478040350499787,
+        "name": "dp.tube_sphere.velocity_Z.probe16",
+        "ok": true,
+        "reference": 0.005478040350499789,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0069497660798284525,
+        "name": "dp.tube_sphere.velocity_Z.probe17",
+        "ok": true,
+        "reference": 0.006949766079828364,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.014059754140445697,
+        "name": "dp.tube_sphere.velocity_Z.probe18",
+        "ok": true,
+        "reference": 0.014059754140445545,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012651550834889874,
+        "name": "dp.tube_sphere.velocity_Z.probe19",
+        "ok": true,
+        "reference": 0.012651550834889771,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0010104423383527628,
+        "name": "dp.tube_sphere.velocity_Z.probe20",
+        "ok": true,
+        "reference": 0.0010104423383527905,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012817704161865203,
+        "name": "dp.tube_sphere.velocity_Z.probe21",
+        "ok": true,
+        "reference": 0.012817704161865066,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010066369444898575,
+        "name": "dp.tube_sphere.velocity_Z.probe22",
+        "ok": true,
+        "reference": 0.01006636944489848,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011751899084473804,
+        "name": "dp.tube_sphere.velocity_Z.probe23",
+        "ok": true,
+        "reference": 0.011751899084473823,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009149874514290807,
+        "name": "dp.tube_sphere.velocity_Z.probe24",
+        "ok": true,
+        "reference": 0.009149874514290682,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010831982410083383,
+        "name": "dp.tube_sphere.velocity_Z.probe25",
+        "ok": true,
+        "reference": 0.0108319824100834,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.013466394491991523,
+        "name": "dp.tube_sphere.velocity_Z.probe26",
+        "ok": true,
+        "reference": 0.013466394491991438,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012924895270615855,
+        "name": "dp.tube_sphere.velocity_Z.probe27",
+        "ok": true,
+        "reference": 0.012924895270615622,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011707287395846568,
+        "name": "dp.tube_sphere.velocity_Z.probe28",
+        "ok": true,
+        "reference": 0.011707287395846385,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011611576519005708,
+        "name": "dp.tube_sphere.velocity_Z.probe29",
+        "ok": true,
+        "reference": 0.011611576519005552,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009666892130832362,
+        "name": "dp.tube_sphere.velocity_Z.probe30",
+        "ok": true,
+        "reference": 0.009666892130832263,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012106005386898763,
+        "name": "dp.tube_sphere.velocity_Z.probe31",
+        "ok": true,
+        "reference": 0.012106005386898584,
+        "tolerance": 9.928281379750107e-11
+      },
+      {
+        "kind": "rel",
+        "measured": 0.9429315696232093,
+        "name": "dp.tube_sphere.saturation_fluid1",
+        "ok": true,
+        "reference": 0.9429315696232103,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 0.009360826586402363,
+        "name": "dp.tube_sphere.mean_velocity_Z",
+        "ok": true,
+        "reference": 0.009360826586402296,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 2720266.6438280344,
+        "name": "dp.bentheimer.phi.sum",
+        "ok": true,
+        "reference": 2720266.6480598515,
+        "tolerance": 3.5840394281697015e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1886.740929935428,
+        "name": "dp.bentheimer.phi.l2",
+        "ok": true,
+        "reference": 1886.740932451939,
+        "tolerance": 2.4925322813116123e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 3692014.1787070353,
+        "name": "dp.bentheimer.density.sum",
+        "ok": true,
+        "reference": 3692014.1783361943,
+        "tolerance": 2.3276403754946397e-09
+      },
+      {
+        "kind": "rel",
+        "measured": 1927.0569119934273,
+        "name": "dp.bentheimer.density.l2",
+        "ok": true,
+        "reference": 1927.0569117968182,
+        "tolerance": 2.3679944454239334e-09
+      },
+      {
+        "kind": "abs",
+        "measured": -95.44163637490685,
+        "name": "dp.bentheimer.velocity_X.sum",
+        "ok": true,
+        "reference": -95.44163820275485,
+        "tolerance": 0.00012576484948567668
+      },
+      {
+        "kind": "rel",
+        "measured": 2.590701460828584,
+        "name": "dp.bentheimer.velocity_X.l2",
+        "ok": true,
+        "reference": 2.590702800802018,
+        "tolerance": 9.610980821431561e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 4.422449726219251,
+        "name": "dp.bentheimer.velocity_Y.sum",
+        "ok": true,
+        "reference": 4.422543813568732,
+        "tolerance": 0.0016773220410648548
+      },
+      {
+        "kind": "rel",
+        "measured": 2.450754215364436,
+        "name": "dp.bentheimer.velocity_Y.l2",
+        "ok": true,
+        "reference": 2.450754919824385,
+        "tolerance": 6.113554757245313e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 1357.3856084695367,
+        "name": "dp.bentheimer.velocity_Z.sum",
+        "ok": true,
+        "reference": 1357.3856328293305,
+        "tolerance": 0.000436588979937369
+      },
+      {
+        "kind": "rel",
+        "measured": 3.2036498033816003,
+        "name": "dp.bentheimer.velocity_Z.l2",
+        "ok": true,
+        "reference": 3.2036503908042366,
+        "tolerance": 3.961352364782995e-06
+      },
+      {
+        "kind": "abs",
+        "measured": -0.1997454867980604,
+        "name": "dp.bentheimer.phi.slab00_mean",
+        "ok": true,
+        "reference": -0.1997454814568131,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999846837887,
+        "name": "dp.bentheimer.phi.slab01_mean",
+        "ok": true,
+        "reference": 0.9999999846837887,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.999999999954909,
+        "name": "dp.bentheimer.phi.slab02_mean",
+        "ok": true,
+        "reference": 0.999999999954909,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999999999978,
+        "name": "dp.bentheimer.phi.slab03_mean",
+        "ok": true,
+        "reference": 0.9999999999999978,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.slab04_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.slab05_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.slab06_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.slab07_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 1.230552357234238e-07
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0141866709954779,
+        "name": "dp.bentheimer.density.slab00_mean",
+        "ok": true,
+        "reference": 1.0141866705361675,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0160605624084373,
+        "name": "dp.bentheimer.density.slab01_mean",
+        "ok": true,
+        "reference": 1.0160605624141907,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0085412272878913,
+        "name": "dp.bentheimer.density.slab02_mean",
+        "ok": true,
+        "reference": 1.008541227273037,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0051594344642514,
+        "name": "dp.bentheimer.density.slab03_mean",
+        "ok": true,
+        "reference": 1.0051594344551318,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019857711730535,
+        "name": "dp.bentheimer.density.slab04_mean",
+        "ok": true,
+        "reference": 1.0019857711704057,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0001857771247777,
+        "name": "dp.bentheimer.density.slab05_mean",
+        "ok": true,
+        "reference": 1.0001857771249363,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002460317193493,
+        "name": "dp.bentheimer.density.slab06_mean",
+        "ok": true,
+        "reference": 1.0002460317196156,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000273247291824,
+        "name": "dp.bentheimer.density.slab07_mean",
+        "ok": true,
+        "reference": 1.000027324729206,
+        "tolerance": 1.0865556852678138e-08
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0004407195430580948,
+        "name": "dp.bentheimer.velocity_Z.slab00_mean",
+        "ok": true,
+        "reference": 0.00044071957196721275,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0011957976640053277,
+        "name": "dp.bentheimer.velocity_Z.slab01_mean",
+        "ok": true,
+        "reference": 0.0011957976721861554,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0009454194538089731,
+        "name": "dp.bentheimer.velocity_Z.slab02_mean",
+        "ok": true,
+        "reference": 0.0009454194530789847,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0006389088655922143,
+        "name": "dp.bentheimer.velocity_Z.slab03_mean",
+        "ok": true,
+        "reference": 0.0006389088637778339,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00035134267377147176,
+        "name": "dp.bentheimer.velocity_Z.slab04_mean",
+        "ok": true,
+        "reference": 0.00035134267343966236,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00011238529658649185,
+        "name": "dp.bentheimer.velocity_Z.slab05_mean",
+        "ok": true,
+        "reference": 0.00011238529663701443,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": -5.085147367626837e-06,
+        "name": "dp.bentheimer.velocity_Z.slab06_mean",
+        "ok": true,
+        "reference": -5.085147295700067e-06,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": -1.7644551961432082e-05,
+        "name": "dp.bentheimer.velocity_Z.slab07_mean",
+        "ok": true,
+        "reference": -1.764455194795508e-05,
+        "tolerance": 4.5917184225870156e-10
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999999999899,
+        "name": "dp.bentheimer.phi.probe00",
+        "ok": true,
+        "reference": 0.9999999999999899,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999966559345,
+        "name": "dp.bentheimer.phi.probe01",
+        "ok": true,
+        "reference": 0.9999999966559345,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe02",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe03",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe04",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe05",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9999999248374567,
+        "name": "dp.bentheimer.phi.probe06",
+        "ok": true,
+        "reference": -0.9999999248353272,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999762851737,
+        "name": "dp.bentheimer.phi.probe07",
+        "ok": true,
+        "reference": 0.9999999762851737,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999999989702,
+        "name": "dp.bentheimer.phi.probe08",
+        "ok": true,
+        "reference": 0.9999999999989702,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999982645503,
+        "name": "dp.bentheimer.phi.probe09",
+        "ok": true,
+        "reference": 0.9999999982645503,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9870786656142624,
+        "name": "dp.bentheimer.phi.probe10",
+        "ok": true,
+        "reference": -0.9870786661590768,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe11",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "dp.bentheimer.phi.probe12",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe13",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe14",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999999999929,
+        "name": "dp.bentheimer.phi.probe15",
+        "ok": true,
+        "reference": 0.9999999999999929,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.999999904057229,
+        "name": "dp.bentheimer.phi.probe16",
+        "ok": true,
+        "reference": 0.9999999040572295,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe17",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.8483691341556507,
+        "name": "dp.bentheimer.phi.probe18",
+        "ok": true,
+        "reference": 0.8483691670850215,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999825093948,
+        "name": "dp.bentheimer.phi.probe19",
+        "ok": true,
+        "reference": 0.9999999825093948,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe20",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999884861844,
+        "name": "dp.bentheimer.phi.probe21",
+        "ok": true,
+        "reference": 0.999999988486184,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe22",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "dp.bentheimer.phi.probe23",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe24",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe25",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9429169863082366,
+        "name": "dp.bentheimer.phi.probe26",
+        "ok": true,
+        "reference": 0.9429169700579911,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999780612852,
+        "name": "dp.bentheimer.phi.probe27",
+        "ok": true,
+        "reference": 0.9999999780612852,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe28",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999999996449636,
+        "name": "dp.bentheimer.phi.probe29",
+        "ok": true,
+        "reference": 0.9999999996449636,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe30",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "dp.bentheimer.phi.probe31",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 6.673219221653426e-07
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0057011003090237,
+        "name": "dp.bentheimer.density.probe00",
+        "ok": true,
+        "reference": 1.0057011002874587,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0180217951522241,
+        "name": "dp.bentheimer.density.probe01",
+        "ok": true,
+        "reference": 1.0180217951936494,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000049566729443,
+        "name": "dp.bentheimer.density.probe02",
+        "ok": true,
+        "reference": 1.0000049566729439,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000077474470503,
+        "name": "dp.bentheimer.density.probe03",
+        "ok": true,
+        "reference": 1.0000077474470501,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000269226002076,
+        "name": "dp.bentheimer.density.probe04",
+        "ok": true,
+        "reference": 1.0000269226002494,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000654713394556,
+        "name": "dp.bentheimer.density.probe05",
+        "ok": true,
+        "reference": 1.0006547133954504,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0085032699672143,
+        "name": "dp.bentheimer.density.probe06",
+        "ok": true,
+        "reference": 1.008503269390999,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0183090354552053,
+        "name": "dp.bentheimer.density.probe07",
+        "ok": true,
+        "reference": 1.0183090354671156,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0120446805951775,
+        "name": "dp.bentheimer.density.probe08",
+        "ok": true,
+        "reference": 1.0120446805906267,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.014874476162499,
+        "name": "dp.bentheimer.density.probe09",
+        "ok": true,
+        "reference": 1.0148744761719986,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0090524951569664,
+        "name": "dp.bentheimer.density.probe10",
+        "ok": true,
+        "reference": 1.0090524951751085,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008485127722393,
+        "name": "dp.bentheimer.density.probe11",
+        "ok": true,
+        "reference": 1.0008485127734972,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0086666666666666,
+        "name": "dp.bentheimer.density.probe12",
+        "ok": true,
+        "reference": 1.0086666666666668,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000839330300762,
+        "name": "dp.bentheimer.density.probe13",
+        "ok": true,
+        "reference": 1.0008393303006462,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0003881743049599,
+        "name": "dp.bentheimer.density.probe14",
+        "ok": true,
+        "reference": 1.0003881743062315,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0056164133584722,
+        "name": "dp.bentheimer.density.probe15",
+        "ok": true,
+        "reference": 1.005616413354876,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0184609006433705,
+        "name": "dp.bentheimer.density.probe16",
+        "ok": true,
+        "reference": 1.0184609006503513,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000086893512938,
+        "name": "dp.bentheimer.density.probe17",
+        "ok": true,
+        "reference": 1.000008689351305,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0236298311485563,
+        "name": "dp.bentheimer.density.probe18",
+        "ok": true,
+        "reference": 1.023629832876033,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0174374616114152,
+        "name": "dp.bentheimer.density.probe19",
+        "ok": true,
+        "reference": 1.0174374615842017,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000000917822578,
+        "name": "dp.bentheimer.density.probe20",
+        "ok": true,
+        "reference": 1.0000009178225786,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0291109573642512,
+        "name": "dp.bentheimer.density.probe21",
+        "ok": true,
+        "reference": 1.0291109573701471,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0057598088193065,
+        "name": "dp.bentheimer.density.probe22",
+        "ok": true,
+        "reference": 1.0057598087974642,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0086666666666666,
+        "name": "dp.bentheimer.density.probe23",
+        "ok": true,
+        "reference": 1.0086666666666664,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0001369788005618,
+        "name": "dp.bentheimer.density.probe24",
+        "ok": true,
+        "reference": 1.0001369788005712,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0001263865495025,
+        "name": "dp.bentheimer.density.probe25",
+        "ok": true,
+        "reference": 1.0001263865495373,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0231678520192982,
+        "name": "dp.bentheimer.density.probe26",
+        "ok": true,
+        "reference": 1.023167850830757,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0291468135598363,
+        "name": "dp.bentheimer.density.probe27",
+        "ok": true,
+        "reference": 1.029146813567722,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0003207201693651,
+        "name": "dp.bentheimer.density.probe28",
+        "ok": true,
+        "reference": 1.0003207201704827,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.015461421981734,
+        "name": "dp.bentheimer.density.probe29",
+        "ok": true,
+        "reference": 1.0154614219758569,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.008079100815683,
+        "name": "dp.bentheimer.density.probe30",
+        "ok": true,
+        "reference": 1.0080791008158223,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0001168205719873,
+        "name": "dp.bentheimer.density.probe31",
+        "ok": true,
+        "reference": 1.0001168205720194,
+        "tolerance": 2.8652029827584717e-08
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0005637756129671101,
+        "name": "dp.bentheimer.velocity_Z.probe00",
+        "ok": true,
+        "reference": 0.000563775610416678,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0001552174915856186,
+        "name": "dp.bentheimer.velocity_Z.probe01",
+        "ok": true,
+        "reference": 0.00015521748241484334,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 7.697281146745727e-06,
+        "name": "dp.bentheimer.velocity_Z.probe02",
+        "ok": true,
+        "reference": 7.697281146218371e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 4.65751693179417e-06,
+        "name": "dp.bentheimer.velocity_Z.probe03",
+        "ok": true,
+        "reference": 4.65751693179417e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00010650263273864757,
+        "name": "dp.bentheimer.velocity_Z.probe04",
+        "ok": true,
+        "reference": 0.00010650263284043421,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00036239879737906544,
+        "name": "dp.bentheimer.velocity_Z.probe05",
+        "ok": true,
+        "reference": 0.0003623987978597365,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0031441904514141195,
+        "name": "dp.bentheimer.velocity_Z.probe06",
+        "ok": true,
+        "reference": 0.0031441911338677964,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0022866543919498883,
+        "name": "dp.bentheimer.velocity_Z.probe07",
+        "ok": true,
+        "reference": 0.0022866544368622677,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -6.999525017925556e-06,
+        "name": "dp.bentheimer.velocity_Z.probe08",
+        "ok": true,
+        "reference": -6.999524769485399e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001948860440301875,
+        "name": "dp.bentheimer.velocity_Z.probe09",
+        "ok": true,
+        "reference": 0.001948860450474682,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -0.0013044409821427766,
+        "name": "dp.bentheimer.velocity_Z.probe10",
+        "ok": true,
+        "reference": -0.0013044409393477183,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00022029641129125976,
+        "name": "dp.bentheimer.velocity_Z.probe11",
+        "ok": true,
+        "reference": 0.0002202964110445127,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -0.0044103405017082275,
+        "name": "dp.bentheimer.velocity_Z.probe12",
+        "ok": true,
+        "reference": -0.004410351042292198,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.769183907773808e-05,
+        "name": "dp.bentheimer.velocity_Z.probe13",
+        "ok": true,
+        "reference": 1.7691839024336353e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 4.1400249435635805e-05,
+        "name": "dp.bentheimer.velocity_Z.probe14",
+        "ok": true,
+        "reference": 4.140024980103796e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0008599542586489872,
+        "name": "dp.bentheimer.velocity_Z.probe15",
+        "ok": true,
+        "reference": 0.0008599542530765836,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00017506654940560584,
+        "name": "dp.bentheimer.velocity_Z.probe16",
+        "ok": true,
+        "reference": 0.00017506657557413152,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 4.1717373107652556e-06,
+        "name": "dp.bentheimer.velocity_Z.probe17",
+        "ok": true,
+        "reference": 4.171737312499979e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 8.245784890281078e-05,
+        "name": "dp.bentheimer.velocity_Z.probe18",
+        "ok": true,
+        "reference": 8.245786669527284e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 5.771140622667925e-05,
+        "name": "dp.bentheimer.velocity_Z.probe19",
+        "ok": true,
+        "reference": 5.771140677329756e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -1.1594907260575882e-05,
+        "name": "dp.bentheimer.velocity_Z.probe20",
+        "ok": true,
+        "reference": -1.1594907257689302e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 6.161901529716518e-06,
+        "name": "dp.bentheimer.velocity_Z.probe21",
+        "ok": true,
+        "reference": 6.161901084572596e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00018321950598421122,
+        "name": "dp.bentheimer.velocity_Z.probe22",
+        "ok": true,
+        "reference": 0.00018321950507721452,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0015022344499739104,
+        "name": "dp.bentheimer.velocity_Z.probe23",
+        "ok": true,
+        "reference": 0.0015022343094049373,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 5.138860887293761e-06,
+        "name": "dp.bentheimer.velocity_Z.probe24",
+        "ok": true,
+        "reference": 5.138860894315922e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 5.262086569271518e-06,
+        "name": "dp.bentheimer.velocity_Z.probe25",
+        "ok": true,
+        "reference": 5.262086586604875e-06,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": -0.00017235155255041802,
+        "name": "dp.bentheimer.velocity_Z.probe26",
+        "ok": true,
+        "reference": -0.00017235065971621014,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.5067342093555425e-05,
+        "name": "dp.bentheimer.velocity_Z.probe27",
+        "ok": true,
+        "reference": 1.5067342010732787e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 1.268071665153081e-05,
+        "name": "dp.bentheimer.velocity_Z.probe28",
+        "ok": true,
+        "reference": 1.2680717006524622e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0022489270664579897,
+        "name": "dp.bentheimer.velocity_Z.probe29",
+        "ok": true,
+        "reference": 0.002248927077997398,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 0.004227290541617941,
+        "name": "dp.bentheimer.velocity_Z.probe30",
+        "ok": true,
+        "reference": 0.004227290540575305,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "abs",
+        "measured": 3.393409440094475e-05,
+        "name": "dp.bentheimer.velocity_Z.probe31",
+        "ok": true,
+        "reference": 3.3934094635201806e-05,
+        "tolerance": 4.488451209750527e-07
+      },
+      {
+        "kind": "rel",
+        "measured": 0.9969926269038838,
+        "name": "dp.bentheimer.saturation_fluid1",
+        "ok": true,
+        "reference": 0.99699262689993,
+        "tolerance": 1e-08
+      },
+      {
+        "kind": "rel",
+        "measured": 0.0004945803559047801,
+        "name": "dp.bentheimer.mean_velocity_Z",
+        "ok": true,
+        "reference": 0.0004945803584913774,
+        "tolerance": 1.4506527743113557e-07
+      },
+      {
+        "kind": "rel",
+        "measured": 148564.35961661895,
+        "name": "sp.tube_sphere.phi.sum",
+        "ok": true,
+        "reference": 148563.62598988344,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "rel",
+        "measured": 471.43157019463246,
+        "name": "sp.tube_sphere.phi.l2",
+        "ok": true,
+        "reference": 471.4315425651068,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "rel",
+        "measured": 230213.24856734276,
+        "name": "sp.tube_sphere.density.sum",
+        "ok": true,
+        "reference": 230213.27385936576,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 480.22012310001946,
+        "name": "sp.tube_sphere.density.l2",
+        "ok": true,
+        "reference": 480.2201758657674,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "abs",
+        "measured": -6.39710097036783e-05,
+        "name": "sp.tube_sphere.velocity_X.sum",
+        "ok": true,
+        "reference": -1.0607313638555382e-13,
+        "tolerance": 0.20997627882456346
+      },
+      {
+        "kind": "rel",
+        "measured": 0.4380089896235612,
+        "name": "sp.tube_sphere.velocity_X.l2",
+        "ok": true,
+        "reference": 0.43800604492236384,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.00026812760907368727,
+        "name": "sp.tube_sphere.velocity_Y.sum",
+        "ok": true,
+        "reference": 1.0400187655523752e-13,
+        "tolerance": 0.2099762788245635
+      },
+      {
+        "kind": "rel",
+        "measured": 0.4380086884367359,
+        "name": "sp.tube_sphere.velocity_Y.l2",
+        "ok": true,
+        "reference": 0.4380060449223639,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 2092.670603866689,
+        "name": "sp.tube_sphere.velocity_Z.sum",
+        "ok": true,
+        "reference": 2092.6307536054555,
+        "tolerance": 2.2816779135686507
+      },
+      {
+        "kind": "rel",
+        "measured": 4.7596245864681705,
+        "name": "sp.tube_sphere.velocity_Z.l2",
+        "ok": true,
+        "reference": 4.759531525672533,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9997449237802915,
+        "name": "sp.tube_sphere.phi.slab00_mean",
+        "ok": true,
+        "reference": -0.9997449772767621,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.3279667580472899,
+        "name": "sp.tube_sphere.phi.slab01_mean",
+        "ok": true,
+        "reference": 0.3279414397460012,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999980224735951,
+        "name": "sp.tube_sphere.phi.slab02_mean",
+        "ok": true,
+        "reference": 0.9999978126241672,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.slab03_mean",
+        "ok": true,
+        "reference": 0.9999998885837994,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.slab04_mean",
+        "ok": true,
+        "reference": 0.9999999516937699,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.slab05_mean",
+        "ok": true,
+        "reference": 0.9999999834290778,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.slab06_mean",
+        "ok": true,
+        "reference": 0.9999999950187886,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.slab07_mean",
+        "ok": true,
+        "reference": 0.9999999995177331,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0022487030517495,
+        "name": "sp.tube_sphere.density.slab00_mean",
+        "ok": true,
+        "reference": 1.0022487413963903,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0021926650086816,
+        "name": "sp.tube_sphere.density.slab01_mean",
+        "ok": true,
+        "reference": 1.0021927246128093,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026763010728226,
+        "name": "sp.tube_sphere.density.slab02_mean",
+        "ok": true,
+        "reference": 1.0026764312874736,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0023814153809592,
+        "name": "sp.tube_sphere.density.slab03_mean",
+        "ok": true,
+        "reference": 1.002381590529782,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019042808645646,
+        "name": "sp.tube_sphere.density.slab04_mean",
+        "ok": true,
+        "reference": 1.0019044637205659,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0014389634592815,
+        "name": "sp.tube_sphere.density.slab05_mean",
+        "ok": true,
+        "reference": 1.0014391224424222,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000871047084586,
+        "name": "sp.tube_sphere.density.slab06_mean",
+        "ok": true,
+        "reference": 1.000871170022086,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002483192406695,
+        "name": "sp.tube_sphere.density.slab07_mean",
+        "ok": true,
+        "reference": 1.0002483527198356,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008195074950447932,
+        "name": "sp.tube_sphere.velocity_Z.slab00_mean",
+        "ok": true,
+        "reference": 0.008195138861471551,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008996024390247574,
+        "name": "sp.tube_sphere.velocity_Z.slab01_mean",
+        "ok": true,
+        "reference": 0.008996022005899903,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009086180143186651,
+        "name": "sp.tube_sphere.velocity_Z.slab02_mean",
+        "ok": true,
+        "reference": 0.009086129371829395,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009704534603242353,
+        "name": "sp.tube_sphere.velocity_Z.slab03_mean",
+        "ok": true,
+        "reference": 0.009704401847406764,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009767609880059487,
+        "name": "sp.tube_sphere.velocity_Z.slab04_mean",
+        "ok": true,
+        "reference": 0.009767382249660348,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009286891601932643,
+        "name": "sp.tube_sphere.velocity_Z.slab05_mean",
+        "ok": true,
+        "reference": 0.009286595252794752,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009366721657380787,
+        "name": "sp.tube_sphere.velocity_Z.slab06_mean",
+        "ok": true,
+        "reference": 0.009366360266645357,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008639036197723857,
+        "name": "sp.tube_sphere.velocity_Z.slab07_mean",
+        "ok": true,
+        "reference": 0.008638653101573211,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe00",
+        "ok": true,
+        "reference": 0.999999943449904,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe01",
+        "ok": true,
+        "reference": 0.9999999620736513,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe02",
+        "ok": true,
+        "reference": 0.9999998210095253,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe03",
+        "ok": true,
+        "reference": 0.9999999037423473,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe04",
+        "ok": true,
+        "reference": 0.9999998740512981,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9989356994628906,
+        "name": "sp.tube_sphere.phi.probe05",
+        "ok": true,
+        "reference": 0.9989354802088518,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe06",
+        "ok": true,
+        "reference": 0.9999999150679398,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe07",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe08",
+        "ok": true,
+        "reference": 0.9999999959639962,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9972871541976929,
+        "name": "sp.tube_sphere.phi.probe09",
+        "ok": true,
+        "reference": -0.9972879680964559,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.999523401260376,
+        "name": "sp.tube_sphere.phi.probe10",
+        "ok": true,
+        "reference": 0.9995225838364389,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "sp.tube_sphere.phi.probe11",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe12",
+        "ok": true,
+        "reference": 0.9999999111498813,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe13",
+        "ok": true,
+        "reference": 0.9999999961183379,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9999947547912598,
+        "name": "sp.tube_sphere.phi.probe14",
+        "ok": true,
+        "reference": -0.9999948751596044,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe15",
+        "ok": true,
+        "reference": 0.9999999857654365,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -1.0,
+        "name": "sp.tube_sphere.phi.probe16",
+        "ok": true,
+        "reference": -1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe17",
+        "ok": true,
+        "reference": 0.999999828154744,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe18",
+        "ok": true,
+        "reference": 0.9999999608542909,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe19",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe20",
+        "ok": true,
+        "reference": 0.9999998779877151,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe21",
+        "ok": true,
+        "reference": 0.9999999914465453,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe22",
+        "ok": true,
+        "reference": 0.9999998241476841,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe23",
+        "ok": true,
+        "reference": 0.9999999955187979,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.8712273240089417,
+        "name": "sp.tube_sphere.phi.probe24",
+        "ok": true,
+        "reference": -0.8712545225009852,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe25",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe26",
+        "ok": true,
+        "reference": 0.9999998699543883,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe27",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe28",
+        "ok": true,
+        "reference": 0.9999999954740612,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.tube_sphere.phi.probe29",
+        "ok": true,
+        "reference": 0.9999999845851272,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": 0.9999969005584717,
+        "name": "sp.tube_sphere.phi.probe30",
+        "ok": true,
+        "reference": 0.9999967539155127,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "abs",
+        "measured": -0.9996868371963501,
+        "name": "sp.tube_sphere.phi.probe31",
+        "ok": true,
+        "reference": -0.9996870092405928,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0020225048065186,
+        "name": "sp.tube_sphere.density.probe00",
+        "ok": true,
+        "reference": 1.0020225483275254,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0019241571426392,
+        "name": "sp.tube_sphere.density.probe01",
+        "ok": true,
+        "reference": 1.0019242750179609,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026218891143799,
+        "name": "sp.tube_sphere.density.probe02",
+        "ok": true,
+        "reference": 1.0026222817242612,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0023243427276611,
+        "name": "sp.tube_sphere.density.probe03",
+        "ok": true,
+        "reference": 1.0023243674425732,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0024669170379639,
+        "name": "sp.tube_sphere.density.probe04",
+        "ok": true,
+        "reference": 1.002467040667206,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026803016662598,
+        "name": "sp.tube_sphere.density.probe05",
+        "ok": true,
+        "reference": 1.0026804510693341,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0023077726364136,
+        "name": "sp.tube_sphere.density.probe06",
+        "ok": true,
+        "reference": 1.0023078840155748,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002208948135376,
+        "name": "sp.tube_sphere.density.probe07",
+        "ok": true,
+        "reference": 1.0002209904595185,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008544921875,
+        "name": "sp.tube_sphere.density.probe08",
+        "ok": true,
+        "reference": 1.0008545647139508,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0017865896224976,
+        "name": "sp.tube_sphere.density.probe09",
+        "ok": true,
+        "reference": 1.0017864858599344,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0030003786087036,
+        "name": "sp.tube_sphere.density.probe10",
+        "ok": true,
+        "reference": 1.0030005874906711,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026668310165405,
+        "name": "sp.tube_sphere.density.probe11",
+        "ok": true,
+        "reference": 1.0026666666666666,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0021777153015137,
+        "name": "sp.tube_sphere.density.probe12",
+        "ok": true,
+        "reference": 1.0021778542401454,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008567571640015,
+        "name": "sp.tube_sphere.density.probe13",
+        "ok": true,
+        "reference": 1.0008568006566834,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0018748044967651,
+        "name": "sp.tube_sphere.density.probe14",
+        "ok": true,
+        "reference": 1.00187486204768,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0013682842254639,
+        "name": "sp.tube_sphere.density.probe15",
+        "ok": true,
+        "reference": 1.0013684198320467,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.002666711807251,
+        "name": "sp.tube_sphere.density.probe16",
+        "ok": true,
+        "reference": 1.0026666666666664,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0026555061340332,
+        "name": "sp.tube_sphere.density.probe17",
+        "ok": true,
+        "reference": 1.0026556917100198,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0018322467803955,
+        "name": "sp.tube_sphere.density.probe18",
+        "ok": true,
+        "reference": 1.0018325300471556,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000062346458435,
+        "name": "sp.tube_sphere.density.probe19",
+        "ok": true,
+        "reference": 1.0000623363839924,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0024888515472412,
+        "name": "sp.tube_sphere.density.probe20",
+        "ok": true,
+        "reference": 1.0024891589246108,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0011343955993652,
+        "name": "sp.tube_sphere.density.probe21",
+        "ok": true,
+        "reference": 1.001134240623083,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0027474164962769,
+        "name": "sp.tube_sphere.density.probe22",
+        "ok": true,
+        "reference": 1.0027476444433572,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008410215377808,
+        "name": "sp.tube_sphere.density.probe23",
+        "ok": true,
+        "reference": 1.0008411672589594,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.001739740371704,
+        "name": "sp.tube_sphere.density.probe24",
+        "ok": true,
+        "reference": 1.0017396720203537,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000063180923462,
+        "name": "sp.tube_sphere.density.probe25",
+        "ok": true,
+        "reference": 1.000063021583611,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0024470090866089,
+        "name": "sp.tube_sphere.density.probe26",
+        "ok": true,
+        "reference": 1.0024473259253508,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0003862380981445,
+        "name": "sp.tube_sphere.density.probe27",
+        "ok": true,
+        "reference": 1.000386255746727,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0008422136306763,
+        "name": "sp.tube_sphere.density.probe28",
+        "ok": true,
+        "reference": 1.0008423425177295,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0014491081237793,
+        "name": "sp.tube_sphere.density.probe29",
+        "ok": true,
+        "reference": 1.001449278757149,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0029867887496948,
+        "name": "sp.tube_sphere.density.probe30",
+        "ok": true,
+        "reference": 1.0029869753624736,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 1.001923680305481,
+        "name": "sp.tube_sphere.density.probe31",
+        "ok": true,
+        "reference": 1.0019238355570332,
+        "tolerance": 1e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.013654230162501335,
+        "name": "sp.tube_sphere.velocity_Z.probe00",
+        "ok": true,
+        "reference": 0.013653941361016676,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0022951364517211914,
+        "name": "sp.tube_sphere.velocity_Z.probe01",
+        "ok": true,
+        "reference": 0.0022950721720053635,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010191263630986214,
+        "name": "sp.tube_sphere.velocity_Z.probe02",
+        "ok": true,
+        "reference": 0.010191186078030266,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010968650691211224,
+        "name": "sp.tube_sphere.velocity_Z.probe03",
+        "ok": true,
+        "reference": 0.010968449991345395,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010315257124602795,
+        "name": "sp.tube_sphere.velocity_Z.probe04",
+        "ok": true,
+        "reference": 0.010315174588440468,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009254496544599533,
+        "name": "sp.tube_sphere.velocity_Z.probe05",
+        "ok": true,
+        "reference": 0.009254424927050907,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0012900829315185547,
+        "name": "sp.tube_sphere.velocity_Z.probe06",
+        "ok": true,
+        "reference": 0.001290059613472866,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.007032366469502449,
+        "name": "sp.tube_sphere.velocity_Z.probe07",
+        "ok": true,
+        "reference": 0.007032104531796006,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.007478733547031879,
+        "name": "sp.tube_sphere.velocity_Z.probe08",
+        "ok": true,
+        "reference": 0.0074784528879606495,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01102844625711441,
+        "name": "sp.tube_sphere.velocity_Z.probe09",
+        "ok": true,
+        "reference": 0.011028529507422904,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.001964546972885728,
+        "name": "sp.tube_sphere.velocity_Z.probe10",
+        "ok": true,
+        "reference": 0.0019645151162518333,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 2.0995736122131348e-05,
+        "name": "sp.tube_sphere.velocity_Z.probe11",
+        "ok": true,
+        "reference": 2.105547293060339e-05,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.014723658561706543,
+        "name": "sp.tube_sphere.velocity_Z.probe12",
+        "ok": true,
+        "reference": 0.014723457900403929,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.003307185135781765,
+        "name": "sp.tube_sphere.velocity_Z.probe13",
+        "ok": true,
+        "reference": 0.003307102200031435,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.008500795811414719,
+        "name": "sp.tube_sphere.velocity_Z.probe14",
+        "ok": true,
+        "reference": 0.00850083904312506,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01312270574271679,
+        "name": "sp.tube_sphere.velocity_Z.probe15",
+        "ok": true,
+        "reference": 0.013122250668269107,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.005478039383888245,
+        "name": "sp.tube_sphere.velocity_Z.probe16",
+        "ok": true,
+        "reference": 0.005478040350499789,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0069497693330049515,
+        "name": "sp.tube_sphere.velocity_Z.probe17",
+        "ok": true,
+        "reference": 0.006949766079828364,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.014060157351195812,
+        "name": "sp.tube_sphere.velocity_Z.probe18",
+        "ok": true,
+        "reference": 0.014059754140445545,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01265200600028038,
+        "name": "sp.tube_sphere.velocity_Z.probe19",
+        "ok": true,
+        "reference": 0.012651550834889771,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0010104775428771973,
+        "name": "sp.tube_sphere.velocity_Z.probe20",
+        "ok": true,
+        "reference": 0.0010104423383527905,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012818124145269394,
+        "name": "sp.tube_sphere.velocity_Z.probe21",
+        "ok": true,
+        "reference": 0.012817704161865066,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.01006630901247263,
+        "name": "sp.tube_sphere.velocity_Z.probe22",
+        "ok": true,
+        "reference": 0.01006636944489848,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011752322316169739,
+        "name": "sp.tube_sphere.velocity_Z.probe23",
+        "ok": true,
+        "reference": 0.011751899084473823,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.009149793535470963,
+        "name": "sp.tube_sphere.velocity_Z.probe24",
+        "ok": true,
+        "reference": 0.009149874514290682,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.010832572355866432,
+        "name": "sp.tube_sphere.velocity_Z.probe25",
+        "ok": true,
+        "reference": 0.0108319824100834,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.013466541655361652,
+        "name": "sp.tube_sphere.velocity_Z.probe26",
+        "ok": true,
+        "reference": 0.013466394491991438,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012925488874316216,
+        "name": "sp.tube_sphere.velocity_Z.probe27",
+        "ok": true,
+        "reference": 0.012924895270615622,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011707750149071217,
+        "name": "sp.tube_sphere.velocity_Z.probe28",
+        "ok": true,
+        "reference": 0.011707287395846385,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.011611905880272388,
+        "name": "sp.tube_sphere.velocity_Z.probe29",
+        "ok": true,
+        "reference": 0.011611576519005552,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0096668042242527,
+        "name": "sp.tube_sphere.velocity_Z.probe30",
+        "ok": true,
+        "reference": 0.009666892130832263,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "abs",
+        "measured": 0.012105846777558327,
+        "name": "sp.tube_sphere.velocity_Z.probe31",
+        "ok": true,
+        "reference": 0.012106005386898584,
+        "tolerance": 9.928281379750108e-06
+      },
+      {
+        "kind": "rel",
+        "measured": 0.942933751995381,
+        "name": "sp.tube_sphere.saturation_fluid1",
+        "ok": true,
+        "reference": 0.9429315696232103,
+        "tolerance": 0.0001
+      },
+      {
+        "kind": "rel",
+        "measured": 0.009361005102116168,
+        "name": "sp.tube_sphere.mean_velocity_Z",
+        "ok": true,
+        "reference": 0.009360826586402296,
+        "tolerance": 0.00026077270655019735
+      },
+      {
+        "kind": "rel",
+        "measured": 2719703.489415528,
+        "name": "sp.bentheimer.phi.sum",
+        "ok": true,
+        "reference": 2720266.6480598515,
+        "tolerance": 0.0026216866953058813
+      },
+      {
+        "kind": "rel",
+        "measured": 1886.8054065621075,
+        "name": "sp.bentheimer.phi.l2",
+        "ok": true,
+        "reference": 1886.740932451939,
+        "tolerance": 0.001
+      },
+      {
+        "kind": "rel",
+        "measured": 3691982.51202929,
+        "name": "sp.bentheimer.density.sum",
+        "ok": true,
+        "reference": 3692014.1783361943,
+        "tolerance": 0.00015253961786059096
+      },
+      {
+        "kind": "rel",
+        "measured": 1927.0403076295706,
+        "name": "sp.bentheimer.density.l2",
+        "ok": true,
+        "reference": 1927.0569117968182,
+        "tolerance": 0.00015342397766562418
+      },
+      {
+        "kind": "abs",
+        "measured": -88.72418374362789,
+        "name": "sp.bentheimer.velocity_X.sum",
+        "ok": true,
+        "reference": -95.44163820275485,
+        "tolerance": 123.95345607367773
+      },
+      {
+        "kind": "abs",
+        "measured": 18.04285660803835,
+        "name": "sp.bentheimer.velocity_Y.sum",
+        "ok": true,
+        "reference": 4.422543813568732,
+        "tolerance": 297.1557966445355
+      },
+      {
+        "kind": "abs",
+        "measured": 1356.8958111085776,
+        "name": "sp.bentheimer.velocity_Z.sum",
+        "ok": true,
+        "reference": 1357.3856328293305,
+        "tolerance": 33.41865173106498
+      },
+      {
+        "kind": "abs",
+        "measured": -0.2004562856838686,
+        "name": "sp.bentheimer.phi.slab00_mean",
+        "ok": true,
+        "reference": -0.1997454814568131,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab01_mean",
+        "ok": true,
+        "reference": 0.9999999846837887,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab02_mean",
+        "ok": true,
+        "reference": 0.999999999954909,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab03_mean",
+        "ok": true,
+        "reference": 0.9999999999999978,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab04_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab05_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab06_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "abs",
+        "measured": 1.0,
+        "name": "sp.bentheimer.phi.slab07_mean",
+        "ok": true,
+        "reference": 1.0,
+        "tolerance": 0.009001415196712714
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0141840285375825,
+        "name": "sp.bentheimer.density.slab00_mean",
+        "ok": true,
+        "reference": 1.0141866705361675,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0160570131087294,
+        "name": "sp.bentheimer.density.slab01_mean",
+        "ok": true,
+        "reference": 1.0160605624141907,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.008518321172672,
+        "name": "sp.bentheimer.density.slab02_mean",
+        "ok": true,
+        "reference": 1.008541227273037,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.005131268771974,
+        "name": "sp.bentheimer.density.slab03_mean",
+        "ok": true,
+        "reference": 1.0051594344551318,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.001966415785537,
+        "name": "sp.bentheimer.density.slab04_mean",
+        "ok": true,
+        "reference": 1.0019857711704057,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.000175382920348,
+        "name": "sp.bentheimer.density.slab05_mean",
+        "ok": true,
+        "reference": 1.0001857771249363,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0002431639237623,
+        "name": "sp.bentheimer.density.slab06_mean",
+        "ok": true,
+        "reference": 1.0002460317196156,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "rel",
+        "measured": 1.0000270143019863,
+        "name": "sp.bentheimer.density.slab07_mean",
+        "ok": true,
+        "reference": 1.000027324729206,
+        "tolerance": 0.0004770187167372894
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0004431512931556003,
+        "name": "sp.bentheimer.velocity_Z.slab00_mean",
+        "ok": true,
+        "reference": 0.00044071957196721275,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0011970222120398998,
+        "name": "sp.bentheimer.velocity_Z.slab01_mean",
+        "ok": true,
+        "reference": 0.0011957976721861554,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.000944357704204851,
+        "name": "sp.bentheimer.velocity_Z.slab02_mean",
+        "ok": true,
+        "reference": 0.0009454194530789847,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0006369442015341442,
+        "name": "sp.bentheimer.velocity_Z.slab03_mean",
+        "ok": true,
+        "reference": 0.0006389088637778339,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.0003489087618807319,
+        "name": "sp.bentheimer.velocity_Z.slab04_mean",
+        "ok": true,
+        "reference": 0.00035134267343966236,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": 0.00011083724109178108,
+        "name": "sp.bentheimer.velocity_Z.slab05_mean",
+        "ok": true,
+        "reference": 0.00011238529663701443,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": -5.95596969229168e-06,
+        "name": "sp.bentheimer.velocity_Z.slab06_mean",
+        "ok": true,
+        "reference": -5.085147295700067e-06,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "abs",
+        "measured": -1.7726791852782143e-05,
+        "name": "sp.bentheimer.velocity_Z.slab07_mean",
+        "ok": true,
+        "reference": -1.764455194795508e-05,
+        "tolerance": 4.533336792599701e-05
+      },
+      {
+        "kind": "rel",
+        "measured": 0.9969679212257063,
+        "name": "sp.bentheimer.saturation_fluid1",
+        "ok": true,
+        "reference": 0.99699262689993,
+        "tolerance": 0.00030133109091902806
+      },
+      {
+        "kind": "rel",
+        "measured": 0.0004939901714919599,
+        "name": "sp.bentheimer.mean_velocity_Z",
+        "ok": true,
+        "reference": 0.0004945803584913774,
+        "tolerance": 0.030355823111723728
+      }
+    ],
+    "problems": [
+      "sp.bentheimer.density.probe00: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe01: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe02: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe03: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe04: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe05: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe06: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe07: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe08: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe09: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe10: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe11: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe12: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe13: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe14: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe15: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe16: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe17: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe18: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe19: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe20: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe21: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe22: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe23: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe24: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe25: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe26: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe27: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe28: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe29: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe30: measured, but no such metric is frozen",
+      "sp.bentheimer.density.probe31: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe00: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe01: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe02: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe03: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe04: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe05: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe06: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe07: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe08: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe09: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe10: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe11: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe12: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe13: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe14: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe15: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe16: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe17: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe18: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe19: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe20: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe21: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe22: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe23: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe24: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe25: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe26: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe27: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe28: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe29: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe30: measured, but no such metric is frozen",
+      "sp.bentheimer.phi.probe31: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_X.l2: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Y.l2: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.l2: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe00: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe01: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe02: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe03: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe04: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe05: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe06: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe07: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe08: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe09: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe10: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe11: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe12: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe13: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe14: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe15: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe16: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe17: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe18: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe19: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe20: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe21: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe22: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe23: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe24: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe25: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe26: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe27: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe28: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe29: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe30: measured, but no such metric is frozen",
+      "sp.bentheimer.velocity_Z.probe31: measured, but no such metric is frozen"
+    ],
+    "reason": "out-of-tolerance",
+    "reason_codes": [
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen",
+      "not_frozen"
+    ],
+    "refs_commit": "201218748dbe34cf97c2d548c4cf0712d8fa1fa7",
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "reference",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "gfx1100",
+        "targets_dir": null,
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:9091fba43c795bfcb7cb39652c4d4b56e3afe487a1612a22c374c1491de6e362",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "run_dir": "work/runs/gfx1100/reference",
+    "sums_sha256": "fc3a74776727c048c230dbcc557e4f2d7a0499767e25da00f2c2ff79778bbcd0",
+    "trees": {
+      "mf": {
+        "base_sha": "ad6073c16d60567061314a6ad2da6922b421a1e1",
+        "patches": [
+          "0001-launch-syntax-and-bom.patch",
+          "0002-gpu-runtime-header.patch",
+          "0003-precision-overridable.patch",
+          "0004-hip-makefile.patch"
+        ],
+        "path": "work/trees/mf",
+        "recipe_hash": "eedd1a4a4164babbae62ea2df6944508ab19e1f69305d7a3ff5abe8d437cc2cc",
+        "tree_hash": "72f6c5877d70c8abbb7925bb01e7284573c703404287405b07ed540aad524fcb",
+        "tree_oid": "e55c8c92b760a8ea109050770e9c499c220e861d"
+      }
+    }
+  },
+  "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
+  "recipe_hash": "9883e1cb1701a3276de55aa5fcc19b153ab2c4a7858f31ccd21f0e0889d61a7d",
+  "schema_version": "evidence.v2",
+  "status": "fail",
+  "target": "gfx1100",
+  "timestamp": "2026-12-16T02:17:42+00:00"
+}

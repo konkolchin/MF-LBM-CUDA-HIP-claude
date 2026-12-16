@@ -26,7 +26,9 @@ run -- the target computation: the library tree (the core's {tree:mf}) built
   with HIP in single and double precision, each run on every case on the GPU,
   each run under rocprofv3 --kernel-trace when available. It writes the
   MEASURED metrics only (reference_measured.v1), named "<sp|dp>.<case>.<metric>",
-  and leaves its logs and traces beside --out for the provenance adapter.
+  except those the build found not judgeable (reference/not_judgeable.json),
+  and leaves its logs and traces beside --out for the provenance adapter. Each
+  case's run directory (the flow fields) is removed once its metrics are read.
 
 Exit 0 ran (the document is the result); 1 the program under test started and
 failed (its error lines on stderr); 2 could not run.
@@ -44,6 +46,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# The metrics the reference build found not judgeable (dropped from expected.json): written by
+# build beside the adapter, read by run, which measures only what the freeze judges.
+NOT_JUDGEABLE = HERE / "reference" / "not_judgeable.json"
 sys.path.insert(0, str(HERE))
 import mf_build  # noqa: E402
 import mf_case  # noqa: E402
@@ -310,6 +315,7 @@ def do_build(out: Path, tree_arg: Path | None) -> int:
     record["group_spread"] = calib
     record["dropped_metrics"] = dropped
     (out / "reference_values.json").write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    NOT_JUDGEABLE.write_text(json.dumps(sorted(d["name"] for d in dropped), indent=1) + "\n")
     print(f"reference: {len(metrics)} metrics written to {out / 'expected.json'}; {len(dropped)} not "
           f"judgeable, listed in reference_values.json")
     return 0
@@ -321,6 +327,10 @@ def do_run(out: Path, target: str, tree: Path) -> int:
     run_dir = out.parent.resolve()
     build_dir = PROJECT / "work" / "mfrun" / target / "build"
     measured: list[dict] = []
+    try:
+        not_judgeable = set(json.loads(NOT_JUDGEABLE.read_text()))
+    except (OSError, ValueError) as e:
+        raise CouldNotRun(f"cannot read {NOT_JUDGEABLE.name}, written by the reference build: {e}")
     prof = shutil.which("rocprofv3")
     for precision in ("sp", "dp"):
         ok, log, exe = mf_build.build(tree, build_dir, target, precision)
@@ -359,7 +369,9 @@ def do_run(out: Path, target: str, tree: Path) -> int:
             except ValueError as e:
                 raise RunFailed(f"{precision} {case}: {e}")
             m.pop(f"{case}._rms")
-            measured += [{"name": f"{precision}.{k}", "measured": v} for k, v in m.items()]
+            measured += [{"name": f"{precision}.{k}", "measured": v} for k, v in m.items()
+                         if f"{precision}.{k}" not in not_judgeable]
+            shutil.rmtree(run)  # the fields (GBs for bentheimer) are read: keep work/ small
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps({"schema_version": "reference_measured.v1", "metrics": measured}, indent=1) + "\n")
     tmp.replace(out)

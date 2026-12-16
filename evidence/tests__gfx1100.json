@@ -1,0 +1,71 @@
+{
+  "block": "tests",
+  "class": "none",
+  "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
+  "gate": "tests",
+  "host_fingerprint": {
+    "device": {
+      "arch": "gfx1100",
+      "marketing_name": "Radeon RX 7900 XTX",
+      "pci_bus": "0000:03:00.0",
+      "uuid": "GPU-3b0e1119eaef27ea"
+    },
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [],
+  "payload": {
+    "executed": 2,
+    "gpu_approval_covers": "tests/gfx1100",
+    "gpu_approved": true,
+    "problems": [],
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "tests",
+        "gpu_approved": true,
+        "root": ".",
+        "target": "gfx1100",
+        "targets_dir": null,
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:9091fba43c795bfcb7cb39652c4d4b56e3afe487a1612a22c374c1491de6e362",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "run_dir": "work/runs/gfx1100/tests",
+    "trees": {
+      "mf": {
+        "base_sha": "ad6073c16d60567061314a6ad2da6922b421a1e1",
+        "patches": [
+          "0001-launch-syntax-and-bom.patch",
+          "0002-gpu-runtime-header.patch",
+          "0003-precision-overridable.patch",
+          "0004-hip-makefile.patch"
+        ],
+        "path": "work/trees/mf",
+        "recipe_hash": "eedd1a4a4164babbae62ea2df6944508ab19e1f69305d7a3ff5abe8d437cc2cc",
+        "tree_hash": "72f6c5877d70c8abbb7925bb01e7284573c703404287405b07ed540aad524fcb",
+        "tree_oid": "e55c8c92b760a8ea109050770e9c499c220e861d"
+      }
+    }
+  },
+  "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
+  "recipe_hash": "9883e1cb1701a3276de55aa5fcc19b153ab2c4a7858f31ccd21f0e0889d61a7d",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "gfx1100",
+  "timestamp": "2026-12-16T02:15:47+00:00"
+}

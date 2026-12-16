@@ -1,0 +1,129 @@
+{
+  "block": "weakening",
+  "class": "none",
+  "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
+  "gate": "weakening",
+  "host_fingerprint": {
+    "interpreter": {
+      "executable": "/usr/bin/python3.10",
+      "prefix": "/usr",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [
+    "356d49b8453a34b5d59139fbcf347e329c7861daf1f6a7de8b7939e4ac65713c",
+    "85e2feb069fbb2973cf12340aa9cdf3629e0598ef89590f4b2452e62b2a50d30",
+    "14ea933311007746b247b3093ef901437ae5423c9171fb58aec319da2b8e1a84",
+    "f22dd70b5dc9a30256bf3305364a332b4c16a529d324a7ed621aa0609f9952a2"
+  ],
+  "payload": {
+    "findings": [],
+    "frozen_surface": [
+      "**/test/**",
+      "**/tests/**",
+      "**/testing/**",
+      "**/unittest/**",
+      "**/unittests/**",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/*_test.cc",
+      "**/*_test.cpp",
+      "**/*_test.cu",
+      "**/*_test.hip",
+      "**/conftest.py",
+      "**/pytest.ini",
+      "**/setup.cfg",
+      "**/tox.ini",
+      "**/pyproject.toml",
+      "**/CMakeLists.txt",
+      "**/*.cmake",
+      "**/CTestTestfile.cmake",
+      "**/Makefile",
+      "**/*.mk",
+      "**/*.deck",
+      "**/*.inp",
+      "**/expected*",
+      "**/reference*",
+      "**/*.ref",
+      "input/**"
+    ],
+    "patches": [
+      {
+        "path": "patches/mf/0001-launch-syntax-and-bom.patch",
+        "sha256": "356d49b8453a34b5d59139fbcf347e329c7861daf1f6a7de8b7939e4ac65713c"
+      },
+      {
+        "path": "patches/mf/0002-gpu-runtime-header.patch",
+        "sha256": "85e2feb069fbb2973cf12340aa9cdf3629e0598ef89590f4b2452e62b2a50d30"
+      },
+      {
+        "path": "patches/mf/0003-precision-overridable.patch",
+        "sha256": "14ea933311007746b247b3093ef901437ae5423c9171fb58aec319da2b8e1a84"
+      },
+      {
+        "path": "patches/mf/0004-hip-makefile.patch",
+        "sha256": "f22dd70b5dc9a30256bf3305364a332b4c16a529d324a7ed621aa0609f9952a2"
+      }
+    ],
+    "reason_code": "surface_untouched",
+    "run": {
+      "args": {
+        "budget_deadline": false,
+        "cpu_only": false,
+        "gate": "weakening",
+        "gpu_approved": false,
+        "root": ".",
+        "target": "common",
+        "targets_dir": null,
+        "timeout": 3570.0
+      },
+      "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+      "changed_since_freeze": [],
+      "core_copy": "not independently verified",
+      "freeze_id": "sha256:9091fba43c795bfcb7cb39652c4d4b56e3afe487a1612a22c374c1491de6e362",
+      "interpreter": "/usr/bin/python3.10",
+      "scratch_of": null,
+      "target_profile_hash": null,
+      "targets_dir": {
+        "kind": "core",
+        "path": null
+      }
+    },
+    "test_surface": [
+      "**/test/**",
+      "**/tests/**",
+      "**/testing/**",
+      "**/unittest/**",
+      "**/unittests/**",
+      "**/test_*.py",
+      "**/*_test.py",
+      "**/*_test.cc",
+      "**/*_test.cpp",
+      "**/*_test.cu",
+      "**/*_test.hip",
+      "**/conftest.py",
+      "**/pytest.ini",
+      "**/setup.cfg",
+      "**/tox.ini",
+      "**/pyproject.toml",
+      "**/CMakeLists.txt",
+      "**/*.cmake",
+      "**/CTestTestfile.cmake",
+      "**/Makefile",
+      "**/*.mk",
+      "**/*.deck",
+      "**/*.inp",
+      "**/expected*",
+      "**/reference*",
+      "**/*.ref",
+      "input/**"
+    ],
+    "touched": []
+  },
+  "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
+  "recipe_hash": "9883e1cb1701a3276de55aa5fcc19b153ab2c4a7858f31ccd21f0e0889d61a7d",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "common",
+  "timestamp": "2026-12-16T02:11:54+00:00"
+}
