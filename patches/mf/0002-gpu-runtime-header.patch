@@ -1,0 +1,66 @@
+Add includes/gpu_runtime.h: under hipcc it includes the HIP runtime and
+maps the CUDA runtime names this code uses (cudaMalloc, cudaMemcpy,
+cudaMemcpyToSymbol, error and device-property calls) onto HIP; under nvcc it
+includes the CUDA headers as before. externLib.h includes it in place of the
+three CUDA headers.
+
+diff --git a/includes/externLib.h b/includes/externLib.h
+index 8ad7a1350e20666c387154bbebe2ff1f3db6592f..e55c2c47b97d71643a75772469967ec0553e1b09 100644
+--- a/includes/externLib.h
++++ b/includes/externLib.h
+@@ -16,9 +16,7 @@
+ #include <ctype.h>
+ #include <algorithm>
+ 
+-#include <cuda_runtime_api.h>
+-#include <cuda.h>
+-#include <device_launch_parameters.h>
++#include "gpu_runtime.h"
+ 
+ using namespace std;
+ 
+diff --git a/includes/gpu_runtime.h b/includes/gpu_runtime.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d90b53f53aa6f68310b803284c59da94a40b24f
+--- /dev/null
++++ b/includes/gpu_runtime.h
+@@ -0,0 +1,39 @@
++#ifndef GPU_RUNTIME_H
++#define GPU_RUNTIME_H
++/*
++ * GPU runtime for both back ends.
++ *
++ * CUDA (nvcc): the CUDA runtime headers, unchanged.
++ * HIP  (hipcc, AMD GPUs): the HIP runtime, with the CUDA runtime names this
++ *      code uses mapped onto their HIP equivalents, so the sources stay
++ *      written in CUDA.
++ *
++ * hipcc defines __HIPCC__; MF_USE_HIP selects HIP for a host-only compiler.
++ */
++#if defined(__HIPCC__) || defined(MF_USE_HIP)
++
++#include <hip/hip_runtime.h>
++
++#define cudaError_t                 hipError_t
++#define cudaSuccess                 hipSuccess
++#define cudaGetErrorString          hipGetErrorString
++#define cudaPeekAtLastError         hipPeekAtLastError
++#define cudaDeviceSynchronize       hipDeviceSynchronize
++#define cudaDeviceProp              hipDeviceProp_t
++#define cudaGetDeviceProperties     hipGetDeviceProperties
++#define cudaMalloc                  hipMalloc
++#define cudaFree                    hipFree
++#define cudaMemcpy                  hipMemcpy
++#define cudaMemcpyToSymbol          hipMemcpyToSymbol
++#define cudaMemcpyHostToDevice      hipMemcpyHostToDevice
++#define cudaMemcpyDeviceToHost      hipMemcpyDeviceToHost
++
++#else
++
++#include <cuda_runtime_api.h>
++#include <cuda.h>
++#include <device_launch_parameters.h>
++
++#endif
++
++#endif

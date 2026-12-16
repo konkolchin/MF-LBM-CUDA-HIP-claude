@@ -1,0 +1,21 @@
+Make PRECISION overridable from the build (-DPRECISION=...): the header's
+SINGLE_PRECISION stays the default.
+
+diff --git a/includes/solver_precision.h b/includes/solver_precision.h
+index 9f4912976cf8b425c9d1532f9c694ad89f27cc41..4d5ad2250cb7528d6733dd11fb484ed8372a7f63 100644
+--- a/includes/solver_precision.h
++++ b/includes/solver_precision.h
+@@ -4,8 +4,11 @@
+ /* Solver precision */
+ #define SINGLE_PRECISION (1)
+ #define DOUBLE_PRECISION (2)
+-/* Select solver precision: SINGLE_PRECISION / DOUBLE_PRECISION */
+-#define PRECISION (SINGLE_PRECISION)		
++/* Select solver precision: SINGLE_PRECISION / DOUBLE_PRECISION
++   (the default below; a build may choose with -DPRECISION=...) */
++#ifndef PRECISION
++#define PRECISION (SINGLE_PRECISION)
++#endif
+ 
+ #if (PRECISION == SINGLE_PRECISION)
+ #define T_P float

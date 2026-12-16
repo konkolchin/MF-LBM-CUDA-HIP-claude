@@ -1,0 +1,239 @@
+Strip the UTF-8 byte-order marks from five sources and write kernel
+launches as <<<grid, block>>>: the spaced form '<< <grid, block >> >' is
+accepted by nvcc but not by clang/hipcc. No change in behaviour.
+
+diff --git a/includes/Global_Variables_GPU.cuh b/includes/Global_Variables_GPU.cuh
+index 7a7b5322fc4e49a4507963cfc581aa911940cd61..abcee1ed01beacaf1ce6b61a1023c785227e4c92 100644
+--- a/includes/Global_Variables_GPU.cuh
++++ b/includes/Global_Variables_GPU.cuh
+@@ -1,4 +1,4 @@
+-﻿#ifndef Global_Variables_GPU_cuh
++#ifndef Global_Variables_GPU_cuh
+ #define Global_Variables_GPU_cuh
+ #include "externLib_CUDA.cuh"
+ #include "solver_precision.h"
+diff --git a/includes/Idx_gpu.cuh b/includes/Idx_gpu.cuh
+index 228583522257c64002afa542023de73c266b584d..efa374901615a002c0e2cf5541e025f448bd78b1 100644
+--- a/includes/Idx_gpu.cuh
++++ b/includes/Idx_gpu.cuh
+@@ -1,4 +1,4 @@
+-﻿#ifndef IDX_GPU_H
++#ifndef IDX_GPU_H
+ #define IDX_GPU_H
+ 
+ #include "externLib_CUDA.cuh"
+diff --git a/includes/main_iteration_GPU.h b/includes/main_iteration_GPU.h
+index 0151f4563af1ff6c127d11f1ee03fb4cdd9a903f..b7aabdffec6044db6949ab83096836f644f421c5 100644
+--- a/includes/main_iteration_GPU.h
++++ b/includes/main_iteration_GPU.h
+@@ -1,4 +1,4 @@
+-﻿#ifndef main_iteration_GPU
++#ifndef main_iteration_GPU
+ #define main_iteration_GPU
+ 
+ void main_iteration_kernel_GPU();
+diff --git a/src/Init_multiphase_GPU.cu b/src/Init_multiphase_GPU.cu
+index 784a1b57172c44370e2cb6057fdb4c213b91f5a8..eaf6efe39fc7b00425ec2b2b723a9853413a1bd6 100644
+--- a/src/Init_multiphase_GPU.cu
++++ b/src/Init_multiphase_GPU.cu
+@@ -1,4 +1,4 @@
+-﻿#include "externLib.h"
++#include "externLib.h"
+ #include "solver_precision.h"
+ #include "externLib_CUDA.cuh"
+ #include "Module_extern.h"
+diff --git a/src/main_iteration_GPU.cu b/src/main_iteration_GPU.cu
+index a1326bcbe04642ffb391e8ecd4343c847f010dc2..cd189a769bd25cc76b9a1849e12c8022a583550d 100644
+--- a/src/main_iteration_GPU.cu
++++ b/src/main_iteration_GPU.cu
+@@ -1,4 +1,4 @@
+-﻿#include "externLib.h"
++#include "externLib.h"
+ #include "solver_precision.h"
+ #include "externLib_CUDA.cuh"
+ #include "main_iteration_GPU.h"
+@@ -1896,33 +1896,33 @@ void main_iteration_kernel_GPU() {
+         /* ************************** even step ***************************************** */
+         block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+         grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = (int(nzGlobal) + block.z - 1) / block.z;
+-        kernel_even_color_GPU << <grid, block >> > (1, int(nxGlobal), 1, int(nyGlobal), 1, int(nzGlobal), walls_d, pdf_d, phi_d, cn_x_d, cn_y_d, cn_z_d, curv_d, c_norm_d);
++        kernel_even_color_GPU <<<grid, block >>>(1, int(nxGlobal), 1, int(nyGlobal), 1, int(nzGlobal), walls_d, pdf_d, phi_d, cn_x_d, cn_y_d, cn_z_d, curv_d, c_norm_d);
+         cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         /* ************************** even step ***************************************** */
+         /* ************************** periodic boundary conditions  ***************************************** */
+         if (kper) {
+             block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-            perioidc_BC_Z_even << <grid, block >> > (pdf_d);
++            perioidc_BC_Z_even <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_Z << <grid, block >> > (4, phi_d);
++            periodic_phi_Z <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         if (jper) {
+             block.x = block_Threads_X;    block.y = 1;    block.z = block_Threads_Z;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = 1; grid.z = (int(nzGlobal) + block.z - 1) / block.z;   
+-            perioidc_BC_Y_even << <grid, block >> > (pdf_d);
++            perioidc_BC_Y_even <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_Y << <grid, block >> > (4, phi_d);
++            periodic_phi_Y <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+ 
+         }
+         if (jper && kper) {
+             block.x = block_Threads_X; block.y = 1; block.z = 1;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = 1; grid.z = 1;
+-            perioidc_BC_ZY_even << <grid, block >> > (pdf_d);
++            perioidc_BC_ZY_even <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_ZY << <grid, block >> > (4, phi_d);
++            periodic_phi_ZY <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         /* ************************** periodic boundary conditions  ***************************************** */
+@@ -1931,29 +1931,29 @@ void main_iteration_kernel_GPU() {
+             if (inlet_BC == 1) {
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                inlet_bounce_back_velocity_BC_before_odd_GPU << <grid, block >> > (walls_d, phi_d, pdf_d, W_in_d);
++                inlet_bounce_back_velocity_BC_before_odd_GPU <<<grid, block >>>(walls_d, phi_d, pdf_d, W_in_d);
+             }
+             else if (inlet_BC == 2) {
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                inlet_Zou_He_pressure_BC_before_odd_GPU << <grid, block >> > (rho_in, walls_d, phi_d, pdf_d); // pressure inlet bc
++                inlet_Zou_He_pressure_BC_before_odd_GPU <<<grid, block >>>(rho_in, walls_d, phi_d, pdf_d); // pressure inlet bc
+             }
+             if (outlet_BC == 1) {
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                outlet_convective_BC_before_odd_GPU << <grid, block >> > (walls_d, phi_d, phi_convec_bc_d, pdf_d, f_convec_bc_d, g_convec_bc_d);
++                outlet_convective_BC_before_odd_GPU <<<grid, block >>>(walls_d, phi_d, phi_convec_bc_d, pdf_d, f_convec_bc_d, g_convec_bc_d);
+             }
+             else if (outlet_BC == 2) {
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+                 //grid.x = ceil(double(int(nxGlobal)) / double(block.x));   grid.y = ceil(double(int(nyGlobal)) / double(block.y)); grid.z = 1;
+-                outlet_Zou_He_pressure_BC_before_odd_GPU << <grid, block >> > (rho_out, walls_d, phi_d, pdf_d); // pressure outlet bc
++                outlet_Zou_He_pressure_BC_before_odd_GPU <<<grid, block >>>(rho_out, walls_d, phi_d, pdf_d); // pressure outlet bc
+             }
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         if (porous_plate_cmd != 0) { // place a porous plate
+             block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+-            porous_plate_BC_before_odd << <grid, block >> > (pdf_d);
++            porous_plate_BC_before_odd <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+ 
+@@ -1962,32 +1962,32 @@ void main_iteration_kernel_GPU() {
+         /* ************************** odd step ***************************************** */
+         block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+         grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = (int(nzGlobal) + block.z - 1) / block.z;
+-        kernel_odd_color_GPU << <grid, block >> > (1, int(nxGlobal), 1, int(nyGlobal), 1, int(nzGlobal), walls_d, pdf_d, phi_d, cn_x_d, cn_y_d, cn_z_d, curv_d, c_norm_d);
++        kernel_odd_color_GPU <<<grid, block >>>(1, int(nxGlobal), 1, int(nyGlobal), 1, int(nzGlobal), walls_d, pdf_d, phi_d, cn_x_d, cn_y_d, cn_z_d, curv_d, c_norm_d);
+         cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         /* ************************** odd step ***************************************** */
+         /* ************************** periodic boundary conditions  ***************************************** */
+         if (kper) {
+             block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-            perioidc_BC_Z_odd << <grid, block >> > (pdf_d);
++            perioidc_BC_Z_odd <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_Z << <grid, block >> > (4, phi_d);
++            periodic_phi_Z <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         if (jper) {
+             block.x = block_Threads_X;    block.y = 1;    block.z = block_Threads_Z;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = 1; grid.z = (int(nzGlobal) + block.z - 1) / block.z;
+-            perioidc_BC_Y_odd << <grid, block >> > (pdf_d);
++            perioidc_BC_Y_odd <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_Y << <grid, block >> > (4, phi_d);
++            periodic_phi_Y <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         if (jper && kper) {
+             block.x = block_Threads_X; block.y = 1; block.z = 1;
+             grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = 1; grid.z = 1;
+-            perioidc_BC_ZY_odd << <grid, block >> > (pdf_d);
++            perioidc_BC_ZY_odd <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+-            periodic_phi_ZY << <grid, block >> > (4, phi_d);
++            periodic_phi_ZY <<<grid, block >>>(4, phi_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         /* ************************** periodic boundary conditions  ***************************************** */
+@@ -1996,29 +1996,29 @@ void main_iteration_kernel_GPU() {
+             if (inlet_BC == 1) { // velocity inlet bc
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                inlet_bounce_back_velocity_BC_after_odd_GPU << <grid, block >> > (walls_d, phi_d, pdf_d, W_in_d);
++                inlet_bounce_back_velocity_BC_after_odd_GPU <<<grid, block >>>(walls_d, phi_d, pdf_d, W_in_d);
+             }
+             else if (inlet_BC == 2) { // pressure inlet bc
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                inlet_Zou_He_pressure_BC_after_odd_GPU << <grid, block >> > (rho_in, walls_d, phi_d, pdf_d); // pressure inlet bc
++                inlet_Zou_He_pressure_BC_after_odd_GPU <<<grid, block >>>(rho_in, walls_d, phi_d, pdf_d); // pressure inlet bc
+             }
+             if (outlet_BC == 1) { // convective outlet bc
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                outlet_convective_BC_after_odd_GPU << <grid, block >> >
++                outlet_convective_BC_after_odd_GPU <<<grid, block >>>
+                     (walls_d, phi_d, phi_convec_bc_d, pdf_d, f_convec_bc_d, g_convec_bc_d);
+             }
+             else if (outlet_BC == 2) { // pressure outlet bc
+                 block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+                 grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = 1;
+-                outlet_Zou_He_pressure_BC_after_odd_GPU << <grid, block >> > (rho_out, walls_d, phi_d, pdf_d);   // pressure outlet bc
++                outlet_Zou_He_pressure_BC_after_odd_GPU <<<grid, block >>>(rho_out, walls_d, phi_d, pdf_d);   // pressure outlet bc
+             }
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+         if (porous_plate_cmd != 0) { // place a porous plate
+             block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = 1;
+-            porous_plate_BC_after_odd << <grid, block >> > (pdf_d);
++            porous_plate_BC_after_odd <<<grid, block >>>(pdf_d);
+             cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+         }
+ 
+@@ -2029,28 +2029,28 @@ void main_iteration_kernel_GPU() {
+      /* ~~~~~~~~~~~~~~~~~~~~~~~ extrapolate phi values to solid boundary nodes ~~~~~~~~~~~~~~~~~~ */
+     block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     grid.x = (int(nxGlobal) + 6 + block.x - 1) / block.x; grid.y = (int(nyGlobal) + 6 + block.y - 1) / block.y; grid.z = (int(nzGlobal) + 6 + block.z - 1) / block.z;
+-    extrapolate_phi_toSolid << <grid, block >> > (walls_type_d, phi_d);
++    extrapolate_phi_toSolid <<<grid, block >>>(walls_type_d, phi_d);
+     cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+     /* ~~~~~~~~~~~~~~~~~~ calculate normal directions of interfaces from phi gradient ~~~~~~~~~~~~~~~~~~ */
+     block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     grid.x = (int(nxGlobal) + 4 + block.x - 1) / block.x; grid.y = (int(nyGlobal) + 4 + block.y - 1) / block.y; grid.z = (int(nzGlobal) + 4 + block.z - 1) / block.z;
+-    normalDirectionsOfInterfaces << < grid, block >> > (walls_d, phi_d, cn_x_d, cn_y_d, cn_z_d, c_norm_d);
++    normalDirectionsOfInterfaces <<< grid, block >>>(walls_d, phi_d, cn_x_d, cn_y_d, cn_z_d, c_norm_d);
+     cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+     /* ~~~~~~~~~~~~~~~ numerically alter the normal directions of interfaces to desired contact angle ~~~~~~~~~~~~~~~~ */
+     block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     grid.x = (int(nxGlobal) + 4 + block.x - 1) / block.x; grid.y = (int(nyGlobal) + 4 + block.y - 1) / block.y; grid.z = (int(nzGlobal) + 4 + block.z - 1) / block.z;
+-    alter_color_gradient_solid_surface_GPU << < grid, block >> > (walls_type_d, cn_x_d, cn_y_d, cn_z_d, c_norm_d, s_nx_d, s_ny_d, s_nz_d);
++    alter_color_gradient_solid_surface_GPU <<< grid, block >>>(walls_type_d, cn_x_d, cn_y_d, cn_z_d, c_norm_d, s_nx_d, s_ny_d, s_nz_d);
+     cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+     /* ~~~~~~~~~~~~~~ extrapolate normal direction info to solid boundary nodes, to minimize unbalanced forces ~~~~~~~~~~~~~~ */
+     block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     grid.x = (int(nxGlobal) + 2 + block.x - 1) / block.x; grid.y = (int(nyGlobal) + 2 + block.y - 1) / block.y; grid.z = (int(nzGlobal) + 2 + block.z - 1) / block.z;
+-    extrapolateNormalToSolid << <grid, block >> > (walls_type_d, cn_x_d, cn_y_d, cn_z_d, phi_d);
++    extrapolateNormalToSolid <<<grid, block >>>(walls_type_d, cn_x_d, cn_y_d, cn_z_d, phi_d);
+     cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+     /* ~~~~~~~~~~~~~~~~~~ calculate CSF forces based on interace curvature  ~~~~~~~~~~~~~~~~~~ */
+     //block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     block.x = block_Threads_X;    block.y = block_Threads_Y;    block.z = block_Threads_Z;
+     grid.x = (int(nxGlobal) + block.x - 1) / block.x; grid.y = (int(nyGlobal) + block.y - 1) / block.y; grid.z = (int(nzGlobal) + block.z - 1) / block.z;
+-    CSF_Forces << <grid, block >> > (cn_x_d, cn_y_d, cn_z_d, curv_d);
++    CSF_Forces <<<grid, block >>>(cn_x_d, cn_y_d, cn_z_d, curv_d);
+     cudaErrorCheck(cudaDeviceSynchronize()); cudaErrorCheck(cudaPeekAtLastError());
+ #pragma endregion (color gradient)
+ 

@@ -1,0 +1,80 @@
+Add Makefile.hip, a ROCm/HIP build (hipcc, --offload-arch, PRECISION from
+the command line), and a README section on building for AMD GPUs. The CUDA
+Makefile is unchanged.
+
+diff --git a/Makefile.hip b/Makefile.hip
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b08010b8a26dce4a02841bea6ca439cb24ec5f9
+--- /dev/null
++++ b/Makefile.hip
+@@ -0,0 +1,51 @@
++######################################################################################################################
++# Makefile for MF-LBM-CUDA on AMD GPUs (ROCm / HIP)
++#   make -f Makefile.hip                       # single precision, gfx1100
++#   make -f Makefile.hip OFFLOAD_ARCH=gfx942 PRECISION=DOUBLE_PRECISION
++# The sources stay CUDA: includes/gpu_runtime.h maps the CUDA runtime onto HIP.
++######################################################################################################################
++# AMD GPU architecture(s), comma separated (rocminfo | grep gfx), e.g. gfx1100, gfx90a, gfx942
++OFFLOAD_ARCH := gfx1100
++# Solver precision: SINGLE_PRECISION / DOUBLE_PRECISION (overrides includes/solver_precision.h)
++PRECISION := SINGLE_PRECISION
++# ROCm installation
++ROCM_PATH ?= /opt/rocm
++# Build type : (release / debug)
++BUILD := release
++# Additional flags to hipcc
++HIPFLAGS_ADD :=
++
++SRC_DIR := src
++OBJ_DIR := obj_hip
++EXECUTABLE := MF_LBM_HIP
++
++SOURCES := $(wildcard $(SRC_DIR)/*.cpp) $(wildcard $(SRC_DIR)/*.cu)
++OBJECTS := $(patsubst $(SRC_DIR)/%,$(OBJ_DIR)/%.o,$(SOURCES))
++
++HIPCC := $(ROCM_PATH)/bin/hipcc
++ARCH_FLAGS := $(foreach a,$(subst $(comma), ,$(OFFLOAD_ARCH)),--offload-arch=$(a))
++comma := ,
++HIPFLAGS := -x hip $(ARCH_FLAGS) -fgpu-rdc -std=c++17 -I includes -DPRECISION=$(PRECISION)
++ifeq ($(strip $(BUILD)), release)
++HIPFLAGS += -O3
++else ifeq ($(strip $(BUILD)), debug)
++HIPFLAGS += -g -O0
++endif
++HIPFLAGS += $(HIPFLAGS_ADD)
++
++all: $(EXECUTABLE)
++
++$(EXECUTABLE): $(OBJECTS)
++	$(HIPCC) $(ARCH_FLAGS) -fgpu-rdc --hip-link $^ -o $@
++
++$(OBJ_DIR)/%.o: $(SRC_DIR)/% | $(OBJ_DIR)
++	$(HIPCC) $(HIPFLAGS) -MMD -MP -c $< -o $@
++
++$(OBJ_DIR):
++	@mkdir -p $(OBJ_DIR) results
++
++-include $(OBJECTS:.o=.d)
++
++.PHONY: all clean
++clean:
++	-rm -rf $(OBJ_DIR) $(EXECUTABLE)
+diff --git a/README.md b/README.md
+index 9b6d48bcdbb5d35f443ffcd21c277a018196d6fc..d15c0b4d849968d810f52289f5d83f28ec1e06f7 100644
+--- a/README.md
++++ b/README.md
+@@ -88,6 +88,14 @@ $ Make
+ $ ./MF_LBM_CUDA
+ ```
+     
++### Building for AMD GPUs (ROCm / HIP)
++On Linux with ROCm (tested with ROCm 7.0), the same sources build with `hipcc` through `Makefile.hip`; `includes/gpu_runtime.h` maps the CUDA runtime calls onto HIP.
++```bash
++$ make -f Makefile.hip OFFLOAD_ARCH=gfx1100 PRECISION=SINGLE_PRECISION
++$ ./MF_LBM_HIP
++```
++Set `OFFLOAD_ARCH` to your GPU (`rocminfo | grep gfx`, e.g. `gfx90a`, `gfx942`) and `PRECISION` to `SINGLE_PRECISION` or `DOUBLE_PRECISION`; it overrides the default in "solver_precision.h".
++
+ ## Usage/Examples
+ 
+ - The file [simulation_control.txt]() is mainly used for customizing the simulations.
