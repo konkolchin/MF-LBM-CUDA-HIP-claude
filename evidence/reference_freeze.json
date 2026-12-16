@@ -1,0 +1,51 @@
+{
+  "block": "reference_freeze",
+  "class": "none",
+  "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
+  "gate": "reference_freeze",
+  "host_fingerprint": {
+    "interpreter": {
+      "executable": "/home/amd/aec-venv/bin/python3.10",
+      "prefix": "/home/amd/aec-venv",
+      "version": "3.10.12"
+    }
+  },
+  "input_hashes": [
+    "fc3a74776727c048c230dbcc557e4f2d7a0499767e25da00f2c2ff79778bbcd0"
+  ],
+  "payload": {
+    "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
+    "core_commit": "abd65a43426cc9d47487e5bf588488f7d194d751",
+    "project_hash": "sha256:ccd97e0260d25a499057a8fc0e14ea55343e82fa689d7e642187062907ada6dd",
+    "project_keys_hash": {
+      "adapters.build": "sha256:4c1f463e296d650d73f165bcf66e3d76fc265c875af5f26012087088e6688804",
+      "adapters.provenance": "sha256:aa8a4ff17182ea18a51d78e4cedb74851c219e7f18712ab53956295b53c4fd6a",
+      "adapters.reference": "sha256:c06fa5c803bd08fdb9115552daf246c07ce859d3c07e5ff6bf28a0d21a8fe726",
+      "adapters.test_runner": "sha256:72b34c59a4f0f0bcd2d7dfc6ed196fc6352d0839a9d1b0b82b69b7a90cf07e3d",
+      "components": "sha256:246d390102a235a791cd977824427ef8349d452dae1824be0a33f5aa8fa836f3",
+      "layers": "sha256:5148d556d092f816e5da76fe668c982524fe0824c9c1b3fb016471f1ceb08629",
+      "name": "sha256:5adea4804a2711ad9117163e14eb7062bca08b33a07ed71fa838302140d13b1d",
+      "schema_version": "sha256:09b63aacb6169b53db262160ae18929814a479ebac9e6725e459a33b1db0da23",
+      "selftest": "sha256:fe233693233f130706e67a3f219413f366ead264af717ec243e55c7e17eeb539",
+      "targets": "sha256:a106a31484bfd28e2728d779c0e94d0b1f7ed6888e7cd5fb10add5b867018048",
+      "test_surface": "sha256:6ccf75cb9852391e9e1eb4fd451d07740fd7faedff3311c094f69078190db6f4"
+    },
+    "recipe_hash_at_freeze": "e64d73e19031c1ad15e7866cc0a36e49a8686d6c469ccc80b638122968c2fc7d",
+    "refs_commit": "201218748dbe34cf97c2d548c4cf0712d8fa1fa7",
+    "scope_hash": "sha256:34724c316a50cb4503e8bc645d0c96edfd92ba1f128820c7a1bb9ca1b018f287",
+    "sums_sha256": "fc3a74776727c048c230dbcc557e4f2d7a0499767e25da00f2c2ff79778bbcd0",
+    "target_profiles_hash": {
+      "gfx1100": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5"
+    },
+    "targets_dir": {
+      "kind": "core",
+      "path": null
+    }
+  },
+  "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
+  "recipe_hash": "e64d73e19031c1ad15e7866cc0a36e49a8686d6c469ccc80b638122968c2fc7d",
+  "schema_version": "evidence.v2",
+  "status": "pass",
+  "target": "common",
+  "timestamp": "2026-12-16T00:06:44+00:00"
+}
