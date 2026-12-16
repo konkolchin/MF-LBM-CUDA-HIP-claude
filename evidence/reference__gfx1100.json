@@ -22,7 +22,7 @@
     "freeze_notes": [],
     "gpu_approval_covers": "reference/gfx1100",
     "gpu_approved": true,
-    "judged_at": "1e4ddce6e1e247a14e8356f92235457962b9b0bc",
+    "judged_at": "d4c94c761f555952dac23aed6315e42cd6fefe6f",
     "metrics": [
       {
         "kind": "rel",
@@ -3459,7 +3459,7 @@
     ],
     "problems": [],
     "reason_codes": [],
-    "refs_commit": "84949ae8c620bad6a781919a4bfdd6668977af24",
+    "refs_commit": "9d0db4649c3a5a2ee5eaf27a379e0edf777d5061",
     "run": {
       "args": {
         "budget_deadline": false,
@@ -3474,7 +3474,7 @@
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
       "core_copy": "not independently verified",
-      "freeze_id": "sha256:bbb8f63ffdd64eac08bd0e2bc46574678379e5b62c4ba1c4e265063de3ce486e",
+      "freeze_id": "sha256:e752d70ceb3d879d1b5b2f5c1171ff75e7f829b990a30c8482155d9b28d7a95b",
       "interpreter": "/usr/bin/python3.10",
       "scratch_of": null,
       "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
@@ -3506,5 +3506,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-16T06:32:07+00:00"
+  "timestamp": "2026-12-16T09:24:41+00:00"
 }

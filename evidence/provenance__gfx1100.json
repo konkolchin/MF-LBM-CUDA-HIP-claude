@@ -1,6 +1,6 @@
 {
   "block": "provenance",
-  "class": "env",
+  "class": "none",
   "code_sha": "abd65a43426cc9d47487e5bf588488f7d194d751",
   "gate": "provenance",
   "host_fingerprint": {
@@ -11,15 +11,15 @@
     }
   },
   "input_hashes": [
-    "sha256:37304785babd51c7fd2a647d74f0eadb44156739cd6595ac09af60f34c057c4d",
-    "sha256:55481f5c9c882a05f74d58b5627bae3ce402e6c96c078a60df52c80eaab8ba80"
+    "sha256:0ff4109085c39307af77dc333b339f91bbb160f18d10aa65962d19138e301890",
+    "sha256:3077def34411d237669b284686b512b6bab32daec7fd2ad2a14239c1d9b1cc25"
   ],
   "payload": {
-    "basis": null,
-    "reason_code": "device_mismatch",
+    "basis": "signals",
+    "reason_code": "certified",
     "report": {
       "backend": "hip",
-      "device_uuid": null,
+      "device_uuid": "GPU-3b0e1119eaef27ea",
       "executed_on_gpu": true,
       "markers": [
         {
@@ -57,7 +57,7 @@
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
       "core_copy": "not independently verified",
-      "freeze_id": "sha256:bbb8f63ffdd64eac08bd0e2bc46574678379e5b62c4ba1c4e265063de3ce486e",
+      "freeze_id": "sha256:e752d70ceb3d879d1b5b2f5c1171ff75e7f829b990a30c8482155d9b28d7a95b",
       "interpreter": "/usr/bin/python3.10",
       "scratch_of": null,
       "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
@@ -75,13 +75,13 @@
     },
     "telemetry_file": "work/runs/gfx1100/reference/telemetry.json",
     "verdict": {
-      "basis": null,
-      "class": "env",
+      "basis": "signals",
+      "class": "none",
       "observed": {
         "baseline_peak_util_pct": 1,
         "baseline_samples": 3,
         "card_vram_baseline_bytes": 131272704,
-        "card_vram_delta_bytes": 6328872960,
+        "card_vram_delta_bytes": 6328877056,
         "markers_observed": [
           "kernel-trace",
           "program-device",
@@ -90,19 +90,17 @@
         "own_vram_peak_bytes": 6316900352,
         "own_vram_unknown": false,
         "peak_util_pct": 100,
-        "window_samples": 249
+        "window_samples": 251
       },
-      "reason_code": "device_mismatch",
-      "reasons": [
-        "the report names no device (device_uuid is null)"
-      ],
-      "status": "fail"
+      "reason_code": "certified",
+      "reasons": [],
+      "status": "pass"
     }
   },
   "pins_hash": "sha256:b2766d9719dac781a9d4ff7ae04e312766d567367186f490c64cce906f66d510",
   "recipe_hash": "9883e1cb1701a3276de55aa5fcc19b153ab2c4a7858f31ccd21f0e0889d61a7d",
   "schema_version": "evidence.v2",
-  "status": "fail",
+  "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-16T06:32:08+00:00"
+  "timestamp": "2026-12-16T09:24:42+00:00"
 }

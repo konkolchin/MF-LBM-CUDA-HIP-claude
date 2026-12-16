@@ -12,7 +12,7 @@
       "pci_bus": "0000:03:00.0",
       "uuid": "GPU-3b0e1119eaef27ea"
     },
-    "free_disk_gib": 208,
+    "free_disk_gib": 207,
     "gpus": [
       {
         "arch": "gfx1036",
@@ -109,7 +109,7 @@
       "uuid": "GPU-3b0e1119eaef27ea",
       "vram_bytes": 25753026560
     },
-    "probe_binary_sha256": "sha256:ff1ab6e46acc5fe1dd2c0f21c054b9cab8f3d9a1ba625ad537b6274d60124a4f",
+    "probe_binary_sha256": "sha256:f7a3b31f6ae5f73485d46a14ce2f3d8b122b3a38d3d310370af22b00fd901942",
     "run": {
       "args": {
         "budget_deadline": false,
@@ -124,7 +124,7 @@
       "budgets_hash": "sha256:d202b745e485d697ebb1b55cab3ec571503327ff1c091b4684f09d4de9298219",
       "changed_since_freeze": [],
       "core_copy": "not independently verified",
-      "freeze_id": "sha256:bbb8f63ffdd64eac08bd0e2bc46574678379e5b62c4ba1c4e265063de3ce486e",
+      "freeze_id": "sha256:e752d70ceb3d879d1b5b2f5c1171ff75e7f829b990a30c8482155d9b28d7a95b",
       "interpreter": "/usr/bin/python3.10",
       "scratch_of": null,
       "target_profile_hash": "sha256:0b6bc4659af46d310c84bc09713087dd0ebd83debdbd8e1b59464753cd07d2c5",
@@ -160,5 +160,5 @@
   "schema_version": "evidence.v2",
   "status": "pass",
   "target": "gfx1100",
-  "timestamp": "2026-12-16T06:29:13+00:00"
+  "timestamp": "2026-12-16T09:21:45+00:00"
 }
