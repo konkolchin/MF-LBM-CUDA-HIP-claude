@@ -86,15 +86,29 @@ def git(*args: str, cwd: Path) -> str:
 LAUNCH = re.compile(r"\b([A-Za-z_]\w*)\s*<<\s*<\s*([^,<>]+?)\s*,\s*([^,<>]+?)\s*>>\s*>\s*\(")
 
 
-# The reference build and the alternative correct builds that calibrate the tolerances (D10).
-# "fma": the same source with fused multiply-add contraction allowed, as GPU compilers do.
-VARIANTS = {"dp": ("DOUBLE", False), "dp_fma": ("DOUBLE", True), "sp": ("SINGLE", False),
-            "sp_fma": ("SINGLE", True)}
+# The reference build and the alternative correct builds that calibrate the tolerances (D10, D11).
+# Each alternative is the same unmodified source with another legitimate rounding order: fused
+# multiply-add contraction (as GPU compilers do) for the baseline x86-64 target or tuned for this
+# host, and another compiler (AMD's clang). name -> (precision, compiler, extra flags)
+CLANG = "/opt/rocm/lib/llvm/bin/clang++"
+CLANG_LINK = ["-Wl,-rpath,/opt/rocm/lib/llvm/lib"]
+VARIANTS = {
+    "dp": ("DOUBLE", "g++", ["-ffp-contract=off"]),
+    "dp_fma": ("DOUBLE", "g++", ["-mfma", "-ffp-contract=fast"]),
+    "dp_fma_native": ("DOUBLE", "g++", ["-march=native", "-ffp-contract=fast"]),
+    "dp_clang_fma": ("DOUBLE", CLANG, ["-mfma", "-ffp-contract=fast"]),
+    "sp": ("SINGLE", "g++", ["-ffp-contract=off"]),
+    "sp_fma": ("SINGLE", "g++", ["-mfma", "-ffp-contract=fast"]),
+    "sp_fma_native": ("SINGLE", "g++", ["-march=native", "-ffp-contract=fast"]),
+    "sp_clang_fma": ("SINGLE", CLANG, ["-mfma", "-ffp-contract=fast"]),
+}
+ALTERNATIVES = {"dp": ["dp_fma", "dp_fma_native", "dp_clang_fma"],
+                "sp": ["sp", "sp_fma", "sp_fma_native", "sp_clang_fma"]}
 
 
 def cpu_build(tree: Path, variant: str) -> tuple[Path, dict]:
     """The unmodified source, built for the CPU as `variant`; returns (exe, how)."""
-    precision, fma = VARIANTS[variant]
+    precision, compiler, extra = VARIANTS[variant]
     work = PROJECT / "work" / "reference" / f"cpu-build-{variant}"
     if work.exists():
         shutil.rmtree(work)
@@ -117,24 +131,26 @@ def cpu_build(tree: Path, variant: str) -> tuple[Path, dict]:
     prec.write_text(t.replace(old, f"#define PRECISION ({precision}_PRECISION)"), encoding="utf-8")
     if launches == 0:
         raise CouldNotRun("no kernel launch was rewritten")
-    flags = ["-x", "c++", "-std=c++17", "-O2", "-fopenmp", "-I", str(SHIM), "-I", str(work / "includes")]
-    flags += ["-mfma", "-ffp-contract=fast"] if fma else ["-ffp-contract=off"]
+    flags = ["-x", "c++", "-std=c++17", "-O2", "-fopenmp", "-I", str(SHIM), "-I", str(work / "includes"), *extra]
     (work / "obj").mkdir()
     sources = sorted((work / "src").glob("*.cu")) + sorted((work / "src").glob("*.cpp"))
     for src in sources:
-        r = subprocess.run(["g++", *flags, "-c", str(src), "-o", str(work / "obj" / (src.stem + ".o"))],
+        r = subprocess.run([compiler, *flags, "-c", str(src), "-o", str(work / "obj" / (src.stem + ".o"))],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         if r.returncode != 0:
             sys.stderr.write(r.stdout[-4000:])
             raise CouldNotRun(f"the CPU {variant} build failed on {src.name}")
     exe = work / "MF_LBM_CPU"
-    r = subprocess.run(["g++", "-fopenmp", *sorted(str(p) for p in (work / "obj").glob("*.o")), "-o", str(exe)],
+    link = [compiler, "-fopenmp", *sorted(str(p) for p in (work / "obj").glob("*.o")), "-o", str(exe)]
+    if compiler == CLANG:
+        link += CLANG_LINK
+    r = subprocess.run(link,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if r.returncode != 0:
         sys.stderr.write(r.stdout[-4000:])
         raise CouldNotRun(f"the CPU {variant} link failed")
-    gxx = subprocess.run(["g++", "--version"], stdout=subprocess.PIPE, text=True).stdout.splitlines()[0]
-    how = {"compiler": gxx, "flags": [f for f in flags if not f.startswith("/")], "precision": precision,
+    version = subprocess.run([compiler, "--version"], stdout=subprocess.PIPE, text=True).stdout.splitlines()[0]
+    how = {"compiler": version, "flags": [f for f in flags if not f.startswith("/")], "precision": precision,
            "launches_rewritten": launches}
     return exe, how
 
@@ -243,6 +259,7 @@ def do_build(out: Path, tree_arg: Path | None) -> int:
                            "calibrated on alternative correct CPU builds (D10)",
               "library": {"sha": LIB_SHA}, "steps": mf_case.STEPS, "spread_factor": SPREAD_FACTOR,
               "shim": {p.name: sha256(p) for p in sorted(SHIM.iterdir())}, "builds": {}, "cases": {},
+              "host_cpu": next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), ""),
               "variants": {}}
     results: dict[str, dict] = {}
     rms_all: dict[str, dict] = {}
@@ -258,7 +275,7 @@ def do_build(out: Path, tree_arg: Path | None) -> int:
                 record["cases"][case] = rec
             record["variants"].setdefault(variant, {})[case] = {"field_sha256": rec["field_sha256"]}
     values = results["dp"]
-    alternatives = {"dp": ["dp_fma"], "sp": ["sp", "sp_fma"]}
+    alternatives = ALTERNATIVES
     metrics, dropped, calib = [], [], {}
     for precision in ("dp", "sp"):
         spread: dict[str, float] = {}

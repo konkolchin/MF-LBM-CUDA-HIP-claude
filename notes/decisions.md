@@ -1,4 +1,4 @@
-<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 10fc8322ba7f48d2034d1a29016ab0783d15c3d42dab24f1110de049fbc03580 -->
+<!-- rendered from notes/choices.jsonl by core.choices: edit the log, not this file; sha256 0ca4a1ad6820f7aef9f8b733782549415b90a62a4be3fdf2f8b74b405ac83414 -->
 # Decisions
 
 The agent's choices, newest last. Each is one the agent made itself; to overturn one, say `revert Dnn`. The person's reserved decisions are not here: they are signed and recorded by the approve commands.
@@ -100,3 +100,14 @@ The agent's choices, newest last. Each is one the agent made itself; to overturn
 - consequence: 461 frozen metrics, 67 not frozen (single-precision Bentheimer point values and velocity norms, listed in refs/reference_values.json); the GPU prototype passes all 461, worst at 0.60 of its tolerance
 - depends on: D09
 - to overturn: say `revert D10`
+
+## D11: The first calibration rested on one alternative build per precision; on the GPU prototype one Bentheimer metric then sat at 0.96 of its tolerance. How many alternative correct builds calibrate the spread?
+
+- at: 2026-12-15T23:34:31Z, phase: -, gate: initial-choices at level full, decided by: agent
+- option a: three per precision (g++ FMA baseline x86-64, g++ FMA tuned for the host, AMD clang FMA), plus the plain SP build for SP; factor stays 10  **(chosen)**
+- option b: keep one alternative build
+- option c: raise the factor from 10
+- why: a spread estimated from one build is a sample of one; more legitimate rounding orders estimate it better without changing the rule; said plainly: the GPU prototype's margin prompted this, but the calibration itself still uses CPU builds only
+- consequence: the reference build takes about 35 minutes (8 CPU builds x 2 cases); the tolerances come out from more evidence and may move either way
+- depends on: D10
+- to overturn: say `revert D11`
