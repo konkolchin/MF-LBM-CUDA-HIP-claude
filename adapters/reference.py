@@ -27,7 +27,8 @@ run -- the target computation: the library tree (the core's {tree:mf}) built
   each run under rocprofv3 --kernel-trace when available. It writes the
   MEASURED metrics only (reference_measured.v1), named "<sp|dp>.<case>.<metric>",
   except those the build found not judgeable (reference/not_judgeable.json),
-  and leaves its logs and traces beside --out for the provenance adapter. Each
+  and leaves its logs, traces and the runtime's agent list (rocminfo.txt)
+  beside --out for the provenance adapter. Each
   case's run directory (the flow fields) is removed once its metrics are read.
 
 Exit 0 ran (the document is the result); 1 the program under test started and
@@ -332,6 +333,15 @@ def do_run(out: Path, target: str, tree: Path) -> int:
     except (OSError, ValueError) as e:
         raise CouldNotRun(f"cannot read {NOT_JUDGEABLE.name}, written by the reference build: {e}")
     prof = shutil.which("rocprofv3")
+    # The runtime's own list of the agents this run can see (same environment, so the same card
+    # mask): the provenance adapter takes the device UUID from it.
+    rocminfo = shutil.which("rocminfo") or "/opt/rocm/bin/rocminfo"
+    try:
+        ri = subprocess.run([rocminfo], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            timeout=120)
+        (run_dir / "rocminfo.txt").write_text(ri.stdout)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        (run_dir / "rocminfo.txt").write_text(f"rocminfo could not run: {e}\n")
     for precision in ("sp", "dp"):
         ok, log, exe = mf_build.build(tree, build_dir, target, precision)
         (run_dir / f"build-{precision}.log").write_text(log)

@@ -19,8 +19,10 @@ directory) and reports what proves the computation ran on the card:
                      for ("Solver precision: ...").
 
 The backend is HIP, chosen explicitly: the binary is a HIP build with no CPU
-path. The device UUID is not in the trace; it is null here and the core's own
-sampler names the card.
+path. The device UUID is the one the ROCm runtime reports (rocminfo.txt, taken
+by `reference.py run` in the runs' own environment, so under the same card
+mask): the UUID of the one visible GPU agent of the target's arch. With none,
+or more than one, it is null.
 """
 from __future__ import annotations
 
@@ -72,6 +74,27 @@ def check_trace(run_dir: Path, precision: str, case: str, arch: str) -> tuple[bo
     return True, f"{kt.relative_to(run_dir)}: {count} main-kernel dispatches on {arch}"
 
 
+def runtime_uuid(run_dir: Path, arch: str) -> tuple[str | None, str]:
+    f = run_dir / "rocminfo.txt"
+    if not f.is_file():
+        return None, "no rocminfo.txt"
+    agents, cur = [], None
+    for line in f.read_text(errors="replace").splitlines():
+        if re.match(r"^Agent \d+\s*$", line):
+            cur = {}
+            agents.append(cur)
+        elif cur is not None:
+            m = re.match(r"^  (Name|Uuid|Device Type):\s*(.*?)\s*$", line)
+            if m and m.group(1) not in cur:
+                cur[m.group(1)] = m.group(2)
+    hits = [a.get("Uuid", "") for a in agents
+            if a.get("Device Type") == "GPU" and a.get("Name") == arch]
+    good = [u for u in hits if u.startswith("GPU-") and u != "GPU-XX"]
+    if len(hits) == 1 and len(good) == 1:
+        return good[0], f"rocminfo.txt: the one visible {arch} agent, {good[0]}"
+    return None, f"rocminfo.txt: {len(hits)} visible {arch} agent(s), uuids {hits}"
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(prog="provenance.py")
     sub = p.add_subparsers(dest="verb", required=True)
@@ -113,6 +136,8 @@ def main(argv: list[str]) -> int:
             else:
                 prec_ok = False
                 prec_ev.append(f"{log.name}: precision line missing")
+    uuid, uuid_ev = runtime_uuid(run_dir, arch)
+    print(f"provenance adapter: device {uuid_ev}", file=sys.stderr)
     markers = [
         {"name": "kernel-trace", "required": True, "observed": trace_ok, "evidence": "; ".join(trace_ev)},
         {"name": "program-device", "required": True, "observed": dev_ok, "evidence": "; ".join(dev_ev)},
@@ -120,7 +145,7 @@ def main(argv: list[str]) -> int:
     ]
     doc = {"schema_version": "provenance_report.v1",
            "executed_on_gpu": trace_ok and dev_ok,
-           "device_uuid": None, "backend": "hip", "markers": markers}
+           "device_uuid": uuid, "backend": "hip", "markers": markers}
     tmp = a.out.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, indent=1) + "\n")
     tmp.replace(a.out)
