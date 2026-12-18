@@ -18,9 +18,11 @@ flow field after 1000 steps: per field (phase field phi, density, velocity), the
 norm, z-slab means and values at fixed probe points, plus the fluid saturation and the mean
 flow velocity. Each metric is compared with its value from the unmodified library source run
 on the CPU in double precision. A metric's **tolerance** is the largest difference from that
-reference value it may show and still pass: a relative difference for sums, L2 norms and the
-bulk quantities, an absolute one (on the scale of the field's RMS) for slab means and probe
-values. Per metric it is the larger of a fixed floor (double precision: 1e-9 for phi and
+reference value it may show and still pass: a relative difference (as a fraction of the
+reference value) for the sums and L2 norms of phi, for every density metric, for the L2 norms
+of velocity and for the bulk quantities; an absolute difference (on the scale of the field's
+RMS) for the slab means and probe values of phi and for the sums, slab means and probe values
+of velocity, whose X and Y sums are close to zero. Per metric it is the larger of a fixed floor (double precision: 1e-9 for phi and
 density, 1e-8 for velocity and the bulk quantities; single precision: 1e-3 for phi and
 velocity, 1e-5 for density, 1e-4 for the bulk quantities) and 10 times the largest
 difference that alternative correct CPU builds of the same source (other compilers, FMA
@@ -75,34 +77,40 @@ against the unmodified source run on the CPU in double precision, with the froze
 tolerances (D10/D11). The RX 7900 XTX figures are those of the reference gate. The RTX 4080
 figures come from the original CUDA build run on 2026-12-18 with the same run set-up
 (`adapters/mf_case.py`) and the same metric code (`adapters/mf_metrics.py`), judged by the
-same rule; that judging code reproduces the gate's verdict on every AMD metric. "Worst
-error / tolerance" is the largest ratio in the group; below 1 passes. The last column
+same rule; that judging code reproduces the gate's verdict on every AMD metric. Each row groups several
+metrics, and their tolerances differ: the two tolerance columns give the value, or the range
+from smallest to largest, of the relative tolerances (sums and L2 norms of phi; every density
+metric; L2 norms of velocity; the bulk quantities) and of the absolute tolerances (slab means
+and probe values of phi; sums, slab means and probe values of velocity, whose scale differs by
+orders of magnitude, hence the wide ranges) in that row; "-" means the row has none of that
+kind. "Worst error / tol." is the largest ratio of a metric's difference from the reference to
+its own tolerance in the row; below 1 passes. The last column
 compares the two cards directly, on the same tolerance scale. Raw RTX 4080 metrics:
 `notes/accuracy/raw/rtx4080-cuda-metrics.jsonl`. The RTX 4080 run is outside the gates.
 
-| Workload | Precision | Quantity | Frozen metrics | Passed: RX 7900 XTX / RTX 4080 | Worst error / tolerance: RX 7900 XTX | Worst error / tolerance: RTX 4080 | Worst AMD-NVIDIA difference / tolerance |
-|---|---|---|---:|---:|---:|---:|---:|
-| tube_sphere | SP | phase field phi | 42 | 42 / 42 | 0.027 | 0.027 | 0.00023 |
-| tube_sphere | SP | density | 42 | 42 / 42 | 0.039 | 0.036 | 0.024 |
-| tube_sphere | SP | velocity (X, Y, Z) | 46 | 46 / 46 | 0.06 | 0.057 | 0.023 |
-| tube_sphere | SP | saturation of fluid 1 | 1 | 1 / 1 | 0.023 | 0.023 | 0.00021 |
-| tube_sphere | SP | mean flow velocity (Z) | 1 | 1 / 1 | 0.073 | 0.073 | 0.00056 |
-| tube_sphere | DP | phase field phi | 42 | 42 / 42 | 1.3e-05 | 1.3e-05 | 5.6e-07 |
-| tube_sphere | DP | density | 42 | 42 / 42 | 8.9e-07 | 8.9e-07 | 4.4e-07 |
-| tube_sphere | DP | velocity (X, Y, Z) | 46 | 46 / 46 | 2.3e-06 | 4.2e-06 | 2e-06 |
-| tube_sphere | DP | saturation of fluid 1 | 1 | 1 / 1 | 1.1e-07 | 1.1e-07 | 0 |
-| tube_sphere | DP | mean flow velocity (Z) | 1 | 1 / 1 | 7.2e-07 | 6.9e-07 | 3.7e-08 |
-| Bentheimer | SP | phase field phi | 10 | 10 / 10 | 0.079 | 0.11 | 0.027 |
-| Bentheimer | SP | density | 10 | 10 / 10 | 0.059 | 0.057 | 0.041 |
-| Bentheimer | SP | velocity (X, Y, Z) | 11 | 11 / 11 | 0.054 | 0.073 | 0.019 |
-| Bentheimer | SP | saturation of fluid 1 | 1 | 1 / 1 | 0.082 | 0.077 | 0.0052 |
-| Bentheimer | SP | mean flow velocity (Z) | 1 | 1 / 1 | 0.039 | 0.045 | 0.0057 |
-| Bentheimer | DP | phase field phi | 42 | 42 / 42 | 0.054 | 0.11 | 0.072 |
-| Bentheimer | DP | density | 42 | 42 / 42 | 0.059 | 0.079 | 0.086 |
-| Bentheimer | DP | velocity (X, Y, Z) | 46 | 46 / 46 | 0.063 | 0.099 | 0.15 |
-| Bentheimer | DP | saturation of fluid 1 | 1 | 1 / 1 | 0.0004 | 0.0023 | 0.0027 |
-| Bentheimer | DP | mean flow velocity (Z) | 1 | 1 / 1 | 0.036 | 0.027 | 0.063 |
-| **All** | | | **429** | **429 / 429** | **0.082** | **0.11** | |
+| Workload | Prec. | Quantity | Frozen metrics | Tolerance, relative | Tolerance, absolute | Passed: AMD / NVIDIA | Worst error / tol.: RX 7900 XTX | Worst error / tol.: RTX 4080 | Worst AMD-NVIDIA diff. / tol. |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| tube_sphere | SP | phase field phi | 42 | 0.001 | 0.001 | 42 / 42 | 0.027 | 0.027 | 0.00023 |
+| tube_sphere | SP | density | 42 | 1e-05 | - | 42 / 42 | 0.039 | 0.036 | 0.024 |
+| tube_sphere | SP | velocity (X, Y, Z) | 46 | 0.001 | 9.9e-06 to 2.3 | 46 / 46 | 0.06 | 0.057 | 0.023 |
+| tube_sphere | SP | saturation of fluid 1 | 1 | 0.0001 | - | 1 / 1 | 0.023 | 0.023 | 0.00021 |
+| tube_sphere | SP | mean flow velocity (Z) | 1 | 0.00026 | - | 1 / 1 | 0.073 | 0.073 | 0.00056 |
+| tube_sphere | DP | phase field phi | 42 | 1e-09 | 1e-09 | 42 / 42 | 1.3e-05 | 1.3e-05 | 5.6e-07 |
+| tube_sphere | DP | density | 42 | 1e-09 | - | 42 / 42 | 8.9e-07 | 8.9e-07 | 4.4e-07 |
+| tube_sphere | DP | velocity (X, Y, Z) | 46 | 1e-08 | 9.9e-11 to 2.3e-05 | 46 / 46 | 2.3e-06 | 4.2e-06 | 2e-06 |
+| tube_sphere | DP | saturation of fluid 1 | 1 | 1e-08 | - | 1 / 1 | 1.1e-07 | 1.1e-07 | 0 |
+| tube_sphere | DP | mean flow velocity (Z) | 1 | 1e-08 | - | 1 / 1 | 7.2e-07 | 6.9e-07 | 3.7e-08 |
+| Bentheimer | SP | phase field phi | 10 | 0.001 to 0.0026 | 0.009 | 10 / 10 | 0.079 | 0.11 | 0.027 |
+| Bentheimer | SP | density | 10 | 0.00015 to 0.00048 | - | 10 / 10 | 0.059 | 0.057 | 0.041 |
+| Bentheimer | SP | velocity (X, Y, Z) | 11 | - | 4.5e-05 to 3e+02 | 11 / 11 | 0.054 | 0.073 | 0.019 |
+| Bentheimer | SP | saturation of fluid 1 | 1 | 0.0003 | - | 1 / 1 | 0.082 | 0.077 | 0.0052 |
+| Bentheimer | SP | mean flow velocity (Z) | 1 | 0.03 | - | 1 / 1 | 0.039 | 0.045 | 0.0057 |
+| Bentheimer | DP | phase field phi | 42 | 2.5e-08 to 3.6e-08 | 1.2e-07 to 6.7e-07 | 42 / 42 | 0.054 | 0.11 | 0.072 |
+| Bentheimer | DP | density | 42 | 2.3e-09 to 2.9e-08 | - | 42 / 42 | 0.059 | 0.079 | 0.086 |
+| Bentheimer | DP | velocity (X, Y, Z) | 46 | 4e-06 to 9.6e-06 | 4.6e-10 to 0.0017 | 46 / 46 | 0.063 | 0.099 | 0.15 |
+| Bentheimer | DP | saturation of fluid 1 | 1 | 1e-08 | - | 1 / 1 | 0.0004 | 0.0023 | 0.0027 |
+| Bentheimer | DP | mean flow velocity (Z) | 1 | 1.5e-07 | - | 1 / 1 | 0.036 | 0.027 | 0.063 |
+| **All** |  |  | **429** |  |  | **429 / 429** | **0.082** | **0.11** |  |
 
 Bulk quantities after 1000 steps:
 
