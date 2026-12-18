@@ -5,6 +5,7 @@
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{enumitem}
 \setlist{itemsep=2pt}
 \setlength{\parindent}{0pt}
@@ -21,7 +22,7 @@ Reproduced: \texttt{core.reproduce replay} in a fresh clone of commit cbdde2c ex
 Anchor: freeze 9d0db4649c3a5a2e\allowbreak{}e5eaf27a379e0edf\allowbreak{}777d5061,\allowbreak{} SHA256SUMS fc3a74776727c048\allowbreak{}c230dbcc557e4f2d\allowbreak{}7a0499767e25da00\allowbreak{}f2c2ff79778bbcd0\allowbreak{}.\allowbreak{}
 
 \section*{Matrix (target gfx1100, the only target)}
-\begin{center}\begin{tabularx}{\linewidth}{lX}
+\begin{center}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{gate} & \textbf{gfx1100 / common} \\
 \midrule
