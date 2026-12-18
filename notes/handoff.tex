@@ -7,6 +7,8 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
 \setlist{itemsep=2pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -47,12 +49,84 @@ Unverified targets: every AMD Instinct target (no card available; scope rental \
   \item 0003-\allowbreak{}precision-\allowbreak{}o\allowbreak{}verridable:\allowbreak{} PRECISION can be set from the compiler command line.
   \item 0004-hip-makefile: new Makefile.hip (hipcc, -{}-offload-arch, -fgpu-rdc) and a README section; the upstream Makefile is untouched.
 \end{itemize}
+\section*{Where the ported code is}
+The HIP port is published in the GitHub repository \url{https://github.com/konkolchin/MF-LBM-CUDA-HIP-claude} (branch \texttt{main}). The repository holds the enablement project; the port itself is the patch series in \texttt{patches/mf/}, applied over upstream MF-LBM-CUDA (\url{https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA}) at commit ad6073c16d605670\allowbreak{}61314a6ad2da6922\allowbreak{}b421a1e1.\allowbreak{} To get the ported source:
+
+\begin{itemize}
+  \item \texttt{git clone https:\allowbreak{}/\allowbreak{}/\allowbreak{}github.\allowbreak{}c\allowbreak{}om/\allowbreak{}Mahmoud-\allowbreak{}Sedah\allowbreak{}med/\allowbreak{}MF-\allowbreak{}LBM-\allowbreak{}CUDA \&\& cd MF-LBM-CUDA \&\& git checkout ad6073c16d605670\allowbreak{}61314a6ad2da6922\allowbreak{}b421a1e1}
+  \item \texttt{git apply PATH/\allowbreak{}patches/\allowbreak{}mf/\allowbreak{}*.\allowbreak{}patch} (in order 0001 to 0004)
+  \item \texttt{make -f Makefile.hip OFFLOAD\_\allowbreak{}ARCH=\allowbreak{}gfx\allowbreak{}1100 PRECISION=\allowbreak{}SINGLE\allowbreak{}\_\allowbreak{}PRECISION} (or \texttt{DOUBLE\_PRECISION}); see the README section \textquotedbl{}Building for AMD GPUs (ROCm / HIP)\textquotedbl{}.
+\end{itemize}
+\section*{Comparison with the NVIDIA RTX 4080}
+Both cards are development cards; neither is the result that counts. The RTX 4080 (sm\_89, CUDA 13.2) ran the unmodified upstream CUDA code; the RX 7900 XTX ran the HIP port.
+
+\subsection*{Accuracy}
+The RX 7900 XTX results are those of the reference gate: each frozen metric of the flow field after 1000 steps compared against the unmodified source run on the CPU in double precision (tolerances as decided in D10/D11). \textquotedbl{}Worst error / tolerance\textquotedbl{} is the largest ratio in the group; below 1 passes. \textbf{The RTX 4080's accuracy was not measured}: the timing runs on it kept no flow fields, and the NVIDIA machine was not reachable from this host (SSH timed out) when this report was written. Those cells are left as \textquotedbl{}not measured\textquotedbl{} rather than filled in.
+
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload} & \textbf{Precision} & \textbf{Quantity} & \textbf{Frozen metrics} & \textbf{RX 7900 XTX: passed} & \textbf{RX 7900 XTX: worst error / tolerance} & \textbf{RTX 4080: accuracy} \\
+\midrule
+tube\_sphere & SP & phase field phi & 42 & 42 & 0.027 & not measured \\
+tube\_sphere & SP & density & 42 & 42 & 0.039 & not measured \\
+tube\_sphere & SP & velocity (X, Y, Z) & 46 & 46 & 0.06 & not measured \\
+tube\_sphere & SP & saturation of fluid 1 & 1 & 1 & 0.023 & not measured \\
+tube\_sphere & SP & mean flow velocity (Z) & 1 & 1 & 0.073 & not measured \\
+tube\_sphere & DP & phase field phi & 42 & 42 & 1.3e-05 & not measured \\
+tube\_sphere & DP & density & 42 & 42 & 8.9e-07 & not measured \\
+tube\_sphere & DP & velocity (X, Y, Z) & 46 & 46 & 2.3e-06 & not measured \\
+tube\_sphere & DP & saturation of fluid 1 & 1 & 1 & 1.1e-07 & not measured \\
+tube\_sphere & DP & mean flow velocity (Z) & 1 & 1 & 7.2e-07 & not measured \\
+Bentheimer & SP & phase field phi & 10 & 10 & 0.079 & not measured \\
+Bentheimer & SP & density & 10 & 10 & 0.059 & not measured \\
+Bentheimer & SP & velocity (X, Y, Z) & 11 & 11 & 0.054 & not measured \\
+Bentheimer & SP & saturation of fluid 1 & 1 & 1 & 0.082 & not measured \\
+Bentheimer & SP & mean flow velocity (Z) & 1 & 1 & 0.039 & not measured \\
+Bentheimer & DP & phase field phi & 42 & 42 & 0.054 & not measured \\
+Bentheimer & DP & density & 42 & 42 & 0.059 & not measured \\
+Bentheimer & DP & velocity (X, Y, Z) & 46 & 46 & 0.063 & not measured \\
+Bentheimer & DP & saturation of fluid 1 & 1 & 1 & 0.0004 & not measured \\
+Bentheimer & DP & mean flow velocity (Z) & 1 & 1 & 0.036 & not measured \\
+\bottomrule
+\end{tabularx}\end{center}
+Bulk quantities after 1000 steps:
+
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload} & \textbf{Precision} & \textbf{Quantity} & \textbf{CPU reference} & \textbf{RX 7900 XTX, HIP port} & \textbf{Relative difference} & \textbf{Tolerance (rel)} & \textbf{RTX 4080} \\
+\midrule
+tube\_sphere & SP & saturation of fluid 1 & 0.9429315696 & 0.942933752 & 2.3e-06 & 0.0001 & not measured \\
+tube\_sphere & SP & mean flow velocity (Z) & 0.009360826586 & 0.009361005102 & 1.9e-05 & 0.00026 & not measured \\
+tube\_sphere & DP & saturation of fluid 1 & 0.9429315696 & 0.9429315696 & 1.1e-15 & 1e-08 & not measured \\
+tube\_sphere & DP & mean flow velocity (Z) & 0.009360826586 & 0.009360826586 & 7.2e-15 & 1e-08 & not measured \\
+Bentheimer & SP & saturation of fluid 1 & 0.9969926269 & 0.9969679212 & 2.5e-05 & 0.0003 & not measured \\
+Bentheimer & SP & mean flow velocity (Z) & 0.0004945803585 & 0.0004939901715 & 0.0012 & 0.03 & not measured \\
+Bentheimer & DP & saturation of fluid 1 & 0.9969926269 & 0.9969926269 & 4e-12 & 1e-08 & not measured \\
+Bentheimer & DP & mean flow velocity (Z) & 0.0004945803585 & 0.0004945803559 & 5.2e-09 & 1.5e-07 & not measured \\
+\bottomrule
+\end{tabularx}\end{center}
+The 99 single-precision Bentheimer metrics not frozen (spread of correct builds too wide) are not in these tables.
+
+\subsection*{Execution time}
+Wall clock from process start to exit, including geometry read and the final field write; median of runs 2-4 after a warm-up run. Full per-run tables: \texttt{notes/\allowbreak{}timing/\allowbreak{}amd\allowbreak{}-\allowbreak{}vs-\allowbreak{}nvidia.\allowbreak{}md}.
+
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload (1000 steps)} & \textbf{Precision} & \textbf{RX 7900 XTX, HIP port: median (s)} & \textbf{RTX 4080, original CUDA: median (s)} & \textbf{Faster card} & \textbf{Speed-up} \\
+\midrule
+tube\_sphere & SP & 0.73 & 0.57 & RTX 4080 & 1.28x \\
+tube\_sphere & DP & 2.04 & 1.54 & RTX 4080 & 1.32x \\
+Bentheimer & SP & 16.87 & 16.41 & RTX 4080 & 1.03x \\
+Bentheimer & DP & 42.72 & 47.85 & RX 7900 XTX & 1.12x \\
+\bottomrule
+\end{tabularx}\end{center}
 \section*{Not verified}
 \begin{itemize}
   \item The remote pass on an AMD Instinct card (required by the core before handover; not run).
   \item The weakening detector is a check, not proof that no test was weakened.
   \item 99 single-precision Bentheimer metrics are not frozen: their correct-build spread is too wide to judge (refs/\allowbreak{}reference\_\allowbreak{}values.\allowbreak{}json,\allowbreak{} notes/\allowbreak{}reference-\allowbreak{}crosscheck.\allowbreak{}md).\allowbreak{}
   \item The core copy is \textquotedbl{}not independently verified\textquotedbl{} for every cell.
+  \item The accuracy of the RTX 4080 (original CUDA) run was not measured.
 \end{itemize}
 \section*{Core defect found}
 In a replay from a fresh clone, the replay counts its GPU-series pass in the PROJECT's evidence/\allowbreak{}gpu\_\allowbreak{}ser\allowbreak{}ies\_\allowbreak{}passes.\allowbreak{}jsonl\allowbreak{} (as handoff.md says), but \texttt{approved\_peers} (.\allowbreak{}core/\allowbreak{}core/\allowbreak{}loop\allowbreak{}/\allowbreak{}gpu\_\allowbreak{}series.\allowbreak{}py:\allowbreak{}8\allowbreak{}51) reads the CLONE's log, sees no counted pass, and refuses the KFD peer to delivery\_isolated. Worked around by committing the project's log (with a real counted pass) before cloning.
@@ -70,7 +144,7 @@ In a replay from a fresh clone, the replay counts its GPU-series pass in the PRO
   \item \texttt{scope:\allowbreak{}optimizati\allowbreak{}on.\allowbreak{}metric}: optimization.\allowbreak{}met\allowbreak{}ric = \textquotedbl{}none\textquotedbl{} (delegated: level full, set by kkolchin4 at 2026-\allowbreak{}12-\allowbreak{}15T21:\allowbreak{}18\allowbreak{}:\allowbreak{}11+00:\allowbreak{}00 (confirmed; was default: no optimisation, so no metric)). To revert: core.scope set . optimization.\allowbreak{}met\allowbreak{}ric VALUE -{}-source 'person: ...' (after the freeze, a re-freeze the person approves)
   \item \texttt{scope:data.sets}: data.sets = [\textquotedbl{}input/\allowbreak{}geometry\allowbreak{}/\allowbreak{}bentheimer\_\allowbreak{}in10\allowbreak{}\_\allowbreak{}240\_\allowbreak{}240\_\allowbreak{}240\_\allowbreak{}out\allowbreak{}10.\allowbreak{}dat\textquotedbl{},\allowbreak{} \textquotedbl{}input/\allowbreak{}geometry/\allowbreak{}tube\_\allowbreak{}sphere.\allowbreak{}dat\textquotedbl{}\allowbreak{}] (delegated: level full, set by kkolchin4 at 2026-\allowbreak{}12-\allowbreak{}15T21:\allowbreak{}18\allowbreak{}:\allowbreak{}11+00:\allowbreak{}00 (confirmed; was repo: input/geometry/, input/\allowbreak{}simulation\allowbreak{}\_\allowbreak{}control.\allowbreak{}txt geo\_file\_path\_)). To revert: core.scope set . data.sets VALUE -{}-source 'person: ...' (after the freeze, a re-freeze the person approves)
   \item \texttt{scope:\allowbreak{}machine.\allowbreak{}co\allowbreak{}ntainers}: machine.containers = true (delegated: level full, set by kkolchin4 at 2026-\allowbreak{}12-\allowbreak{}15T21:\allowbreak{}18\allowbreak{}:\allowbreak{}11+00:\allowbreak{}00 (confirmed; was probe: core.probe\_host -{}-tools, docker present)). To revert: core.scope set . machine.containers VALUE -{}-source 'person: ...' (after the freeze, a re-freeze the person approves)
-  \item \texttt{scope:\allowbreak{}machine.\allowbreak{}ne\allowbreak{}twork}: machine.network = true (delegated: level full, set by kkolchin4 at 2026-\allowbreak{}12-\allowbreak{}15T21:\allowbreak{}18\allowbreak{}:\allowbreak{}11+00:\allowbreak{}00 (confirmed; was probe: git ls-remote and git clone of https:\allowbreak{}/\allowbreak{}/\allowbreak{}github.\allowbreak{}c\allowbreak{}om/\allowbreak{}Mahmoud-\allowbreak{}Sedah\allowbreak{}med/\allowbreak{}MF-\allowbreak{}LBM-\allowbreak{}CUDA succeeded from this host, 2026-12-15)). To revert: core.scope set . machine.network VALUE -{}-source 'person: ...' (after the freeze, a re-freeze the person approves)
+  \item \texttt{scope:\allowbreak{}machine.\allowbreak{}ne\allowbreak{}twork}: machine.network = true (delegated: level full, set by kkolchin4 at 2026-\allowbreak{}12-\allowbreak{}15T21:\allowbreak{}18\allowbreak{}:\allowbreak{}11+00:\allowbreak{}00 (confirmed; was probe: git ls-remote and git clone of \url{https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA} succeeded from this host, 2026-12-15)). To revert: core.scope set . machine.network VALUE -{}-source 'person: ...' (after the freeze, a re-freeze the person approves)
   \item \texttt{ann-b6c8d66d901e}: announced GPU use of GPU-\allowbreak{}3b0e1119eaef\allowbreak{}27ea (gfx1100) at 2026-\allowbreak{}12-\allowbreak{}15T22:\allowbreak{}13\allowbreak{}:\allowbreak{}24+00:\allowbreak{}00; no answer, so it ran after 30 minutes if the level was full, alongside any other work. To revert: core.\allowbreak{}loop.\allowbreak{}gpu\_\allowbreak{}an\allowbreak{}nounce answer -{}-id ann-b6c8d66d901e -{}-choice deny -{}-decided-by NAME (stops the passes not yet run)
   \item \texttt{ann-c64afac6b251}: announced GPU use of GPU-\allowbreak{}3b0e1119eaef\allowbreak{}27ea (gfx1100) at 2026-\allowbreak{}12-\allowbreak{}15T23:\allowbreak{}17\allowbreak{}:\allowbreak{}49+00:\allowbreak{}00; no answer, so it ran after 30 minutes if the level was full, alongside any other work. To revert: core.\allowbreak{}loop.\allowbreak{}gpu\_\allowbreak{}an\allowbreak{}nounce answer -{}-id ann-c64afac6b251 -{}-choice deny -{}-decided-by NAME (stops the passes not yet run)
   \item \texttt{ann-31a87c2b4f2b}: announced GPU use of GPU-\allowbreak{}3b0e1119eaef\allowbreak{}27ea (gfx1100) at 2026-\allowbreak{}12-\allowbreak{}16T01:\allowbreak{}41\allowbreak{}:\allowbreak{}35+00:\allowbreak{}00; no answer, so it ran after 30 minutes if the level was full, alongside any other work. To revert: core.\allowbreak{}loop.\allowbreak{}gpu\_\allowbreak{}an\allowbreak{}nounce answer -{}-id ann-31a87c2b4f2b -{}-choice deny -{}-decided-by NAME (stops the passes not yet run)

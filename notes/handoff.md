@@ -35,12 +35,91 @@ Unverified targets: every AMD Instinct target (no card available; scope rental $
 - 0003-precision-overridable: PRECISION can be set from the compiler command line.
 - 0004-hip-makefile: new Makefile.hip (hipcc, --offload-arch, -fgpu-rdc) and a README section; the upstream Makefile is untouched.
 
+## Where the ported code is
+
+The HIP port is published in the GitHub repository
+https://github.com/konkolchin/MF-LBM-CUDA-HIP-claude (branch `main`). The repository holds
+the enablement project; the port itself is the patch series in `patches/mf/`, applied over
+upstream MF-LBM-CUDA (https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA) at commit
+ad6073c16d60567061314a6ad2da6922b421a1e1. To get the ported source:
+
+- `git clone https://github.com/Mahmoud-Sedahmed/MF-LBM-CUDA && cd MF-LBM-CUDA && git checkout ad6073c16d60567061314a6ad2da6922b421a1e1`
+- `git apply PATH/patches/mf/*.patch` (in order 0001 to 0004)
+- `make -f Makefile.hip OFFLOAD_ARCH=gfx1100 PRECISION=SINGLE_PRECISION` (or `DOUBLE_PRECISION`); see the README section "Building for AMD GPUs (ROCm / HIP)".
+
+## Comparison with the NVIDIA RTX 4080
+
+Both cards are development cards; neither is the result that counts. The RTX 4080
+(sm_89, CUDA 13.2) ran the unmodified upstream CUDA code; the RX 7900 XTX ran the HIP port.
+
+### Accuracy
+
+The RX 7900 XTX results are those of the reference gate: each frozen metric of the flow
+field after 1000 steps compared against the unmodified source run on the CPU in double
+precision (tolerances as decided in D10/D11). "Worst error / tolerance" is the largest
+ratio in the group; below 1 passes. **The RTX 4080's accuracy was not measured**: the
+timing runs on it kept no flow fields, and the NVIDIA machine was not reachable
+from this host (SSH timed out) when this report was written. Those cells are left as
+"not measured" rather than filled in.
+
+| Workload | Precision | Quantity | Frozen metrics | RX 7900 XTX: passed | RX 7900 XTX: worst error / tolerance | RTX 4080: accuracy |
+|---|---|---|---:|---:|---:|---|
+| tube_sphere | SP | phase field phi | 42 | 42 | 0.027 | not measured |
+| tube_sphere | SP | density | 42 | 42 | 0.039 | not measured |
+| tube_sphere | SP | velocity (X, Y, Z) | 46 | 46 | 0.06 | not measured |
+| tube_sphere | SP | saturation of fluid 1 | 1 | 1 | 0.023 | not measured |
+| tube_sphere | SP | mean flow velocity (Z) | 1 | 1 | 0.073 | not measured |
+| tube_sphere | DP | phase field phi | 42 | 42 | 1.3e-05 | not measured |
+| tube_sphere | DP | density | 42 | 42 | 8.9e-07 | not measured |
+| tube_sphere | DP | velocity (X, Y, Z) | 46 | 46 | 2.3e-06 | not measured |
+| tube_sphere | DP | saturation of fluid 1 | 1 | 1 | 1.1e-07 | not measured |
+| tube_sphere | DP | mean flow velocity (Z) | 1 | 1 | 7.2e-07 | not measured |
+| Bentheimer | SP | phase field phi | 10 | 10 | 0.079 | not measured |
+| Bentheimer | SP | density | 10 | 10 | 0.059 | not measured |
+| Bentheimer | SP | velocity (X, Y, Z) | 11 | 11 | 0.054 | not measured |
+| Bentheimer | SP | saturation of fluid 1 | 1 | 1 | 0.082 | not measured |
+| Bentheimer | SP | mean flow velocity (Z) | 1 | 1 | 0.039 | not measured |
+| Bentheimer | DP | phase field phi | 42 | 42 | 0.054 | not measured |
+| Bentheimer | DP | density | 42 | 42 | 0.059 | not measured |
+| Bentheimer | DP | velocity (X, Y, Z) | 46 | 46 | 0.063 | not measured |
+| Bentheimer | DP | saturation of fluid 1 | 1 | 1 | 0.0004 | not measured |
+| Bentheimer | DP | mean flow velocity (Z) | 1 | 1 | 0.036 | not measured |
+
+Bulk quantities after 1000 steps:
+
+| Workload | Precision | Quantity | CPU reference | RX 7900 XTX, HIP port | Relative difference | Tolerance (rel) | RTX 4080 |
+|---|---|---|---:|---:|---:|---:|---|
+| tube_sphere | SP | saturation of fluid 1 | 0.9429315696 | 0.942933752 | 2.3e-06 | 0.0001 | not measured |
+| tube_sphere | SP | mean flow velocity (Z) | 0.009360826586 | 0.009361005102 | 1.9e-05 | 0.00026 | not measured |
+| tube_sphere | DP | saturation of fluid 1 | 0.9429315696 | 0.9429315696 | 1.1e-15 | 1e-08 | not measured |
+| tube_sphere | DP | mean flow velocity (Z) | 0.009360826586 | 0.009360826586 | 7.2e-15 | 1e-08 | not measured |
+| Bentheimer | SP | saturation of fluid 1 | 0.9969926269 | 0.9969679212 | 2.5e-05 | 0.0003 | not measured |
+| Bentheimer | SP | mean flow velocity (Z) | 0.0004945803585 | 0.0004939901715 | 0.0012 | 0.03 | not measured |
+| Bentheimer | DP | saturation of fluid 1 | 0.9969926269 | 0.9969926269 | 4e-12 | 1e-08 | not measured |
+| Bentheimer | DP | mean flow velocity (Z) | 0.0004945803585 | 0.0004945803559 | 5.2e-09 | 1.5e-07 | not measured |
+
+The 99 single-precision Bentheimer metrics not frozen (spread of correct builds too wide)
+are not in these tables.
+
+### Execution time
+
+Wall clock from process start to exit, including geometry read and the final field write;
+median of runs 2-4 after a warm-up run. Full per-run tables: `notes/timing/amd-vs-nvidia.md`.
+
+| Workload (1000 steps) | Precision | RX 7900 XTX, HIP port: median (s) | RTX 4080, original CUDA: median (s) | Faster card | Speed-up |
+|---|---|---:|---:|---|---:|
+| tube_sphere | SP | 0.73 | 0.57 | RTX 4080 | 1.28x |
+| tube_sphere | DP | 2.04 | 1.54 | RTX 4080 | 1.32x |
+| Bentheimer | SP | 16.87 | 16.41 | RTX 4080 | 1.03x |
+| Bentheimer | DP | 42.72 | 47.85 | RX 7900 XTX | 1.12x |
+
 ## Not verified
 
 - The remote pass on an AMD Instinct card (required by the core before handover; not run).
 - The weakening detector is a check, not proof that no test was weakened.
 - 99 single-precision Bentheimer metrics are not frozen: their correct-build spread is too wide to judge (refs/reference_values.json, notes/reference-crosscheck.md).
 - The core copy is "not independently verified" for every cell.
+- The accuracy of the RTX 4080 (original CUDA) run was not measured.
 
 ## Core defect found
 
