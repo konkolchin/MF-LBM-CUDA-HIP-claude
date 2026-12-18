@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\sloppy
+\title{Execution times: RX 7900 XTX (HIP port) vs RTX 4080 (original CUDA)}
+\date{}
+\begin{document}
+\maketitle
+Development cards only, not the result that counts (no AMD Instinct card was measured). Generated from the raw results in \texttt{raw/} (one JSON line per workload, as printed by \texttt{time\_mf.py}); method and limits as in \texttt{dev-\allowbreak{}cards-\allowbreak{}2026-\allowbreak{}1\allowbreak{}2-\allowbreak{}17.\allowbreak{}md}. Each workload ran 4 times: run 1 is the warm-up, the measure is the median of runs 2-4. Times are wall clock from process start to exit, including geometry read and the final field write.
+
+\section*{Comparison}
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload (1000 steps)} & \textbf{Precision} & \textbf{RX 7900 XTX, HIP port: median (s)} & \textbf{RTX 4080, original CUDA: median (s)} & \textbf{Faster card} & \textbf{Speed-up of the faster card} \\
+\midrule
+tube\_sphere (tests) & SP & 0.73 & 0.57 & RTX 4080 & 1.28x \\
+tube\_sphere (tests) & DP & 2.04 & 1.54 & RTX 4080 & 1.32x \\
+Bentheimer 240x240x260 (reference) & SP & 16.87 & 16.41 & RTX 4080 & 1.03x \\
+Bentheimer 240x240x260 (reference) & DP & 42.72 & 47.85 & RX 7900 XTX & 1.12x \\
+\bottomrule
+\end{tabularx}\end{center}
+\section*{Per card}
+\subsection*{AMD Radeon RX 7900 XTX (gfx1100), HIP port (patches 0001-0004), ROCm hipcc}
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload (1000 steps)} & \textbf{Precision} & \textbf{Warm-up (s)} & \textbf{Runs 2-4 (s)} & \textbf{Median (s)} & \textbf{Min (s)} & \textbf{Max (s)} & \textbf{Program's own speed (MLUPS)} \\
+\midrule
+tube\_sphere (tests) & SP & 0.76 & 0.72, 0.73, 0.73 & 0.73 & 0.72 & 0.73 & 670 \\
+tube\_sphere (tests) & DP & 2.05 & 2.05, 2.03, 2.04 & 2.04 & 2.03 & 2.05 & 172 \\
+Bentheimer 240x240x260 (reference) & SP & 16.91 & 16.87, 16.92, 16.87 & 16.87 & 16.87 & 16.92 & 1559 \\
+Bentheimer 240x240x260 (reference) & DP & 42.54 & 42.72, 42.66, 42.73 & 42.72 & 42.66 & 42.73 & 473 \\
+\bottomrule
+\end{tabularx}\end{center}
+\subsection*{NVIDIA GeForce RTX 4080 (sm\_89), unmodified upstream CUDA, CUDA 13.2}
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Workload (1000 steps)} & \textbf{Precision} & \textbf{Warm-up (s)} & \textbf{Runs 2-4 (s)} & \textbf{Median (s)} & \textbf{Min (s)} & \textbf{Max (s)} & \textbf{Program's own speed (MLUPS)} \\
+\midrule
+tube\_sphere (tests) & SP & 0.68 & 0.57, 0.57, 0.57 & 0.57 & 0.57 & 0.57 & 1478 \\
+tube\_sphere (tests) & DP & 1.53 & 1.54, 1.54, 1.55 & 1.54 & 1.54 & 1.55 & 264 \\
+Bentheimer 240x240x260 (reference) & SP & 16.41 & 16.39, 16.41, 16.45 & 16.41 & 16.39 & 16.45 & 1890 \\
+Bentheimer 240x240x260 (reference) & DP & 47.82 & 47.84, 48.12, 47.85 & 47.85 & 47.84 & 48.12 & 419 \\
+\bottomrule
+\end{tabularx}\end{center}
+MLUPS is the program's own \textquotedbl{}Code speed\textquotedbl{} line (solver only, excludes I/O); it is the program's claim, not the measure.
+
+\end{document}
