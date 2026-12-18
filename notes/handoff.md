@@ -114,7 +114,7 @@ compares the two cards directly, on the same tolerance scale. Raw RTX 4080 metri
 
 Bulk quantities after 1000 steps:
 
-| Workload | Prec. | Quantity | CPU reference | RX 7900 XTX | RTX 4080 | Rel. diff. AMD | Rel. diff. NVIDIA | Tol. (rel) |
+| Workload | Prec. | Quantity | CPU reference | RX 7900 XTX | RTX 4080 | Relative difference from reference: AMD | Relative difference from reference: NVIDIA | Relative tolerance (allowed difference) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | tube_sphere | SP | saturation of fluid 1 | 0.94293157 | 0.94293375 | 0.94293373 | 2.3e-06 | 2.3e-06 | 0.0001 |
 | tube_sphere | SP | mean flow velocity (Z) | 0.0093608266 | 0.0093610051 | 0.0093610037 | 1.9e-05 | 1.9e-05 | 0.00026 |
