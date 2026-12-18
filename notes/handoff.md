@@ -13,6 +13,22 @@ fc3a74776727c048c230dbcc557e4f2d7a0499767e25da00f2c2ff79778bbcd0.
 
 ## Matrix (target gfx1100, the only target)
 
+**Tolerance.** The reference gate checks the port's correctness on scalar metrics of the
+flow field after 1000 steps: per field (phase field phi, density, velocity), the sum, the L2
+norm, z-slab means and values at fixed probe points, plus the fluid saturation and the mean
+flow velocity. Each metric is compared with its value from the unmodified library source run
+on the CPU in double precision. A metric's **tolerance** is the largest difference from that
+reference value it may show and still pass: a relative difference for sums, L2 norms and the
+bulk quantities, an absolute one (on the scale of the field's RMS) for slab means and probe
+values. Per metric it is the larger of a fixed floor (double precision: 1e-9 for phi and
+density, 1e-8 for velocity and the bulk quantities; single precision: 1e-3 for phi and
+velocity, 1e-5 for density, 1e-4 for the bulk quantities) and 10 times the largest
+difference that alternative correct CPU builds of the same source (other compilers, FMA
+contraction, single precision) show in that metric's group (decisions D10/D11). A metric
+whose tolerance would exceed 5% relative, or a tenth of its own scale, is not frozen and not
+judged. The tolerances are frozen with the reference. "0.08 of tolerance" means the largest
+measured difference is 8% of what is allowed.
+
 | gate | gfx1100 / common |
 |---|---|
 | build | green |
@@ -54,49 +70,52 @@ Both cards are development cards; neither is the result that counts. The RTX 408
 
 ### Accuracy
 
-The RX 7900 XTX results are those of the reference gate: each frozen metric of the flow
-field after 1000 steps compared against the unmodified source run on the CPU in double
-precision (tolerances as decided in D10/D11). "Worst error / tolerance" is the largest
-ratio in the group; below 1 passes. **The RTX 4080's accuracy was not measured**: the
-timing runs on it kept no flow fields, and the NVIDIA machine was not reachable
-from this host (SSH timed out) when this report was written. Those cells are left as
-"not measured" rather than filled in.
+Both cards are judged the same way: each frozen metric of the flow field after 1000 steps
+against the unmodified source run on the CPU in double precision, with the frozen
+tolerances (D10/D11). The RX 7900 XTX figures are those of the reference gate. The RTX 4080
+figures come from the original CUDA build run on 2026-12-18 with the same run set-up
+(`adapters/mf_case.py`) and the same metric code (`adapters/mf_metrics.py`), judged by the
+same rule; that judging code reproduces the gate's verdict on every AMD metric. "Worst
+error / tolerance" is the largest ratio in the group; below 1 passes. The last column
+compares the two cards directly, on the same tolerance scale. Raw RTX 4080 metrics:
+`notes/accuracy/raw/rtx4080-cuda-metrics.jsonl`. The RTX 4080 run is outside the gates.
 
-| Workload | Precision | Quantity | Frozen metrics | RX 7900 XTX: passed | RX 7900 XTX: worst error / tolerance | RTX 4080: accuracy |
-|---|---|---|---:|---:|---:|---|
-| tube_sphere | SP | phase field phi | 42 | 42 | 0.027 | not measured |
-| tube_sphere | SP | density | 42 | 42 | 0.039 | not measured |
-| tube_sphere | SP | velocity (X, Y, Z) | 46 | 46 | 0.06 | not measured |
-| tube_sphere | SP | saturation of fluid 1 | 1 | 1 | 0.023 | not measured |
-| tube_sphere | SP | mean flow velocity (Z) | 1 | 1 | 0.073 | not measured |
-| tube_sphere | DP | phase field phi | 42 | 42 | 1.3e-05 | not measured |
-| tube_sphere | DP | density | 42 | 42 | 8.9e-07 | not measured |
-| tube_sphere | DP | velocity (X, Y, Z) | 46 | 46 | 2.3e-06 | not measured |
-| tube_sphere | DP | saturation of fluid 1 | 1 | 1 | 1.1e-07 | not measured |
-| tube_sphere | DP | mean flow velocity (Z) | 1 | 1 | 7.2e-07 | not measured |
-| Bentheimer | SP | phase field phi | 10 | 10 | 0.079 | not measured |
-| Bentheimer | SP | density | 10 | 10 | 0.059 | not measured |
-| Bentheimer | SP | velocity (X, Y, Z) | 11 | 11 | 0.054 | not measured |
-| Bentheimer | SP | saturation of fluid 1 | 1 | 1 | 0.082 | not measured |
-| Bentheimer | SP | mean flow velocity (Z) | 1 | 1 | 0.039 | not measured |
-| Bentheimer | DP | phase field phi | 42 | 42 | 0.054 | not measured |
-| Bentheimer | DP | density | 42 | 42 | 0.059 | not measured |
-| Bentheimer | DP | velocity (X, Y, Z) | 46 | 46 | 0.063 | not measured |
-| Bentheimer | DP | saturation of fluid 1 | 1 | 1 | 0.0004 | not measured |
-| Bentheimer | DP | mean flow velocity (Z) | 1 | 1 | 0.036 | not measured |
+| Workload | Precision | Quantity | Frozen metrics | Passed: RX 7900 XTX / RTX 4080 | Worst error / tolerance: RX 7900 XTX | Worst error / tolerance: RTX 4080 | Worst AMD-NVIDIA difference / tolerance |
+|---|---|---|---:|---:|---:|---:|---:|
+| tube_sphere | SP | phase field phi | 42 | 42 / 42 | 0.027 | 0.027 | 0.00023 |
+| tube_sphere | SP | density | 42 | 42 / 42 | 0.039 | 0.036 | 0.024 |
+| tube_sphere | SP | velocity (X, Y, Z) | 46 | 46 / 46 | 0.06 | 0.057 | 0.023 |
+| tube_sphere | SP | saturation of fluid 1 | 1 | 1 / 1 | 0.023 | 0.023 | 0.00021 |
+| tube_sphere | SP | mean flow velocity (Z) | 1 | 1 / 1 | 0.073 | 0.073 | 0.00056 |
+| tube_sphere | DP | phase field phi | 42 | 42 / 42 | 1.3e-05 | 1.3e-05 | 5.6e-07 |
+| tube_sphere | DP | density | 42 | 42 / 42 | 8.9e-07 | 8.9e-07 | 4.4e-07 |
+| tube_sphere | DP | velocity (X, Y, Z) | 46 | 46 / 46 | 2.3e-06 | 4.2e-06 | 2e-06 |
+| tube_sphere | DP | saturation of fluid 1 | 1 | 1 / 1 | 1.1e-07 | 1.1e-07 | 0 |
+| tube_sphere | DP | mean flow velocity (Z) | 1 | 1 / 1 | 7.2e-07 | 6.9e-07 | 3.7e-08 |
+| Bentheimer | SP | phase field phi | 10 | 10 / 10 | 0.079 | 0.11 | 0.027 |
+| Bentheimer | SP | density | 10 | 10 / 10 | 0.059 | 0.057 | 0.041 |
+| Bentheimer | SP | velocity (X, Y, Z) | 11 | 11 / 11 | 0.054 | 0.073 | 0.019 |
+| Bentheimer | SP | saturation of fluid 1 | 1 | 1 / 1 | 0.082 | 0.077 | 0.0052 |
+| Bentheimer | SP | mean flow velocity (Z) | 1 | 1 / 1 | 0.039 | 0.045 | 0.0057 |
+| Bentheimer | DP | phase field phi | 42 | 42 / 42 | 0.054 | 0.11 | 0.072 |
+| Bentheimer | DP | density | 42 | 42 / 42 | 0.059 | 0.079 | 0.086 |
+| Bentheimer | DP | velocity (X, Y, Z) | 46 | 46 / 46 | 0.063 | 0.099 | 0.15 |
+| Bentheimer | DP | saturation of fluid 1 | 1 | 1 / 1 | 0.0004 | 0.0023 | 0.0027 |
+| Bentheimer | DP | mean flow velocity (Z) | 1 | 1 / 1 | 0.036 | 0.027 | 0.063 |
+| **All** | | | **429** | **429 / 429** | **0.082** | **0.11** | |
 
 Bulk quantities after 1000 steps:
 
-| Workload | Precision | Quantity | CPU reference | RX 7900 XTX, HIP port | Relative difference | Tolerance (rel) | RTX 4080 |
-|---|---|---|---:|---:|---:|---:|---|
-| tube_sphere | SP | saturation of fluid 1 | 0.9429315696 | 0.942933752 | 2.3e-06 | 0.0001 | not measured |
-| tube_sphere | SP | mean flow velocity (Z) | 0.009360826586 | 0.009361005102 | 1.9e-05 | 0.00026 | not measured |
-| tube_sphere | DP | saturation of fluid 1 | 0.9429315696 | 0.9429315696 | 1.1e-15 | 1e-08 | not measured |
-| tube_sphere | DP | mean flow velocity (Z) | 0.009360826586 | 0.009360826586 | 7.2e-15 | 1e-08 | not measured |
-| Bentheimer | SP | saturation of fluid 1 | 0.9969926269 | 0.9969679212 | 2.5e-05 | 0.0003 | not measured |
-| Bentheimer | SP | mean flow velocity (Z) | 0.0004945803585 | 0.0004939901715 | 0.0012 | 0.03 | not measured |
-| Bentheimer | DP | saturation of fluid 1 | 0.9969926269 | 0.9969926269 | 4e-12 | 1e-08 | not measured |
-| Bentheimer | DP | mean flow velocity (Z) | 0.0004945803585 | 0.0004945803559 | 5.2e-09 | 1.5e-07 | not measured |
+| Workload | Prec. | Quantity | CPU reference | RX 7900 XTX | RTX 4080 | Rel. diff. AMD | Rel. diff. NVIDIA | Tol. (rel) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| tube_sphere | SP | saturation of fluid 1 | 0.94293157 | 0.94293375 | 0.94293373 | 2.3e-06 | 2.3e-06 | 0.0001 |
+| tube_sphere | SP | mean flow velocity (Z) | 0.0093608266 | 0.0093610051 | 0.0093610037 | 1.9e-05 | 1.9e-05 | 0.00026 |
+| tube_sphere | DP | saturation of fluid 1 | 0.94293157 | 0.94293157 | 0.94293157 | 1.1e-15 | 1.1e-15 | 1e-08 |
+| tube_sphere | DP | mean flow velocity (Z) | 0.0093608266 | 0.0093608266 | 0.0093608266 | 7.2e-15 | 6.9e-15 | 1e-08 |
+| Bentheimer | SP | saturation of fluid 1 | 0.99699263 | 0.99696792 | 0.99696949 | 2.5e-05 | 2.3e-05 | 0.0003 |
+| Bentheimer | SP | mean flow velocity (Z) | 0.00049458036 | 0.00049399017 | 0.00049390486 | 0.0012 | 0.0014 | 0.03 |
+| Bentheimer | DP | saturation of fluid 1 | 0.99699263 | 0.99699263 | 0.99699263 | 4e-12 | 2.3e-11 | 1e-08 |
+| Bentheimer | DP | mean flow velocity (Z) | 0.00049458036 | 0.00049458036 | 0.00049458036 | 5.2e-09 | 3.9e-09 | 1.5e-07 |
 
 The 99 single-precision Bentheimer metrics not frozen (spread of correct builds too wide)
 are not in these tables.
@@ -119,7 +138,6 @@ median of runs 2-4 after a warm-up run. Full per-run tables: `notes/timing/amd-v
 - The weakening detector is a check, not proof that no test was weakened.
 - 99 single-precision Bentheimer metrics are not frozen: their correct-build spread is too wide to judge (refs/reference_values.json, notes/reference-crosscheck.md).
 - The core copy is "not independently verified" for every cell.
-- The accuracy of the RTX 4080 (original CUDA) run was not measured.
 
 ## Core defect found
 
